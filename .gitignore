@@ -1,0 +1,12 @@
+# Local database - never commit real visitor data
+data/
+*.db
+*.db-shm
+*.db-wal
+
+# Secrets
+.env
+.env.*
+
+# macOS
+.DS_Store
