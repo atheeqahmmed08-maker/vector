@@ -3,7 +3,7 @@
 Form: tatweerhackathon.com/dashboard, Track 2: Community. Due 10 December, 23:59 UAE.
 Not graded. Do not add work for it.
 
-Fill the fields in this order. Do the push first, or field 3 opens a dead link.
+Fill the fields in this order. Open field 3 in a private window before you submit.
 
 ---
 
@@ -13,8 +13,8 @@ Fill the fields in this order. Do the push first, or field 3 opens a dead link.
 https://github.com/atheeqahmmed08-maker/vector
 ```
 
-Public, on the `main` branch, MIT licence. It must be pushed before you submit. Today the
-repository holds 15 files and this folder holds 23, so the code there does not run.
+Public, on the `main` branch, MIT licence. The repository holds all 27 files and runs.
+Every file was checked by its git hash on 9 December.
 
 ---
 
@@ -45,11 +45,9 @@ https://github.com/atheeqahmmed08-maker/vector
 
 ## Before you press Submit
 
-1. Run `cd ~/Desktop/Project && git add -A && git commit -m "Add BRIEF.md and the Check-in 2 plan"`.
-2. Run `git push -u origin main` and sign in with the token.
-3. Open both links in a private window. Field 3 must show the document, not a 404.
-4. Open the repository and count the files. You want 27, not 15.
-5. Fill the three fields and press Submit Check-in 2.
+1. Open both links in a private window. Field 3 must show the document, not a 404.
+2. Open the repository and count the files. You want 27.
+3. Fill the three fields and press Submit Check-in 2.
 
 ## After you press Submit
 

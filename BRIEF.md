@@ -30,7 +30,7 @@ The track is Community, so the customer we measure is the student, not the touri
 | Working loop | A booking of 2 people on the mangrove walk was stored, and the receipt showed AED 240, all of it to the guide |
 | Languages | English and Arabic, with right-to-left layout, on every page |
 | Database | `vector/data/vector.db`, two tables, one file. Git ignores it. |
-| Documents | `README.md`, `AIM.md`, `PLAN.md`, `LICENSE` (MIT) and six files in `docs/` |
+| Documents | `README.md`, `AIM.md`, `BRIEF.md`, `PLAN.md`, `LICENSE` (MIT) and seven files in `docs/` |
 | Server | It runs with `cd vector && bun server.ts` at `http://127.0.0.1:3000` |
 
 The strongest part is not the design. It is the money logic. The price is set on the
@@ -43,22 +43,16 @@ server, so a visitor cannot change it. Every receipt shows the split: the guide 
 
 These are the parts that are easy to forget and expensive to be caught on.
 
-**a. The GitHub repository does not run.**
-The repository `atheeqahmmed08-maker/vector` holds 15 files. This folder holds 23.
-Missing from GitHub: `vector/src/html.ts`, `vector/src/pages.ts`,
-`vector/src/dashboards.ts`, `vector/public/style.css`, `PLAN.md` and all six files in
-`docs/`. `views.ts` imports the three code files, so a person who clones the repository
-gets an error. A judge also cannot read the submission documents there.
+**a. The GitHub repository did not run. Repaired on 9 December.**
+The repository held 15 files, but this folder holds 27. Missing were
+`vector/src/html.ts`, `vector/src/pages.ts`, `vector/src/dashboards.ts`,
+`vector/public/style.css`, `PLAN.md`, `BRIEF.md` and all seven files in `docs/`.
+`views.ts` imports the three code files, so a clone gave an error. A judge also could
+not read the submission documents.
 
-The cause is an upload that stopped halfway. The history in this folder is complete, so
-one command repairs the repository. It needs the GitHub user name and a token:
-
-```bash
-cd ~/Desktop/Project && git push -u origin main
-```
-
-Make the token at github.com → Settings → Developer settings → Personal access tokens,
-with the `repo` tick.
+The cause was an upload that stopped halfway. All 27 files are now in the repository.
+Each one was checked by its git hash, so the bytes match this folder. The local history
+was reset to the remote on 9 December, so a plain `git push` works from now on.
 
 **b. A test booking was in the database.**
 Reference `VEC-KDF89`, name "Split Check", AED 240. It made `/impact` show AED 240 that
@@ -144,6 +138,6 @@ Check-in 2 is due tomorrow night. It is the nearest task.
 
 ## 7. The gap, in one line
 
-The code works, so the gap is not engineering. The gap is that no one outside the team
-has used the site, and the public repository does not run. Repair those two things and
-the entry is real.
+The code works and the public repository now runs, so the gap is not engineering. The
+gap is that no one outside the team has used the site. Get two real testers before
+15 December and the entry is real.
