@@ -1,0 +1,12 @@
+{
+  "name": "vector",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Vector - students of Al Dhafra guide the season and keep selling after it. Project Phantom.",
+  "scripts": {
+    "dev": "bun --watch server.ts",
+    "start": "bun server.ts",
+    "reset": "rm -f data/vector.db data/vector.db-wal data/vector.db-shm"
+  }
+}
