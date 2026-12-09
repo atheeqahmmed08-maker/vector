@@ -34,8 +34,11 @@ The aircraft is why the students are already in the room. Vector is what pays th
 | Path | What it is |
 | --- | --- |
 | `vector/` | The working prototype. Bun, built-in SQLite, no dependencies |
+| `vector/src/` | `server.ts` and `src/`: types, data, database, language strings, HTML |
 | `docs/` | Submission text for each hackathon deadline, and the repo analysis |
 | `AIM.md` | The aim, the targets and how we measure them |
+| `BRIEF.md` | The honest state on 9 December: what exists, what is missing, what to do next |
+| `PLAN.md` | The dated plan to 26 December, the sourced numbers, and the risks |
 
 ### Run it
 
@@ -67,7 +70,8 @@ after the real names are in.
 
 Pilot prototype, not a finished product. Honest limits:
 
-- The names, prices and stories in `vector/src/content.ts` are placeholders.
+- The names, prices and stories in `vector/src/data-people.ts` and
+  `vector/src/data-listings.ts` are placeholders.
 - The dashboards have no login yet. Do not put real visitor data on a public URL
   until that is fixed.
 - There is no card payment. The visitor pays the guide on the day.
