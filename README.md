@@ -5,7 +5,8 @@ something behind: a paid role for students from the region, and a customer list 
 fishermen, farms and craftspeople who host the visitors.**
 
 Built by [Project Phantom](https://projectphantom.space), a youth-led aerospace team in
-the UAE. Entry for Tatweer Hackathon, Edition 2, Track 2: Community.
+the UAE. Founder: Rithish Dharanidharan, 17. Atheeq, 18, is on the team. Entry for Tatweer Hackathon, Edition 2,
+Track 2: Community.
 
 Read [`AIM.md`](AIM.md) for the full aim, the targets and the measures.
 
@@ -15,6 +16,8 @@ Hundreds of thousands of people come to Al Dhafra for the Liwa season. When they
 their spending leaves with them. The people who could host them are not connected to
 them, and the students who will still live there in July have no paid role in their
 own region.
+
+The visitor numbers, the resident numbers and their source links are in [`PLAN.md`](PLAN.md).
 
 ## How it works
 

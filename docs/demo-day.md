@@ -1,7 +1,8 @@
 # Demo day — 26 December, Track 2: Community, Liwa
 
-Wedding Hall, Mezaira'a. Top 10 teams only, in person, in English, with a parent or
-guardian's consent if you are under 18. Travel and accommodation are covered for finalists.
+Wedding Hall, Mezaira'a. Top 10 teams only, in person, in English. Travel and
+accommodation are covered for finalists. Rithish, the founder, presents. He is 17. Atheeq is 18. The student guide in the story
+is under 18, so her payment needs a parent or guardian's consent.
 
 ---
 

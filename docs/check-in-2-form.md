@@ -20,7 +20,7 @@ Every file was checked by its git hash on 9 December.
 
 ## Field 2 — Your plan, up to 2,000 characters
 
-Copy the whole of `docs/check-in-2-plan.txt`. It is 1,844 characters, so it fits.
+Copy the whole of `docs/check-in-2-plan.txt`. It is 1,326 characters, so it fits.
 
 Short form, if you must cut it: see the last section of `docs/check-in-2.md`.
 

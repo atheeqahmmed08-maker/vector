@@ -1,23 +1,18 @@
-Problem: Al Dhafra fills up for the Liwa season and then empties. Most of what a visitor spends leaves with them. A 16-year-old in Al Mirfa has no paid role in the place they live.
+This is my plan: make the Vector prototype better and build the next version, learning from every test along the way. I am working on it right now.
 
-What we will build: Vector, a phone-first site in Arabic and English, by Project Phantom.
+What I will build:
+- Improve the working prototype: one town, Al Mirfa, with one student guide and one local seller
+- Add real names, prices and phone numbers, and fix the Arabic text
+- Add a message when a booking arrives, a WhatsApp "ask the guide" button, and a "sold out" state
+- Add a private key to the guide page and the seller page
+- Put the site online, with a public link
 
-The loop, in three steps:
-1. A student guide makes one page for one walk: the mangrove line, the harbour at 5:30, a working date farm.
-2. The guide introduces one local seller, a fisherman or a farm or a weaver. The visitor meets the source, not a middleman.
-3. The visitor orders from home after the trip. The same student answers, because the student still lives there in June.
+Weekly plan (I will share an update every week):
+- Week 1 (10-14 Dec): find one student guide and one seller in Al Mirfa. Add their real details. Test the Arabic on a phone.
+- Week 2 (15-19 Dec): two real people use the site on their own phones. Fix the first problem they find. Get one real booking and one real order. Put the site online. Submit the final entry.
 
-Who gains: the student gets a paid role and a skill. The seller gets a customer who is not from their town. The visitor gets the real place, not a bus and a script.
+Dates that do not move: Check-in 2 on 10 Dec. Milestone 3 on 15 Dec, with two real testers. Final entry on 19 Dec. Demo on 26 Dec in Liwa.
 
-Steps to get there:
-- 9 Dec, done: working core. Guide page, seller page, booking, order, guide dashboard, seller dashboard, receipts that show where the money went.
-- 10 Dec: name the pilot. One town, Al Mirfa. One student guide, one seller.
-- 11 to 12 Dec: real names, prices and phone numbers. Full Arabic test.
-- 13 to 14 Dec: two real testers use it on their own phones. We write down the first thing each one does not understand, then change that one thing.
-- 15 Dec: Milestone 3, with the two testers, their words and a 40-second clip.
-- 16 to 17 Dec: one real booking and one real order that ships, from a person outside the region.
-- 18 to 19 Dec: dashboard key, live link, final entry.
+Who gains: the student gets paid work and a new skill. The seller gets customers from outside the region. The visitor sees the real place, not a bus tour.
 
-What we will not do: no card payment, because the visitor pays the guide on the day. No new towns. No new feature before two real people use the one we have.
-
-Pilot economics: walk AED 120 per person, up to 6 people. The guide keeps 100%. Vector fee is 0% in the pilot and 10% from 2027, which pays the next student's training.
+My goals may change as I run into errors and failed tests. When they do, I will update my weekly plan and say what changed and why.

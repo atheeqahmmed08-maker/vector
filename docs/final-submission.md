@@ -90,7 +90,10 @@ and then leave. If it only works while we are in the room, it does not work.
 
 | Name | Role |
 | --- | --- |
-| Rithish Dharanidharan | Founder, Project Phantom. Platform and flight systems |
+| Rithish Dharanidharan, 17 | Founder, Project Phantom. Platform and flight systems |
 | Haneen Mohammed Almadani | Co-founder. Partnerships and community |
 | Meherab Hossain Mokter | Co-founder. Communications and research |
-| [NAME] | [ROLE] |
+| Atheeq, 18 | [ROLE] |
+
+Rithish, the founder, is 17. The student guide in the pilot is under 18. Her payment
+needs a parent or guardian's consent, and a check with the authority.

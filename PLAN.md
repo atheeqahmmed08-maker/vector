@@ -12,16 +12,23 @@ The aim is in `AIM.md`. This file is how we get there, and what we will not do.
 
 | Fact | Number | Source |
 | --- | --- | --- |
-| Liwa Festival visitors, 2025-26 edition | more than 700,000 in 23 days | Abu Dhabi Media Office, 20 Feb 2026 |
-| Liwa Village visitors | 274,440 | same |
-| Hotel guests in Al Dhafra region, whole of 2025 | 147,900 | DCT Abu Dhabi, reported April 2026 |
-| People who live in Al Dhafra | 325,735 | Statistics Centre Abu Dhabi, 2024 |
-| Liwa Festival 2027 dates | 11 December 2026 to 2 January 2027 | WAM, 18 October 2026 |
+| Liwa Festival visitors, 2025-26 edition | more than 700,000 in 23 days | [Abu Dhabi Media Office, 20 Feb 2026](https://www.mediaoffice.abudhabi/en/arts-culture/liwa-international-festival-2026-liwa-2026-highlights-al-dhafra-region-as-leading-winter-tourism-destination-in-abu-dhabi) |
+| Liwa Village visitors | 274,440 | [same report](https://www.mediaoffice.abudhabi/en/arts-culture/liwa-international-festival-2026-liwa-2026-highlights-al-dhafra-region-as-leading-winter-tourism-destination-in-abu-dhabi) |
+| Hotel guests in Al Dhafra region, whole of 2025 | 147,900 | [DCT Abu Dhabi, 6 April 2026](https://www.mediaoffice.abudhabi/en/tourism/abu-dhabis-culture-and-tourism-sectors-delivered-strong-growth-in-2025-with-26m-visitors) |
+| People who live in Al Dhafra | 325,735 | [Statistics Centre Abu Dhabi, Census 2024](https://census.scad.gov.ae/home) |
+| Liwa Festival 2027 dates | 11 December 2026 to 2 January 2027 | [Abu Dhabi Media Office, 18 October 2026](https://www.mediaoffice.abudhabi/en/arts-culture/under-the-patronage-of-hamdan-bin-zayed-liwa-international-festival-2027-liwa-2027-to-take-place-in-al-dhafra-region) |
+
+All links were opened and checked on 10 December 2026.
 
 Read those numbers together and one thing is clear: most festival visitors do not stay in
 a hotel in Al Dhafra. They drive in for the day and drive back. So the visitor who "flies
 home" is the smaller case. The bigger case is the visitor who drives back to Abu Dhabi or
 Dubai and orders the same dates next month.
+
+**This paragraph is our own reading, not a finding in a report.** The reports give the
+visitor count and the hotel guest count. They do not say where the other visitors stayed,
+or how many drove home the same day. We infer the drive-back from the two numbers. Say
+"our reading of the numbers" when a judge asks for the source.
 
 That is good news. It is cheaper to prove, and the customer is closer.
 

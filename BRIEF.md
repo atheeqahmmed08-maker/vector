@@ -90,6 +90,10 @@ hotel in Al Dhafra in the whole of 2025. So most visitors drive in and drive bac
 same day. Say the drive-back customer, not the fly-home customer. It is the larger
 group, and it is easier to prove.
 
+The two numbers are from Abu Dhabi Media Office (20 Feb 2026) and DCT Abu Dhabi
+(6 Apr 2026). The source links are in `PLAN.md`. The drive-back line is our own reading
+of the numbers, not something a report says. Tell a judge "our reading of the numbers".
+
 ---
 
 ## 4. The dates

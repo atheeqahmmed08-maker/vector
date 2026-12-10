@@ -19,7 +19,7 @@ something real. A real transaction with a real product beats a perfect plan.
 
 ## The ask, in one message
 
-> "Salam. I am [NAME], 16, from Project Phantom in Dubai. We built a page that lets a visitor
+> "Salam. I am [NAME], 18, from Project Phantom in Dubai. We built a page that lets a visitor
 > book a walk with a student from Al Mirfa, and buy from a fisherman or a farm directly,
 > after they go home. No cost to you, and you keep 100%. Can I show you for ten minutes
 > this week? I need to know if it is useful before 15 December."
