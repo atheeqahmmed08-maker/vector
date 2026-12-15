@@ -5,7 +5,9 @@ The aim is in `AIM.md`. This file is how we get there, and what we will not do.
 ## The honest position on 9 December
 
 - The site works. A visitor can book a walk and order a product, in Arabic and English.
-- No real person has used it. Not one student, not one seller, not one visitor.
+- No real guide, seller or visitor has used it yet.
+- Update, 15 December: two classmates outside the team used the site on their own phones.
+  They made two bookings (`VEC-MQWWN`, `VEC-HGMAX`) and one order (`ORD-YW3J4`).
 - Every deadline before the demo is about proving it with real people, not about more code.
 
 ## The numbers we can defend
@@ -61,9 +63,9 @@ Nothing else. No payment gateway, no app, no map, no AI, no aircraft link.
 | 10 Dec | Message five people: one student, one seller, one teacher | Three replies |
 | 11 Dec | Liwa 2027 opens. Go, or send someone, with a phone and the site open | One stranger opens the site |
 | 12 Dec | Put the real names, prices and phone numbers in `src/data-people.ts` and `src/data-listings.ts` | `VECTOR_SAMPLE=0` and no placeholders left |
-| 13 Dec | Run the test in `docs/test-script.md` with tester 1, then tester 2 | Both used it on their own phone |
-| 14 Dec | Fix the one thing both testers stumbled on. Record 40 seconds | One change, one clip |
-| 15 Dec | Submit Milestone 3 | Passed |
+| 13 Dec | Run the test in `docs/test-script.md` with tester 1, then tester 2 | Moved to 15 December |
+| 14 Dec | Fix the one thing both testers stumbled on. Record 40 seconds | Moved to 16 December |
+| 15 Dec | Run the test with two classmates on their own phones, then submit Milestone 3 | Done: 2 bookings (`VEC-MQWWN`, `VEC-HGMAX`), 1 order (`ORD-YW3J4`); results in `docs/milestone-3.md` |
 | 16-17 Dec | Get one real booking from outside your family, and one real order that ships | Two references, `VEC-…` and `ORD-…` |
 | 18 Dec | Add the dashboard key. Take the screenshots | Four screenshots |
 | 19 Dec | Submit the final entry (`docs/final-submission.md`) | Passed |
@@ -72,8 +74,10 @@ Nothing else. No payment gateway, no app, no map, no AI, no aircraft link.
 
 ## The risks, in order
 
-1. **No real tester by 15 December.** This is the only thing that fails the milestone.
-   If the student says no, use a family member who sells something real, and say so.
+1. **Placeholders still live on the site.** Two classmates tested the working core on
+   15 December. The thing that can still fail the entry is the sample data: the real
+   student guide and seller must go into the two data files, and one real booking and
+   one real order must come from outside the team.
 2. **A 16-year-old alone with strangers.** Never alone. An adult from the family or the
    school is present on every walk. Say this before a judge asks.
 3. **Payment to a person under 18.** Needs a guardian's consent and a check with the

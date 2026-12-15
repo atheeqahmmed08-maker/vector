@@ -38,7 +38,8 @@ One sentence per step. No adjectives.
 
 **1:30 — The proof**
 
-> "Two testers, their own phones. [SELLER] got an order from [CITY] and packed it himself.
+> "Two testers, their own phones, one evening. Two walks booked and one order placed.
+> Here are the receipts. [SELLER] got an order from [CITY] and packed it himself.
 > Here is what he said." Read the quote. Do not paraphrase it.
 
 **2:00 — It is small on purpose**
