@@ -3,6 +3,12 @@
 You have six days. This is the only thing that makes the difference between pass and fail:
 two real people, their own phones, a result they care about.
 
+**Result, 15 December 2026.** Two classmates at Gulf Asian English School, Saad Ahmed
+and Aaqib Feroz, used the site on their own phones over a temporary public link. Saad
+booked the mangrove walk (`VEC-MQWWN`). Aaqib booked the same walk (`VEC-HGMAX`) and
+ordered 1 kg of dates (`ORD-YW3J4`). We did not record their answers to the questions
+below yet. The full result table is in `docs/milestone-3.md`.
+
 ---
 
 ## Who to get

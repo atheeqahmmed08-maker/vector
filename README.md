@@ -78,7 +78,10 @@ Pilot prototype, not a finished product. Honest limits:
 - The dashboards have no login yet. Do not put real visitor data on a public URL
   until that is fixed.
 - There is no card payment. The visitor pays the guide on the day.
-- No real visitor has used it yet.
+- Two classmates outside the team used it on their own phones on 15 December 2026.
+  They made two bookings (`VEC-MQWWN`, `VEC-HGMAX`) and one order (`ORD-YW3J4`).
+  See [`docs/milestone-3.md`](docs/milestone-3.md). No real guide or seller is live
+  yet, and the site has no permanent public link.
 
 `docs/repo-analysis.md` lists what is strong, what is weak, and the order to fix it.
 

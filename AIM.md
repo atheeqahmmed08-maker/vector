@@ -46,7 +46,9 @@ it does not work.
   keeps the whole walk fee.
 - We will not sell the visitor's data, or show a guide's contact details to anyone
   who has not booked.
-- We will not add features before two real people have used the one we have.
+- We will not add features before two real people have used the one we have. Two
+  classmates used it on 15 December (`docs/milestone-3.md`), so the next features
+  start now.
 - We will not say a number we have not measured.
 
 ## How we will know it worked
