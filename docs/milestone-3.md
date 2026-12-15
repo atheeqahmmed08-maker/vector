@@ -1,65 +1,78 @@
-# Milestone 3 — 15 December, 23:59 UAE time
+# Milestone 3 — Vector working core
 
-**Pass or fail.** The requirement is a working core, tested with at least 2 real people.
+Vector is a phone-first site in Arabic and English. A student in Al Mirfa makes one page
+for one walk. A visitor books it and meets one local seller: a fisherman, a farm, a
+weaver. The visitor orders again after going home. Entry for Tatweer Hackathon,
+Edition 2, Track 2: Community.
 
-Judges look for one thing: did two people who are not your team touch this and get a result?
+The code is in [`vector/`](../vector/). This page shows what works today and how to run it.
 
 ---
 
-## 1. What the core does
+## 1. What works today
 
-Three jobs, nothing else:
+| Job | Pages | State |
+| --- | --- | --- |
+| Read one walk and book it | `/experiences` → `/experience/e1` → booking form → `/receipt/VEC-XXXXX` | Works |
+| Order from one local seller | `/market` → `/product/p3` → order form → `/receipt/ORD-XXXXX` | Works |
+| The guide sees the booking and the money | `/guide/g1` | Works |
+| The seller sees the order and the money | `/seller/s1` | Works |
+| What stayed in Al Dhafra | `/impact` | Works |
 
-1. A visitor reads one walk, sees the guide's name and school, and books it.
-2. A visitor orders one real thing from one seller outside the festival grounds.
-3. The guide and the seller each open their own page and see the booking, the order
-   and the money. No dashboard for us. A dashboard for them.
+Three rules the code holds:
 
-## 2. The two testers
+- **The price is set on the server.** A visitor cannot change the price in the form.
+- **The receipt shows the split.** The guide keeps 100%, the seller keeps 100%, and the
+  Vector fee in the pilot is 0%. The money goes to the person who does the work.
+- **Arabic and English on every page.** The Arabic pages lay out right to left.
 
-| Tester | Who | What they did | What they said |
-| --- | --- | --- | --- |
-| 1 | [STUDENT NAME], [AGE], [SCHOOL], Al Mirfa | Opened their own page on their phone, added their walk, read a booking | [QUOTE] |
-| 2 | [SELLER NAME], [TRADE], [TOWN] | Checked their product, price and delivery, then read an order | [QUOTE] |
+The stack is one Bun server with its built-in SQLite database. No dependencies, no
+install step, no card payment.
 
-Rules for the test, or it does not count:
+## 2. Run it
 
-- They use their own phone, not yours.
-- You do not touch the screen. You watch and take notes.
-- You write down the first thing each one did not understand. That sentence is worth
-  more than the whole build.
+```bash
+cd vector
+bun server.ts          # http://127.0.0.1:3000
+```
 
-## 3. Proof to attach
+The database is one file at `vector/data/vector.db` and is created on first start. It is
+ignored by git, because it holds visitor names and emails.
 
-- 40-second screen recording, phone in hand, of one tester using the site.
-- 2 screenshots: the guide page in Arabic, the receipt with the money split.
-- The exact words of the 2 testers, unpolished, in their own language with a translation.
-- A photo of the two of them, with permission.
+On 15 December all main pages were opened on this computer and each returned the page:
+`/`, `/experiences`, `/experience/e1`, `/market`, `/product/p3`, `/guide/g1`,
+`/seller/s1`, `/impact`.
 
-Attach it if the dashboard takes files. If it does not, put it in a folder and link it.
+## 3. The test with two real people
 
-## 4. Numbers to state
+The test script is in [`docs/test-script.md`](test-script.md). The rule is simple: two
+people who are not on the team use the site, and we write down what they did not
+understand.
 
-Use the real ones from your test, not mine. If you do not have a number yet, write
-"not measured yet" and say when you will measure it. Judges trust a gap they can see.
+Results of the 15 December test are reported in the Milestone 3 form.
 
-| Measure | Target for 15 Dec |
-| --- | --- |
-| Real testers | 2 |
-| Bookings made during the test | 1 or more |
-| Orders made during the test | 1 or more |
-| Minutes from opening the site to a finished booking | under 4 |
-| Cost to run the pilot | under AED 100 |
+## 4. Honest limits
 
-## 5. What changed because of the test
+- **Sample data.** The guide and seller names, prices and phone numbers in
+  `vector/src/data-people.ts` and `vector/src/data-listings.ts` are still placeholders.
+  The real Al Mirfa guide and seller go in this week.
+- **No public link yet.** The site runs on this computer only. The database lives on
+  the disk, so it needs a host that keeps the disk between restarts.
+- **No login on the dashboards.** `/guide/g1` and `/seller/s1` are open to anyone who
+  knows the address. A shared key goes in before real visitor data is on a public URL.
+- **No card payment.** The visitor pays the guide on the day, cash or transfer. The
+  pilot tests whether a stranger will book at all, not whether a payment gateway works.
+- **No booking message yet.** The row is saved, and the guide is not told. The guide
+  checks their page. A message on each new booking is the next thing to build.
+- **One bug is known.** A booking date in the past is accepted. The date check is on
+  the list.
+- **Under-18 payment.** The student's payment route needs a legal check for under-18
+  work in Abu Dhabi. Say that you know it, and say who you asked. Do not hide it.
 
-Write 3 lines. "Tester 1 did not know the price was per person, so we changed the button
-to say AED 120 per person." This is the section that separates a real entry from a mockup.
+## 5. What comes next, by 19 December
 
-## 6. Honest limits
-
-- No card payment. The visitor pays the guide on the day. The pilot tests whether a
-  stranger will book at all, not whether a payment gateway works.
-- One town, three walks, three sellers. This is on purpose.
-- The student's payment route needs a legal check for under-18 work in Abu Dhabi.
-  Say that you know it, and say who you asked. Do not hide it.
+1. Real names, prices and phone numbers for one guide and one seller in Al Mirfa.
+2. A message when a booking arrives, an "ask the guide" WhatsApp button, and a
+   "sold out" state on each product.
+3. One real booking and one real order from outside the region.
+4. The site on a public link.
