@@ -67,7 +67,7 @@ the risk is whether a stranger books, not whether a gateway works.
 
 | Evidence | Where |
 | --- | --- |
-| 2 testers, own phones, their words | [LINK] |
+| 2 testers (Saad Ahmed, Aaqib Feroz), own phones: bookings `VEC-MQWWN`, `VEC-HGMAX`; order `ORD-YW3J4` | [milestone-3.md](milestone-3.md) |
 | Real booking, reference `VEC-…` | [SCREENSHOT] |
 | Real order from outside the region, reference `ORD-…` | [SCREENSHOT] |
 | Guide dashboard with money in it | [SCREENSHOT] |

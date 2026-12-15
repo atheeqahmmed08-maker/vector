@@ -80,9 +80,13 @@ limit on the text length, and no limit on how many forms one person sends.
 No public link exists. The site runs only on this computer. Most free hosts delete the
 disk when they restart, and that deletes the database.
 
-**h. No real person has used it.**
-Not one student, not one seller, not one visitor. Every number in `AIM.md` is a target,
-not a result.
+**h. Two classmates used it on 15 December. No real guide, seller or visitor yet.**
+Saad Ahmed and Aaqib Feroz, classmates at Gulf Asian English School, used the site on
+their own phones over a temporary link on 15 December. Saad booked the mangrove walk
+(`VEC-MQWWN`). Aaqib booked the same walk (`VEC-HGMAX`) and ordered 1 kg of dates
+(`ORD-YW3J4`). The details are in `docs/milestone-3.md`. No student guide, no seller
+and no visitor from outside the team has used it yet, and every number in `AIM.md` is
+still a target, not a result.
 
 **i. Use the careful number.**
 More than 700,000 people came to Liwa in 23 days. But only 147,900 people stayed in a
@@ -101,7 +105,7 @@ of the numbers, not something a report says. Tell a judge "our reading of the nu
 | Date | What happens | State of the file |
 | --- | --- | --- |
 | 10 Dec | Check-in 2. Not graded. | Text is ready in `docs/check-in-2.md`. Two brackets to fill. |
-| 15 Dec | Milestone 3. Pass or fail. Two real people must use the site. | Script is ready in `docs/test-script.md`. No tester found yet. |
+| 15 Dec | Milestone 3. Pass or fail. Two real people must use the site. | Done: two classmates on their own phones, two bookings and one order (`docs/milestone-3.md`). |
 | 19 Dec | Final submission. Pass or fail. | `docs/final-submission.md` has about 15 brackets. |
 | 23 Dec | Top 10 teams are named. | — |
 | 26 Dec | Demo day, Wedding Hall, Mezaira'a, Liwa. | `docs/demo-day.md` has the 3-minute script and 8 hard answers. |
@@ -119,8 +123,9 @@ Check-in 2 is due tomorrow night. It is the nearest task.
    guide" button. A "sold out, next catch" state on each product.
 4. **12 December.** Put the real names, prices and phone numbers in the two data files.
    Then set `VECTOR_SAMPLE=0` and check that no placeholder is left.
-5. **13 and 14 December.** Two testers, their own phones. You do not touch the screen.
-   Write down the first thing each one does not understand, and change one thing.
+5. **15 December: done.** Two classmates used it on their own phones. Two bookings and
+   one order are in the database. **16 December:** ask them what they did not
+   understand, and change one thing.
 6. **16 and 17 December.** One real booking and one real order that ships.
 7. **18 December.** Add the dashboard key. Deploy. Take the four screenshots.
 8. **19 December.** Submit the final entry.
@@ -142,6 +147,7 @@ Check-in 2 is due tomorrow night. It is the nearest task.
 
 ## 7. The gap, in one line
 
-The code works and the public repository now runs, so the gap is not engineering. The
-gap is that no one outside the team has used the site. Get two real testers before
-15 December and the entry is real.
+The code works, the public repository runs, and two people outside the team used the
+site on 15 December. The gap now is that the guide and the seller are still
+placeholders, and no real guide, seller or visitor has used it. Fill the two data files
+and get one real booking and one real order before 19 December.
