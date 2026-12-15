@@ -45,11 +45,32 @@ On 15 December all main pages were opened on this computer and each returned the
 
 ## 3. The test with two real people
 
-The test script is in [`docs/test-script.md`](test-script.md). The rule is simple: two
-people who are not on the team use the site, and we write down what they did not
-understand.
+On the evening of 15 December 2026, two people outside the team used the site, each on
+their own phone, over a temporary public link. Both are classmates at Gulf Asian
+English School.
 
-Results of the 15 December test are reported in the Milestone 3 form.
+| | Tester 1 | Tester 2 |
+| --- | --- | --- |
+| Name | Saad Ahmed | Aaqib Feroz |
+| Role | Classmate, Gulf Asian English School | Classmate, Gulf Asian English School |
+| Walk booked | Mangrove line at low tide | Mangrove line at low tide |
+| Trip date | 18 December 2026 | 18 December 2026 |
+| People | 1 | 1 |
+| Amount | AED 120 | AED 120 |
+| Receipt | `VEC-MQWWN` | `VEC-HGMAX` |
+| Order | — | Khalas dates, 1 kg, AED 45, receipt `ORD-YW3J4` |
+
+- Both bookings and the order are saved in the database, and they show on `/guide/g1`
+  and `/seller/s2`.
+- The link was `https://e3f6fe400e8a99.app.lhr.life`. It is a temporary tunnel to this
+  computer and is now stopped.
+- We did not record their words yet. We ask them on 16 December and put their answers in
+  the final entry.
+- What the test showed: the receipts still say "Placeholder Guide" and "Placeholder
+  Farm". That is why the real names and prices go in this week.
+
+The test script is in [`docs/test-script.md`](test-script.md). The rule is simple: two
+people who are not on the team use the site, and we write down what they did.
 
 ## 4. Honest limits
 
