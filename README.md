@@ -93,6 +93,7 @@ The project notes record a usability test on 15 December 2026: two classmates ma
 
 ## Hackathon materials
 
+- [Detailed product and site guide](docs/PROJECT-GUIDE.md)
 - [Project aim](AIM.md)
 - [Project brief](BRIEF.md)
 - [Evidence and plan](PLAN.md)

@@ -10,3 +10,8 @@ data/
 
 # macOS
 .DS_Store
+
+# Runtime dependencies and local data
+node_modules/
+vector/node_modules/
+vector/data/
