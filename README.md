@@ -26,7 +26,7 @@ Vector is a bilingual, phone-first prototype for Al Dhafra, Abu Dhabi. It explor
 
 Built by **Project Phantom** for **Tatweer Hackathon, Edition 2 · Track 2: Community**.
 
-> **Prototype status:** demo only. Guides, sellers, listings, prices, and images are examples. Booking and order forms are disabled. No live service or public deployment is configured.
+> **Prototype status:** sample guides and sellers. Static pages display an illustrative pass. The Bun booking and order routes require live configuration. Payments are off by default. No public deployment has been verified.
 
 ## The idea
 
@@ -67,7 +67,7 @@ All imagery is labelled as illustration/demo artwork in the site.
 - Experience listings with working town and category filters.
 - Sample experience and product detail pages.
 - Sample local goods market and illustrated regional map.
-- Demo receipts and private guide/seller dashboards.
+- Illustrative passes, QR passes on the configured server, and private guide/seller dashboards.
 - Seller profile registration with a unique ID and QR code.
 - Demo labels and illustration captions throughout the prototype.
 
@@ -87,7 +87,7 @@ The SQLite database is created locally at `vector/data/vector.db` on first run. 
 
 ## Demo and live configuration
 
-The app stays in demo mode unless all three live settings are provided:
+The server requires all three live settings to save bookings and orders:
 
 | Variable | Purpose |
 | --- | --- |
@@ -98,7 +98,7 @@ The app stays in demo mode unless all three live settings are provided:
 | `VECTOR_PUBLIC_URL` | Canonical public origin used when generating seller QR codes |
 | `VECTOR_DB` | Optional path for the SQLite database file |
 
-Demo mode disables booking and ordering and does not collect visitor form details. Live mode is not configured for this project. Do not enable it until a real recipient, notification endpoint, persistent hosting, and appropriate permissions are confirmed.
+With live mode off, server booking and order submissions are rejected. Static booking pages can display a pass in the browser without saving it. Payments are disabled by default with `VECTOR_ACCEPT_PAYMENTS` unset or 0. The illustrative fee is AED 100 per person. Vector takes no commission now or from 2027 onward. Confirm hosting, recipients and permissions before enabling live mode.
 
 To inspect the team dashboards locally, configure a private key:
 

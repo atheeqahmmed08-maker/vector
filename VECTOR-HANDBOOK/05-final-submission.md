@@ -133,30 +133,25 @@ Prototype: `[NEEDED: working public link]`. As of 17 December there is **no publ
 link**; the site runs on a local computer at `http://127.0.0.1:3000`.
 Source: `https://github.com/atheeqahmmed08-maker/vector`.
 
-What exists in the prototype:
+What exists in the current prototype
 
-- An editorial home page with working town and experience-type search, experiences
-  list with working filters, experience detail pages, local goods, product detail
-  pages, receipts and an "Our approach" page, in Arabic and English, phone-first.
-- Booking and order functions depend on the server's live configuration. With live
-  bookings off, the server does not create bookings or orders. The static visit form
-  can display an illustrative pass in the browser; it is not a saved booking.
-- A local database with the **test records** from 15 December. The guide and seller
-  pages are locked behind `VECTOR_DASHBOARD_KEY`; without a key they fail closed.
-- The experience pages list an illustrative hosted-experience fee of AED 100 per
-  person. The booking code uses server-side prices and rejects past dates when enabled;
-  the listed amount is not currently collected.
-- A configurable webhook field for booking notifications. **No webhook or provider is
-  configured, so notifications do not work yet.** Live bookings stay off unless the
-  webhook, the dashboard key and `VECTOR_LIVE=1` are all set.
-- Listings say "Sample listing", profiles say "Sample profile", and images are
-  captioned "Illustration". The images are AI-generated demo visuals for walks, goods,
-  profiles and editorial banners; they are not photos of real people or places.
-- Experience pages display AED 100 per person as an illustrative hosted-experience
-  fee. They state that the site does not collect payment, and let visitors choose a
-  preferred method: online or directly to the tour assistant. That choice is for
-  illustration; no money is collected while payment processing is disabled. No
-  regional entry ticket or pass is sold by Vector.
+## Current implementation
+
+Vector is a proposed nonprofit service connecting Al Dhafra visitors with local tour assistants and sellers. Vector takes no platform commission now or from 2027 onward. Guides and sellers retain the full amount they earn. Operating costs and funding still need to be confirmed.
+
+The site lists an illustrative hosted-experience fee of AED 100 per person. Visitors can choose online or direct-to-guide payment as a preference. Payment processing is disabled by default, and no money is collected in the illustrative flow. The fee is for a hosted experience, not regional entry.
+
+The static pages let visitors view experience details, enter visit information, select a payment preference and display a printable pass locally. They do not save bookings or generate a server-verified QR. The Bun application can save bookings and generate QR passes when live mode is configured with a dashboard key and notification webhook. Payment processing has a separate setting and is off by default. Seller and guide data remain sample content until verified.
+
+## Evidence and limits
+
+Project notes record two sample bookings and one sample order made by two classmates on 15 December 2026. No payment or delivery occurred. These records establish limited usability activity. Real guide income, seller sales and visitor outcomes remain unverified. Public deployment, operator permissions, hosting costs and notification delivery require confirmation. Any work involving guides under 18 needs appropriate guardian consent and confirmation of applicable requirements.
+
+## Hackathon
+
+Tatweer Hackathon Edition 2, Track 2 Community asks who in Al Dhafra benefits, what they gain and what proof shows the solution works. The official brief does not require Vector to earn a commission. The final submission deadline is 19 December 2026 at 23:59 UAE time. Check the dashboard for actual submission status.
+
+[Official track brief](https://tatweerhackathon.com/hackathon) · [Schedule](https://tatweerhackathon.com/schedule) · [FAQ](https://tatweerhackathon.com/faq)
 
 ## The economics
 
@@ -168,7 +163,7 @@ What exists in the prototype:
 | Vector platform fee / commission | 0% now and from 2027 onward | Vector is an NGO and will not take a cut of guide fees or seller orders |
 | Payment options shown | Online or directly to the tour assistant | Preference is illustrative; payment processing is disabled |
 | Cost to run | `[NEEDED]` | Not measured |
-| Example season income | Not claimed | No paid guide or completed seller order exists |
+| Example season income | Not claimed | No paid guide exists |
 
 The site does not collect money. The AED 100 per-person amount is illustrative, and
 visitors can select online payment or direct payment to the guide as a preference in
@@ -197,14 +192,13 @@ has no platform fee or commission, including from 2027 onward.
 - Changes made after the test, up to 17 December:
   - The site now runs in demo mode with an editorial travel-publication layout and
     working town and type filters.
-  - Booking and order forms are disabled. Detail pages say "Prototype only — no
-    booking or order is sent." No personal details are collected.
+  - Static visit forms display an illustrative pass locally. Server booking and order routes require live configuration. Payments are off by default.
   - Listings and profiles are labelled "Sample listing" and "Sample profile".
   - Images are AI-generated demo visuals, captioned "Illustration" or "Illustration ·
     demo image, not a real photograph".
   - Guide and seller pages are locked behind a private dashboard key.
   - The live-mode path rejects past booking dates.
-  - Public receipts no longer show the visitor's name or email.
+  - Tour passes include the visitor name and guide name. Treat pass links as private.
   - At the 17 December snapshot, the public site showed no fee or commission claims.
 - What could not be done by 17 December: a real guide and seller, a live notification
   path, a host with a disk, a customer from outside the team, or confirmed legal advice

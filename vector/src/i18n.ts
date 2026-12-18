@@ -87,8 +87,8 @@ export const strings: Dict = {
   form_address: { en: "Delivery address", ar: "عنوان التسليم" },
   confirm: { en: "Confirm", ar: "تأكيد" },
   pay_note: {
-    en: "No card needed. You pay your guide on the day, in cash or by transfer. The guide keeps 100%.",
-    ar: "لا حاجة لبطاقة. تدفع للدليل في اليوم نفسه، نقدًا أو تحويلًا. ويحتفظ الدليل بكامل المبلغ.",
+    en: "For illustration, choose online or direct payment to your guide. The site will not collect payment. The guide keeps the full fee.",
+    ar: "للتوضيح، اختر الدفع عبر الإنترنت أو مباشرة للدليل. لن يحصّل الموقع أي مبلغ. يحتفظ الدليل بالرسوم كاملة.",
   },
   order_note: {
     en: "Pay on delivery. The seller packs it and the guide follows up.",
@@ -134,8 +134,8 @@ export const strings: Dict = {
   impact_sellers: { en: "Paid to local sellers", ar: "دُفع للبائعين المحليين" },
   impact_after: { en: "Orders placed after the trip", ar: "طلبات بعد الرحلة" },
   impact_note: {
-    en: "Vector takes no fee in the pilot. From 2027, a 10% fee pays for the next student's training.",
-    ar: "لا تأخذ فيكتور أي عمولة في التجربة. ومن ٢٠٢٧، تمول عمولة ١٠٪ تدريب الطالب التالي.",
+    en: "Vector is an NGO and takes no platform fee or commission. The guide or seller keeps the full amount; Vector does not plan to take a cut in 2027 or later.",
+    ar: "فيكتور منظمة غير ربحية ولا تأخذ أي رسوم أو عمولة من المنصة الآن ولا من عام ٢٠٢٧ فصاعدًا. يحتفظ الدليل أو البائع بالمبلغ كاملًا.",
   },
 
   not_found: { en: "That page is not here.", ar: "هذه الصفحة غير موجودة." },

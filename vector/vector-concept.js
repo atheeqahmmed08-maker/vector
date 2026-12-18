@@ -32,6 +32,17 @@ if (filterForm) {
   });
   townFilter.addEventListener("change", () => applyExperienceFilters());
   typeFilter.addEventListener("change", () => applyExperienceFilters());
+  const experienceRoutes = cards.map((card) => ({ card, id: card.getAttribute("href")?.match(/\/experience\/(e[1-5])/)?.[1] }));
+  for (const route of experienceRoutes) {
+    if (route.id) route.card.href = `experience-details.html?experience=${route.id}`;
+  }
+  if (window.location.protocol !== "file:") {
+    fetch("/api/health", { cache: "no-store" }).then((response) => response.ok ? response.json() : null).then((health) => {
+      if (health?.bookingEnabled) {
+        for (const route of experienceRoutes) if (route.id) route.card.href = `/experience/${route.id}?lang=en`;
+      }
+    }).catch(() => {});
+  }
 }
 
 let sellers = [];

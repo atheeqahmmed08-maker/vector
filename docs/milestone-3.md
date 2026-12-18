@@ -1,3 +1,5 @@
+> Historical record from the December 2026 preparation and testing period. Prices, feature descriptions and plans below reflect that snapshot. For current behavior see [the project guide](PROJECT-GUIDE.md).
+
 # Milestone 3 — Vector working core
 
 Vector is a phone-first site in Arabic and English. A student in Al Mirfa makes one page

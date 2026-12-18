@@ -3,22 +3,17 @@
 The aim is in `AIM.md`. This file is how we get to 19 December and 26 December, and
 what we will not do.
 
-## The honest position on 17 December
+## Current implementation
 
-- The prototype runs in **demo mode** as an editorial travel-style site. Home search
-  and the experiences filters work by town and type. Listings and profiles are sample
-  content, and every image is captioned as an illustration.
-- Booking and order forms are **disabled** in demo mode. Detail pages say "Prototype
-  only — no booking or order is sent." No personal details are collected. The guide
-  and seller pages are locked behind `VECTOR_DASHBOARD_KEY`. In the live-mode path,
-  past dates are rejected on the server.
-- On 15 December two classmates outside the team used the site on their own phones.
-  They made two bookings (`VEC-MQWWN`, `VEC-HGMAX`) and one order (`ORD-YW3J4`). They
-  are testers, not customers. No money was paid and no order was delivered.
-- No real guide, seller, customer, quote, public URL nor submission confirmation is
-  stored in this project.
-- Every remaining deadline is about getting real facts or stating plainly that they
-  are missing, not about more decoration.
+Vector is a proposed nonprofit service connecting Al Dhafra visitors with local tour assistants and sellers. Vector takes no platform commission now or from 2027 onward. Guides and sellers retain the full amount they earn. Operating costs and funding still need to be confirmed.
+
+The site lists an illustrative hosted-experience fee of AED 100 per person. Visitors can choose online or direct-to-guide payment as a preference. Payment processing is disabled by default, and no money is collected in the illustrative flow. The fee is for a hosted experience, not regional entry.
+
+The static pages let visitors view experience details, enter visit information, select a payment preference and display a printable pass locally. They do not save bookings or generate a server-verified QR. The Bun application can save bookings and generate QR passes when live mode is configured with a dashboard key and notification webhook. Payment processing has a separate setting and is off by default. Seller and guide data remain sample content until verified.
+
+## Evidence and limits
+
+Two classmates created two sample bookings and one sample order on 15 December. No payment or delivery occurred. Historical records are retained in the milestone documents. Public hosting and submission status remain unconfirmed.
 
 ## The numbers we can defend
 
@@ -32,24 +27,17 @@ what we will not do.
 
 All links were opened and checked on 10 December 2026.
 
-Read those numbers together and one thing is clear: most festival visitors do not stay
-in a hotel in Al Dhafra. They drive in for the day and drive back. So the visitor who
-"flies home" is the smaller case. The bigger case is the visitor who drives back to
-Abu Dhabi or Dubai and orders the same dates next month.
+These figures describe different populations and periods. They cannot establish how many festival visitors stayed overnight or drove home. A visitor who returns to Abu Dhabi or Dubai and orders later is one possible user scenario.
 
-**This paragraph is our own reading, not a finding in a report.** The reports give the
-visitor count and the hotel guest count. They do not say where the other visitors
-stayed, or how many drove home the same day. We infer the drive-back from the two
-numbers. Say "our reading of the numbers" when a judge asks for the source.
+The reports give the visitor count and the hotel guest count. They do not establish where festival visitors stayed or how they travelled. Validate the return-order scenario with visitors.
 
 ## The money model: measured, planned and assumed
 
 | Item | State |
 | --- | --- |
-| Vector fee in the pilot | 0%. This is the current offer. |
 | Guide keeps | 100% of the walk fee. This is the design, not yet tested with a paid walk. |
 | Seller keeps | 100% of the order. This is the design, not yet tested with a paid order. |
-| Vector platform fee / commission | 0% now and from 2027 onward | Vector is an NGO and will not take a cut from guide fees or seller orders. |
+| Vector platform fee / commission | 0% now and from 2027 onward. Vector is an NGO and will not take a cut from guide fees or seller orders. |
 | Cost to run | Not measured. Needs a real hosting quote and a domain decision. |
 | Payment to a guide under 18 | **Unresolved.** Needs guardian consent and confirmation from the relevant authority. No paid bookings until then. |
 
@@ -70,7 +58,7 @@ or commission from guides or sellers.
    labels them as illustrations and sample content; they are not photos of real
    people or places.
 
-Nothing else before 19 December. No payment gateway, no app, no map, no AI feature.
+Prioritize the working visitor flow, evidence and clear limitations before submission.
 
 ## Do not build, and do not claim
 
@@ -78,8 +66,7 @@ Nothing else before 19 December. No payment gateway, no app, no map, no AI featu
   **not used to carry visitors**, and saying otherwise will cost you the room.
 - Do not claim a live service, a customer, a sale, a payment, a delivery or a quote
   that does not exist in the records.
-- Show the AED 100 per-person hosted-experience fee as illustrative, state that the
-  site does not collect payment, and explain Vector's zero-commission NGO policy.
+- Explain the NGO policy consistently. Vector takes no platform commission.
 - Do not invent a role, a phone number, a URL, an authority approval or a submission
   confirmation.
 - Do not describe the two testers as customers.

@@ -1,3 +1,5 @@
+> Historical record from the December 2026 preparation and testing period. Prices, feature descriptions and plans below reflect that snapshot. For current behavior see [the project guide](../docs/PROJECT-GUIDE.md).
+
 # Demo day — 26 December, Track 2: Community, Liwa
 
 Wedding Hall, Mezaira'a. Top 10 teams only, in person, in English. Travel and

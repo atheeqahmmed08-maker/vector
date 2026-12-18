@@ -23,6 +23,11 @@ CREATE TABLE IF NOT EXISTS bookings (
   trip_date TEXT NOT NULL,
   amount INTEGER NOT NULL,
   note TEXT,
+  payment_status TEXT NOT NULL DEFAULT 'pending',
+  payment_method TEXT,
+  stripe_session_id TEXT,
+  paid_at TEXT,
+  pass_token TEXT UNIQUE,
   created_at TEXT NOT NULL
 );
 
@@ -49,6 +54,19 @@ CREATE TABLE IF NOT EXISTS seller_profiles (
   created_at TEXT NOT NULL
 );
 `);
+
+const bookingColumns = db.query("PRAGMA table_info(bookings)").all() as Array<{ name: string }>;
+if (!bookingColumns.some((column) => column.name === "payment_status")) db.exec("ALTER TABLE bookings ADD COLUMN payment_status TEXT NOT NULL DEFAULT 'pending'");
+if (!bookingColumns.some((column) => column.name === "payment_method")) db.exec("ALTER TABLE bookings ADD COLUMN payment_method TEXT");
+if (!bookingColumns.some((column) => column.name === "stripe_session_id")) db.exec("ALTER TABLE bookings ADD COLUMN stripe_session_id TEXT");
+if (!bookingColumns.some((column) => column.name === "paid_at")) db.exec("ALTER TABLE bookings ADD COLUMN paid_at TEXT");
+if (!bookingColumns.some((column) => column.name === "pass_token")) {
+  db.exec("ALTER TABLE bookings ADD COLUMN pass_token TEXT");
+  const unassignedPasses = db.query("SELECT id FROM bookings WHERE pass_token IS NULL").all() as Array<{ id: number }>;
+  const setPassToken = db.query("UPDATE bookings SET pass_token = ? WHERE id = ?");
+  for (const row of unassignedPasses) setPassToken.run(randomUUID().replaceAll("-", ""), row.id);
+  db.exec("CREATE UNIQUE INDEX IF NOT EXISTS bookings_pass_token_unique ON bookings(pass_token)");
+}
 
 const profileColumns = db.query("PRAGMA table_info(seller_profiles)").all() as Array<{ name: string }>;
 if (!profileColumns.some((column) => column.name === "offerings")) {
@@ -108,6 +126,11 @@ export type Booking = {
   trip_date: string;
   amount: number;
   note: string | null;
+  payment_status: "pending" | "paid" | "not_collected";
+  payment_method: string | null;
+  stripe_session_id: string | null;
+  paid_at: string | null;
+  pass_token: string;
   created_at: string;
 };
 
@@ -144,8 +167,8 @@ export function createBooking(input: {
 }): Booking {
   const row = db
     .query(
-      `INSERT INTO bookings (ref, experience_id, guide_id, visitor, email, phone, people, trip_date, amount, note, created_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING *`
+      `INSERT INTO bookings (ref, experience_id, guide_id, visitor, email, phone, people, trip_date, amount, note, pass_token, created_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING *`
     )
     .get(
       ref("VEC"),
@@ -158,9 +181,34 @@ export function createBooking(input: {
       input.tripDate,
       input.amount,
       input.note,
+      randomUUID().replaceAll("-", ""),
       new Date().toISOString()
     ) as Booking;
   return row;
+}
+
+export function markBookingPaid(bookRef: string, method: "guide_direct" | "stripe", stripeSessionId?: string): Booking | null {
+  return (db.query(
+    `UPDATE bookings
+     SET payment_status = 'paid', payment_method = ?, stripe_session_id = COALESCE(?, stripe_session_id), paid_at = COALESCE(paid_at, ?)
+     WHERE ref = ? AND payment_status = 'pending'
+     RETURNING *`
+  ).get(method, stripeSessionId ?? null, new Date().toISOString(), bookRef) as Booking | null) ?? bookingByRef(bookRef);
+}
+
+export function setStripeSession(bookRef: string, sessionId: string): boolean {
+  return db.query("UPDATE bookings SET stripe_session_id = ?, payment_method = 'stripe' WHERE ref = ? AND payment_status = 'pending'").run(sessionId, bookRef).changes > 0;
+}
+
+export function chooseGuidePayment(bookRef: string): boolean {
+  return db.query("UPDATE bookings SET payment_method = 'guide_direct' WHERE ref = ? AND payment_status = 'pending'").run(bookRef).changes > 0;
+}
+
+export function setBookingNoCharge(bookRef: string): Booking | null {
+  return (db.query(
+    `UPDATE bookings SET payment_status = 'not_collected', payment_method = 'no_charge'
+     WHERE ref = ? AND payment_status = 'pending' RETURNING *`
+  ).get(bookRef) as Booking | null) ?? bookingByRef(bookRef);
 }
 
 export function createOrder(input: {
@@ -192,6 +240,10 @@ export function createOrder(input: {
 
 export function bookingByRef(bookRef: string): Booking | null {
   return (db.query("SELECT * FROM bookings WHERE ref = ?").get(bookRef) as Booking) ?? null;
+}
+
+export function bookingByPassToken(passToken: string): Booking | null {
+  return (db.query("SELECT * FROM bookings WHERE pass_token = ?").get(passToken) as Booking) ?? null;
 }
 
 export function orderByRef(orderRef: string): Order | null {

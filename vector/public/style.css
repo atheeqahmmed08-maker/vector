@@ -742,6 +742,11 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
   border: 1px solid var(--line);
   border-radius: var(--radius);
 }
+.payment-choice { margin: 1rem 0; padding: 1rem; border: 1px solid var(--line, #ded3c2); border-radius: 14px; background: rgba(255, 255, 255, .55); }
+.payment-choice h3 { margin: 0 0 .4rem; }
+.payment-choice p { margin: .4rem 0 .8rem; }
+.pass-qr { display: block; width: min(180px, 60vw); height: auto; margin: 1rem auto; padding: .55rem; border: 1px solid var(--line, #ded3c2); border-radius: 12px; background: white; }
+.btn.small { padding: .4rem .65rem; font-size: .8rem; }
 .receipt .ref {
   display: inline-block;
   padding: 2px 9px;

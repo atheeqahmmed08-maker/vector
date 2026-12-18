@@ -1,8 +1,9 @@
 /**
  * SAMPLE PEOPLE
  * -------------
- * These are sample profiles, not real people. The names, ages, schools, towns,
- * stories and "since" dates are sample content for the prototype.
+ * These are sample profile records for the prototype. Assistant names and
+ * towns follow the names already shown on discover.html; ages, schools, bios,
+ * and "since" dates are examples and must be confirmed before live use.
  * No phone numbers are stored here. The profile images are AI-generated demo
  * visuals and are labelled as illustrations, not real people.
  *
@@ -14,8 +15,8 @@ import type { Guide, Seller } from "./types";
 export const guides: Guide[] = [
   {
     id: "g1",
-    name: "Demo Guide",
-    nameAr: "دليل تجريبي",
+    name: "Rithish",
+    nameAr: "ريثيش",
     age: 16,
     school: "Sample school, Al Mirfa",
     schoolAr: "مدرسة تجريبية، المرفأ",
@@ -30,8 +31,8 @@ export const guides: Guide[] = [
   },
   {
     id: "g2",
-    name: "Demo Guide 2",
-    nameAr: "دليل تجريبي ٢",
+    name: "Aaqib",
+    nameAr: "عاقب",
     age: 17,
     school: "Sample school, Ghayathi",
     schoolAr: "مدرسة تجريبية، غياثي",
@@ -43,6 +44,22 @@ export const guides: Guide[] = [
     image: "/img/g2.jpg",
     imageAlt: "Illustration of a young guide at a date farm, not a real person",
     imageAltAr: "رسم توضيحي لدليل شاب في مزرعة نخيل، وليس شخصًا حقيقيًا",
+  },
+  {
+    id: "g3",
+    name: "Atheeq",
+    nameAr: "عتيق",
+    age: 18,
+    school: "Sample school, Liwa",
+    schoolAr: "مدرسة تجريبية، ليوا",
+    town: "Liwa",
+    townAr: "ليوا",
+    bio: "Sample profile. A local tour assistant in Liwa would introduce visitors to the oasis and desert landscape.",
+    bioAr: "ملف تجريبي. يعرّف مساعد جولات محلي في ليوا الزوار بالواحة والمناظر الصحراوية.",
+    since: "Sample",
+    image: "/img/g2.jpg",
+    imageAlt: "Illustration of a tour assistant in a desert landscape, not a real person",
+    imageAltAr: "رسم توضيحي لمساعد جولات في منظر صحراوي، وليس شخصًا حقيقيًا",
   },
 ];
 

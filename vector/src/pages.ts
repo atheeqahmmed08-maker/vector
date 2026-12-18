@@ -220,13 +220,17 @@ export function experienceList(lang: Lang, rawTown = "", rawCategory = "") {
 </main>`;
 }
 
-function liveBookingForm(lang: Lang, e: Experience, error?: string): string {
+function liveBookingForm(lang: Lang, e: Experience, g: Guide, error?: string): string {
   const min = localToday();
-  return `<form class="stack-form" method="post" action="/book" data-price="${e.price}" data-label="${esc(t(lang, "confirm"))}">
-    <h2>${esc(t(lang, "live_form_title"))}</h2>
+  const localGuides = guides.filter((candidate) => candidate.town === g.town);
+  const guideOptions = localGuides.map((candidate) => `<option value="${esc(candidate.id)}"${candidate.id === g.id ? " selected" : ""}>${esc(L(lang, candidate.name, candidate.nameAr))}</option>`).join("");
+  return `<form class="stack-form" method="post" action="/book" data-price="${e.price}" data-label="${esc(lang === "ar" ? "Continue to payment options" : "Continue to payment options")}">
+    <h2>${esc(lang === "ar" ? "بياناتك ومساعد الجولة" : "Your details and tour assistant")}</h2>
     ${error ? `<p class="form-error" role="alert">${esc(error)}</p>` : ""}
     <input type="hidden" name="experienceId" value="${esc(e.id)}">
     <input type="hidden" name="lang" value="${lang}">
+    <label for="tour-assistant">${esc(lang === "ar" ? "اختر مساعد جولتك" : "Choose your tour assistant")}</label>
+    <select id="tour-assistant" name="guideId" required>${guideOptions}</select>
     <label for="visitor">${esc(t(lang, "form_name"))}</label>
     <input id="visitor" name="visitor" required maxlength="120" autocomplete="name">
     <div class="row">
@@ -251,8 +255,8 @@ function liveBookingForm(lang: Lang, e: Experience, error?: string): string {
     </div>
     <label for="note">${esc(t(lang, "form_note"))}</label>
     <textarea id="note" name="note" rows="2" maxlength="500"></textarea>
-    <button class="btn clay" type="submit">${esc(t(lang, "confirm"))} · ${aed(e.price)}</button>
-    <p class="note">${esc(t(lang, "live_booking_note"))}</p>
+    <button class="btn clay" type="submit">${esc(lang === "ar" ? "اختيار طريقة الدفع" : "Choose payment preference")} · ${aed(e.price)} ${esc(t(lang, "per_person"))}</button>
+    <p class="note">${esc(lang === "ar" ? "رسوم التجربة التوضيحية 100 درهم للشخص. يمكنك اختيار الدفع عبر الإنترنت أو مباشرة لمساعد الجولة؛ لن يتم تحصيل أي مبلغ على هذا الموقع." : "Illustrative experience fee: AED 100 per person. Choose online or direct payment to the tour assistant; this site will not collect payment.")}</p>
   </form>
   <script>${totalScript}</script>`;
 }
@@ -290,7 +294,7 @@ export function experienceDetail(lang: Lang, e: Experience, g: Guide, error?: st
           <div><dt>${esc(t(lang, "fact_duration"))}</dt><dd>${e.minutes} ${esc(t(lang, "minutes"))}</dd></div>
           <div><dt>${esc(t(lang, "fact_type"))}</dt><dd>${esc(cat)}</dd></div>
           <div><dt>${esc(t(lang, "fact_season"))}</dt><dd>${esc(L(lang, e.months, e.monthsAr))}</dd></div>
-          <div><dt>${esc(t(lang, "fact_price"))}</dt><dd>${aed(e.price)} ${esc(t(lang, "per_person"))}</dd></div>
+          <div><dt>${esc(t(lang, "fact_price"))}</dt><dd>${aed(e.price)} ${esc(t(lang, "per_person"))} · ${esc(lang === "ar" ? "للتوضيح فقط" : "illustrative only")}</dd></div>
         </dl>
       </div>
       <aside class="detail-aside">
@@ -308,7 +312,7 @@ export function experienceDetail(lang: Lang, e: Experience, g: Guide, error?: st
         </div>
         ${
           LIVE
-            ? liveBookingForm(lang, e, error)
+            ? liveBookingForm(lang, e, g, error)
             : `<div class="proto-panel">
                 <h2>${esc(t(lang, "disabled_title"))}</h2>
                 <p>${esc(t(lang, "disabled_body"))}</p>

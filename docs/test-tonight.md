@@ -1,3 +1,5 @@
+> Historical record from the December 2026 preparation and testing period. Prices, feature descriptions and plans below reflect that snapshot. For current behavior see [the project guide](PROJECT-GUIDE.md).
+
 # Test tonight — 15 December (old local note)
 
 > **Old note, not current.** The temporary link below is dead and the site now runs in

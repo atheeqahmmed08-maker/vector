@@ -1,3 +1,5 @@
+> Historical record from the December 2026 preparation and testing period. Prices, feature descriptions and plans below reflect that snapshot. For current behavior see [the project guide](PROJECT-GUIDE.md).
+
 # Milestone 3 — the three fields (historical local file)
 
 > **Historical, 17 December 2026.** The Milestone 3 deadline (15 December, 23:59)

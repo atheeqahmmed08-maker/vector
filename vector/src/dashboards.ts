@@ -4,28 +4,60 @@ import type { Experience, Guide, Product, Seller } from "./content";
 import { experiences, products } from "./content";
 import type { Booking, Order, SellerProfile } from "./db";
 import { aed, esc, avatar, L } from "./html";
-import { LIVE } from "./config";
+import { LIVE, PAYMENTS_ENABLED } from "./config";
 
-export function bookingReceipt(lang: Lang, b: Booking, e: Experience, g: Guide) {
+export function bookingPayment(lang: Lang, b: Booking, e: Experience, g: Guide, notice = "", directSelected = false, stripeAvailable = false) {
+  const title = L(lang, e.title, e.titleAr);
+  const host = L(lang, g.name, g.nameAr);
+  const place = L(lang, e.place, e.placeAr);
+  return `<main id="main" class="wrap detail-wrap narrow">
+    <p class="kicker">${esc(b.ref)} · ${esc(lang === "ar" ? (PAYMENTS_ENABLED ? "الدفع" : "تصريح الزيارة") : (PAYMENTS_ENABLED ? "Payment" : "Visit pass"))}</p>
+    <h1>${esc(lang === "ar" ? (PAYMENTS_ENABLED ? "أكمل دفع الجولة" : "تصريح الزيارة جاهز") : (PAYMENTS_ENABLED ? "Complete your tour payment" : "Your visit pass is ready"))}</h1>
+    <div class="receipt">
+      <p><b>${esc(title)}</b><br>${esc(b.trip_date)} · ${b.people} ${esc(t(lang, "form_people"))}<br>${esc(place)}</p>
+      <p>${esc(lang === "ar" ? "مساعد الجولة" : "Tour assistant")}: <b>${esc(host)}</b></p>
+      <p class="price">${aed(b.amount)} <small>${b.people} × ${aed(e.price)} ${esc(t(lang, "per_person"))}</small></p>
+      ${notice ? `<p class="note" role="status">${esc(notice)}</p>` : ""}
+      <div style="${PAYMENTS_ENABLED ? "" : "display:none"}">
+      <h2>${esc(lang === "ar" ? "اختر طريقة الدفع" : "Choose how to pay")}</h2>
+      <section class="payment-choice"><h3>${esc(lang === "ar" ? "الدفع لمساعد الجولة" : "Pay the tour assistant")}</h3>
+        <p>${esc(lang === "ar" ? "ادفع نقدًا أو بتحويل عند اللقاء مع مساعد الجولة في الموعد المتفق عليه. سيؤكد المساعد استلام المبلغ قبل إصدار التصريح." : "Pay in cash or by transfer when you meet your tour assistant at the agreed time. The assistant will confirm receipt before your pass is issued.")}</p>
+        ${directSelected ? `<p class="badge wait">${esc(lang === "ar" ? "تم اختيار الدفع المباشر · بانتظار تأكيد المساعد" : "Direct payment selected · waiting for assistant confirmation")}</p>` : `<form method="post" action="/pay/direct/${encodeURIComponent(b.ref)}"><input type="hidden" name="lang" value="${lang}"><button class="btn ghost" type="submit">${esc(lang === "ar" ? "اختيار الدفع المباشر" : "Choose direct payment")}</button></form>`}
+      </section>
+      ${stripeAvailable ? `<section class="payment-choice"><h3>${esc(lang === "ar" ? "الدفع عبر الإنترنت" : "Pay online")}</h3><p>${esc(lang === "ar" ? "ادفع الآن عبر صفحة الدفع الآمنة." : "Pay now through the secure checkout page.")}</p><form method="post" action="/pay/online/${encodeURIComponent(b.ref)}"><input type="hidden" name="lang" value="${lang}"><button class="btn clay" type="submit">${esc(lang === "ar" ? "الدفع الآمن عبر الإنترنت" : "Pay securely online")} · ${aed(b.amount)}</button></form></section>` : `<p class="note">${esc(lang === "ar" ? "الدفع عبر الإنترنت غير مُفعّل لهذا المساعد بعد. يمكنك اختيار الدفع المباشر أعلاه." : "Online checkout is not enabled for this tour assistant yet. You can choose direct payment above.")}</p>`}
+      <p class="note">${esc(lang === "ar" ? "لن يصدر تصريح حتى تأكيد الدفع." : "No pass is issued until payment is confirmed.")}</p>
+      </div>
+      ${PAYMENTS_ENABLED ? "" : `<h2>${esc(lang === "ar" ? "اختر طريقة الدفع المفضلة" : "Choose your preferred payment method")}</h2><p>${esc(lang === "ar" ? "لأغراض التوضيح فقط، لن يتم تحصيل أي مبلغ هنا. رسوم التجربة 100 درهم للشخص." : "For illustration only, this site will not collect payment. The experience fee is AED 100 per person.")}</p><form class="payment-choice" method="get" action="/pass/${encodeURIComponent(b.pass_token)}"><input type="hidden" name="lang" value="${lang}"><label><input type="radio" name="payment" value="online" checked> ${esc(lang === "ar" ? "الدفع عبر الإنترنت" : "Pay online")}</label><label><input type="radio" name="payment" value="guide"> ${esc(lang === "ar" ? "الدفع مباشرة لمساعد الجولة" : "Pay the tour assistant directly")}</label><button class="btn clay" type="submit">${esc(lang === "ar" ? "عرض التصريح" : "View your pass")}</button></form>`}
+    </div>
+    <div class="actions"><a class="btn ghost" href="/experiences?lang=${lang}">${esc(t(lang, "receipt_experiences"))}</a></div>
+  </main>`;
+}
+
+export function bookingReceipt(lang: Lang, b: Booking, e: Experience, g: Guide, qrDataUrl: string, paymentPreference = "online") {
   const title = L(lang, e.title, e.titleAr);
   const place = L(lang, e.place, e.placeAr);
   const host = L(lang, g.name, g.nameAr);
   const hostAlt = L(lang, g.imageAlt ?? host, g.imageAltAr ?? host);
   return `<main id="main" class="wrap detail-wrap narrow">
     <p class="kicker">${esc(b.ref)}</p>
-    <h1>${esc(t(lang, LIVE ? "receipt_booked" : "receipt_booked_test"))}</h1>
+    <h1>${esc(lang === "ar" ? "تصريح الجولة" : "Your tour pass")}</h1>
     <div class="receipt">
-      <p><b>${esc(title)}</b><br>
+      <p><b>${esc(b.visitor)}</b> · ${esc(t(lang, "form_name"))}<br>
+      ${esc(title)}<br>
       ${esc(b.trip_date)} · ${b.people} ${esc(t(lang, "form_people"))}<br>
       ${esc(place)}</p>
       <p>${esc(t(lang, "receipt_ref"))}: <span class="ref">${esc(b.ref)}</span></p>
+      ${b.payment_status === "not_collected" ? `<p>${esc(lang === "ar" ? "رسوم التجربة التوضيحية" : "Illustrative experience fee")}: <b>${aed(e.price)} ${esc(t(lang, "per_person"))}</b> · ${esc(lang === "ar" ? "الإجمالي" : "group total")}: <b>${aed(b.amount)}</b></p>` : ""}
       <div class="person">
         ${avatar(host, g.image, hostAlt)}
-        <div><b>${esc(host)}</b><span>${esc(t(lang, "sample_profile"))}</span></div>
+        <div><b>${esc(host)}</b><span>${esc(lang === "ar" ? "مساعد الجولة" : "Tour assistant")}</span></div>
       </div>
-      <p class="note">${esc(LIVE ? t(lang, "receipt_keep") : t(lang, "test_record_note"))}</p>
+      <p class="note">${b.payment_status === "paid" ? `${esc(lang === "ar" ? "تم تأكيد الدفع." : "Payment confirmed.")}${b.payment_method === "stripe" ? ` ${esc(lang === "ar" ? "عبر الإنترنت." : "Paid online.")}` : ` ${esc(lang === "ar" ? "من مساعد الجولة." : "Confirmed by your tour assistant.")}`}` : esc(lang === "ar" ? "لم يتم تحصيل أي مبلغ الآن." : "No payment was collected for this pass.")}</p>
+      ${b.payment_status === "not_collected" ? `<p>${esc(lang === "ar" ? "طريقة الدفع المفضلة" : "Preferred payment method")}: <b>${esc(paymentPreference === "guide" ? (lang === "ar" ? "مباشرة لمساعد الجولة" : "Directly to the tour assistant") : (lang === "ar" ? "عبر الإنترنت" : "Online"))}</b></p>` : ""}
+      <img class="pass-qr" src="${qrDataUrl}" alt="${esc(lang === "ar" ? "رمز QR لتصريح الجولة" : "QR code for this tour pass")}" width="180" height="180">
     </div>
     <div class="actions">
+      <button class="btn" type="button" onclick="window.print()">${esc(lang === "ar" ? "طباعة التصريح" : "Print pass")}</button>
       <a class="btn ghost" href="/experiences?lang=${lang}">${esc(t(lang, "receipt_experiences"))}</a>
       <a class="btn ghost" href="/?lang=${lang}">${esc(t(lang, "receipt_back"))}</a>
     </div>
@@ -53,7 +85,7 @@ export function orderReceipt(lang: Lang, o: Order, p: Product, s: Seller) {
 }
 
 export function guideDashboard(lang: Lang, g: Guide, rows: Booking[]) {
-  const total = rows.reduce((s, r) => s + r.amount, 0);
+  const total = rows.filter((r) => r.payment_status === "paid").reduce((s, r) => s + r.amount, 0);
   const guests = rows.reduce((s, r) => s + r.people, 0);
   const name = L(lang, g.name, g.nameAr);
   return `<main id="main" class="wrap">
@@ -70,11 +102,18 @@ export function guideDashboard(lang: Lang, g: Guide, rows: Booking[]) {
     <section>
       <h2>${esc(t(lang, "dash_bookings"))}</h2>
       ${rows.length === 0 ? `<p class="empty">${esc(t(lang, "dash_none"))}</p>` : `<div class="table-wrap"><table>
-        <thead><tr><th>${esc(t(lang, "form_date"))}</th><th>${esc(t(lang, "form_name"))}</th><th>${esc(t(lang, "form_people"))}</th><th>AED</th></tr></thead>
+        <thead><tr><th>${esc(t(lang, "form_date"))}</th><th>${esc(t(lang, "form_name"))}</th><th>${esc(t(lang, "form_people"))}</th><th>AED</th><th>${esc(lang === "ar" ? "الدفع والتصريح" : "Payment & pass")}</th></tr></thead>
         <tbody>${rows
           .map((b) => {
             const e = experiences.find((x) => x.id === b.experience_id);
-            return `<tr><td>${esc(b.trip_date)}<br><span class="badge wait">${esc(e ? L(lang, e.title, e.titleAr) : b.experience_id)}</span></td><td>${esc(b.visitor)}<br><span class="table-sub">${esc(b.email)}</span></td><td>${b.people}</td><td>${b.amount}</td></tr>`;
+            const paymentAction = b.payment_status === "paid"
+              ? `<span class="badge">${esc(lang === "ar" ? "مدفوع" : "Paid")}</span><br><a class="text-link" href="/pass/${encodeURIComponent(b.pass_token)}?lang=${lang}">${esc(lang === "ar" ? "فتح التصريح" : "Open pass")}</a>`
+              : b.payment_status === "not_collected"
+                ? `<span class="badge">${esc(lang === "ar" ? "لم يتم التحصيل" : "No payment collected")}</span><br><a class="text-link" href="/pass/${encodeURIComponent(b.pass_token)}?lang=${lang}">${esc(lang === "ar" ? "فتح التصريح" : "Open pass")}</a>`
+              : b.payment_method === "guide_direct"
+                ? `<span class="badge wait">${esc(lang === "ar" ? "بانتظار الدفع" : "Direct payment due")}</span><form method="post" action="/guide/${encodeURIComponent(g.id)}/confirm-payment"><input type="hidden" name="lang" value="${lang}"><input type="hidden" name="ref" value="${esc(b.ref)}"><button class="btn small" type="submit">${esc(lang === "ar" ? "تأكيد استلام الدفع" : "Confirm direct payment")}</button></form>`
+                : `<span class="badge wait">${esc(lang === "ar" ? "بانتظار الدفع عبر الإنترنت" : "Online payment pending")}</span>`;
+            return `<tr><td>${esc(b.trip_date)}<br><span class="badge wait">${esc(e ? L(lang, e.title, e.titleAr) : b.experience_id)}</span></td><td>${esc(b.visitor)}<br><span class="table-sub">${esc(b.email)}</span></td><td>${b.people}</td><td>${b.amount}</td><td>${paymentAction}</td></tr>`;
           })
           .join("")}</tbody>
       </table></div>`}

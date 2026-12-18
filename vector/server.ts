@@ -1,11 +1,16 @@
 import { join } from "node:path";
-import { createHash, timingSafeEqual } from "node:crypto";
+import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 import { experiences, guides, products, sellers } from "./src/content";
 import { readLang, t, type Lang } from "./src/i18n";
 import {
   bookingByRef,
+  bookingByPassToken,
   bookingsForGuide,
   createBooking,
+  chooseGuidePayment,
+  setBookingNoCharge,
+  markBookingPaid,
+  setStripeSession,
   createOrder,
   createSellerProfile,
   orderByRef,
@@ -13,7 +18,7 @@ import {
   sellerProfileById,
   sellerProfiles,
 } from "./src/db";
-import { DASH_KEY, LIVE, NOTIFY_WEBHOOK, liveOffReasons } from "./src/config";
+import { DASH_KEY, LIVE, NOTIFY_WEBHOOK, PAYMENTS_ENABLED, STRIPE_ENABLED, STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, liveOffReasons, stripeAccountForGuide } from "./src/config";
 import * as view from "./src/views";
 import { toDataURL as qrToDataURL } from "qrcode";
 
@@ -69,6 +74,34 @@ function safeEqual(a: string, b: string): boolean {
   const ha = createHash("sha256").update(a).digest();
   const hb = createHash("sha256").update(b).digest();
   return timingSafeEqual(ha, hb);
+}
+
+function validStripeSignature(raw: string, signatureHeader: string | null): boolean {
+  if (!signatureHeader || !STRIPE_WEBHOOK_SECRET) return false;
+  const parts = signatureHeader.split(",").map((part) => part.split("=", 2));
+  const timestamp = parts.find(([key]) => key === "t")?.[1] ?? "";
+  const signatures = parts.filter(([key]) => key === "v1").map(([, value]) => value ?? "");
+  const seconds = Number(timestamp);
+  if (!Number.isFinite(seconds) || Math.abs(Date.now() / 1000 - seconds) > 300 || signatures.length === 0) return false;
+  const expected = createHmac("sha256", STRIPE_WEBHOOK_SECRET).update(`${timestamp}.${raw}`).digest("hex");
+  return signatures.some((candidate) => {
+    if (!/^[a-f0-9]{64}$/i.test(candidate)) return false;
+    return timingSafeEqual(Buffer.from(expected, "hex"), Buffer.from(candidate, "hex"));
+  });
+}
+
+async function verifyStripeCheckout(sessionId: string, bookingRef: string, expectedAmount: number): Promise<boolean> {
+  if (!STRIPE_ENABLED || !sessionId) return false;
+  try {
+    const response = await fetch(`https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(sessionId)}`, {
+      headers: { authorization: `Bearer ${STRIPE_SECRET_KEY}` },
+    });
+    if (!response.ok) return false;
+    const session = await response.json() as { payment_status?: string; amount_total?: number; currency?: string; metadata?: { booking_ref?: string } };
+    return session.payment_status === "paid" && session.metadata?.booking_ref === bookingRef && session.amount_total === expectedAmount * 100 && session.currency === "aed";
+  } catch {
+    return false;
+  }
 }
 
 function readCookies(req: Request): Record<string, string> {
@@ -140,7 +173,7 @@ const MIME: Record<string, string> = {
 };
 const CONCEPT_PAGES = new Set([
   "vector-concept.html", "discover.html", "experiences.html", "for-locals.html",
-  "for-visitors.html", "how-vector-works.html", "impact.html", "shop-local.html",
+  "experience-details.html", "tour-payment.html", "for-visitors.html", "how-vector-works.html", "impact.html", "shop-local.html",
 ]);
 
 const server = Bun.serve({
@@ -160,6 +193,9 @@ const server = Bun.serve({
 
     if (path === "/api/sellers") {
       return Response.json(sellerProfiles(), { headers: { "cache-control": "no-store" } });
+    }
+    if (path === "/api/health") {
+      return Response.json({ bookingEnabled: LIVE }, { headers: { "cache-control": "no-store" } });
     }
 
     if (CONCEPT_PAGES.has(path.slice(1))) {
@@ -223,6 +259,95 @@ const server = Bun.serve({
     }
 
     if (req.method === "POST") {
+      if (path === "/stripe/webhook") {
+        const raw = await req.text();
+        if (!validStripeSignature(raw, req.headers.get("stripe-signature"))) return new Response("Invalid signature", { status: 400 });
+        let event: { type?: string; data?: { object?: { id?: string; payment_status?: string; metadata?: { booking_ref?: string } } } };
+        try { event = JSON.parse(raw); } catch { return new Response("Invalid event", { status: 400 }); }
+        const session = event.data?.object;
+        if (PAYMENTS_ENABLED && (event.type === "checkout.session.completed" || event.type === "checkout.session.async_payment_succeeded") && session?.payment_status === "paid" && session.metadata?.booking_ref && session.id) {
+          const booking = bookingByRef(session.metadata.booking_ref);
+          if (booking && booking.payment_status === "pending" && booking.stripe_session_id === session.id) {
+            markBookingPaid(booking.ref, "stripe", session.id);
+            await notify({ event: "payment_confirmed", ref: booking.ref, visitor: booking.visitor, email: booking.email, passUrl: `${publicOrigin(req)}/pass/${booking.pass_token}`, method: "stripe", amount: booking.amount });
+          }
+        }
+        return new Response("ok", { status: 200 });
+      }
+
+      const directPaymentMatch = path.match(/^\/guide\/([a-z0-9-]+)\/confirm-payment$/);
+      if (directPaymentMatch) {
+        const guide = guides.find((item) => item.id === directPaymentMatch[1]);
+        const form = await req.formData();
+        const plang: Lang = String(form.get("lang") ?? "") === "ar" ? "ar" : lang;
+        const ref = clean(String(form.get("ref") ?? ""), 32);
+        const booking = bookingByRef(ref);
+        if (!guide || !booking || booking.guide_id !== guide.id) return page(plang, path, "Not found", view.notFound(plang), 404);
+        if (!PAYMENTS_ENABLED) return back(plang, `/guide/${guide.id}`);
+        if (booking.payment_method !== "guide_direct" && booking.payment_status !== "paid") {
+          return page(plang, path, "Payment not selected", view.bookingPayment(plang, booking, experiences.find((item) => item.id === booking.experience_id)!, guide, "Choose direct payment before confirming cash or transfer."), 409);
+        }
+        if (booking.payment_status !== "paid") {
+          markBookingPaid(ref, "guide_direct");
+          await notify({ event: "payment_confirmed", ref, visitor: booking.visitor, email: booking.email, passUrl: `${publicOrigin(req)}/pass/${booking.pass_token}`, guideId: guide.id, method: "guide_direct", amount: booking.amount });
+        }
+        return back(plang, `/guide/${guide.id}`);
+      }
+
+      const directChoiceMatch = path.match(/^\/pay\/direct\/(VEC-[A-Z0-9]+)$/);
+      if (directChoiceMatch) {
+        const form = await req.formData();
+        const plang: Lang = String(form.get("lang") ?? "") === "ar" ? "ar" : lang;
+        const booking = bookingByRef(directChoiceMatch[1]);
+        if (!booking) return page(plang, path, "Not found", view.notFound(plang), 404);
+        if (!PAYMENTS_ENABLED) return back(plang, `/payment/${encodeURIComponent(booking.ref)}`);
+        chooseGuidePayment(booking.ref);
+        return back(plang, `/payment/${encodeURIComponent(booking.ref)}?method=direct`);
+      }
+
+      const checkoutMatch = path.match(/^\/pay\/online\/(VEC-[A-Z0-9]+)$/);
+      if (checkoutMatch) {
+        const form = await req.formData();
+        const plang: Lang = String(form.get("lang") ?? "") === "ar" ? "ar" : lang;
+        const booking = bookingByRef(checkoutMatch[1]);
+        const experience = booking && experiences.find((item) => item.id === booking.experience_id);
+        const guide = booking && guides.find((item) => item.id === booking.guide_id);
+        const connectedAccount = guide && stripeAccountForGuide(guide.id);
+        if (!booking || !experience || !guide) return page(plang, path, "Not found", view.notFound(plang), 404);
+        if (!LIVE || !PAYMENTS_ENABLED || !STRIPE_ENABLED || !connectedAccount) return back(plang, `/payment/${booking.ref}`);
+        if (booking.payment_status === "paid") return back(plang, `/pass/${booking.pass_token}`);
+
+        const origin = publicOrigin(req);
+        const data = new URLSearchParams({
+          mode: "payment",
+          customer_email: booking.email,
+          success_url: `${origin}/payment/${booking.ref}?session_id={CHECKOUT_SESSION_ID}`,
+          cancel_url: `${origin}/payment/${booking.ref}?cancelled=1`,
+          "metadata[booking_ref]": booking.ref,
+          "payment_intent_data[transfer_data][destination]": connectedAccount,
+          "payment_intent_data[application_fee_amount]": "0",
+          "line_items[0][quantity]": "1",
+          "line_items[0][price_data][currency]": "aed",
+          "line_items[0][price_data][unit_amount]": String(booking.amount * 100),
+          "line_items[0][price_data][product_data][name]": experience.title,
+          "line_items[0][price_data][product_data][description]": `Tour for ${booking.people} visitor(s) on ${booking.trip_date}`,
+        });
+        try {
+          const response = await fetch("https://api.stripe.com/v1/checkout/sessions", {
+            method: "POST",
+            headers: { authorization: `Bearer ${STRIPE_SECRET_KEY}`, "content-type": "application/x-www-form-urlencoded" },
+            body: data,
+          });
+          const session = await response.json() as { id?: string; url?: string; error?: { message?: string } };
+          if (!response.ok || !session.id || !session.url || !setStripeSession(booking.ref, session.id)) {
+            return page(plang, `/payment/${booking.ref}`, "Payment unavailable", view.bookingPayment(plang, booking, experience, guide, "Online checkout could not be started. Please try again or pay your assistant directly.", false, true), 502);
+          }
+          return new Response(null, { status: 303, headers: { location: session.url, "cache-control": "no-store" } });
+        } catch {
+          return page(plang, `/payment/${booking.ref}`, "Payment unavailable", view.bookingPayment(plang, booking, experience, guide, "Online checkout could not be reached. Please try again or pay your assistant directly.", false, true), 502);
+        }
+      }
+
       if (path === "/seller/register") {
         const form = await req.formData();
         const str = (k: string) => String(form.get(k) ?? "").trim();
@@ -255,7 +380,9 @@ const server = Bun.serve({
 
         if (path === "/book") {
           const e = experiences.find((x) => x.id === str("experienceId"));
-          const g = e && guides.find((x) => x.id === e.guideId);
+          const assignedGuide = e && guides.find((x) => x.id === e.guideId);
+          const g = e && guides.find((x) => x.id === str("guideId"));
+          if (!g || !assignedGuide || g.town !== assignedGuide.town) return page(plang, "/", "Not found", view.notFound(plang), 404);
           if (!e || !g) return page(plang, "/", "Not found", view.notFound(plang), 404);
 
           const visitor = clean(str("visitor"), 120);
@@ -283,6 +410,7 @@ const server = Bun.serve({
             amount,
             note,
           });
+          if (!PAYMENTS_ENABLED) setBookingNoCharge(booking.ref);
           await notify({
             event: "booking",
             ref: booking.ref,
@@ -296,7 +424,7 @@ const server = Bun.serve({
             amount,
             note,
           });
-          return back(plang, `/receipt/${booking.ref}`);
+          return back(plang, `/payment/${booking.ref}`);
         }
 
         const p = products.find((x) => x.id === str("productId"));
@@ -391,6 +519,42 @@ const server = Bun.serve({
       return page(lang, path, view.L(lang, p.name, p.nameAr), view.productDetail(lang, p, s));
     }
 
+    const paymentMatch = path.match(/^\/payment\/(VEC-[A-Z0-9]+)$/);
+    if (paymentMatch) {
+      const booking = bookingByRef(paymentMatch[1]);
+      const experience = booking && experiences.find((item) => item.id === booking.experience_id);
+      const guide = booking && guides.find((item) => item.id === booking.guide_id);
+      if (!booking || !experience || !guide) return page(lang, "/", "Not found", view.notFound(lang), 404);
+      const sessionId = url.searchParams.get("session_id") ?? "";
+      if (booking.payment_status === "pending" && sessionId && booking.stripe_session_id === sessionId && await verifyStripeCheckout(sessionId, booking.ref, booking.amount)) {
+        markBookingPaid(booking.ref, "stripe", sessionId);
+        await notify({ event: "payment_confirmed", ref: booking.ref, visitor: booking.visitor, email: booking.email, passUrl: `${publicOrigin(req)}/pass/${booking.pass_token}`, method: "stripe", amount: booking.amount });
+      }
+      const refreshed = bookingByRef(booking.ref)!;
+      if (refreshed.payment_status === "paid") return back(lang, `/pass/${encodeURIComponent(refreshed.pass_token)}`);
+      const notice = url.searchParams.has("cancelled")
+        ? (lang === "ar" ? "تم إلغاء الدفع. لم يتم إصدار أي تصريح." : "Checkout was cancelled. No pass has been issued.")
+        : sessionId
+          ? (lang === "ar" ? "بانتظار تأكيد الدفع من بوابة الدفع." : "Waiting for payment confirmation from the payment provider.")
+          : "";
+      return page(lang, path, lang === "ar" ? "دفع الجولة" : "Tour payment", view.bookingPayment(lang, refreshed, experience, guide, notice, refreshed.payment_method === "guide_direct" || url.searchParams.get("method") === "direct", LIVE && STRIPE_ENABLED && Boolean(stripeAccountForGuide(guide.id))));
+    }
+
+    const passMatch = path.match(/^\/pass\/([a-f0-9]{32})$/i);
+    if (passMatch) {
+      const booking = bookingByPassToken(passMatch[1]);
+      const experience = booking && experiences.find((item) => item.id === booking.experience_id);
+      const guide = booking && guides.find((item) => item.id === booking.guide_id);
+      if (!booking || !experience || !guide) return page(lang, "/", "Not found", view.notFound(lang), 404);
+      if (booking.payment_status !== "paid" && booking.payment_status !== "not_collected") return back(lang, `/payment/${encodeURIComponent(booking.ref)}`);
+      const passUrl = `${publicOrigin(req)}/pass/${encodeURIComponent(booking.pass_token)}`;
+      const requestedPreference = url.searchParams.get("payment");
+      const paymentPreference = requestedPreference === "guide" ? "guide" : "online";
+      const passLink = booking.payment_status === "not_collected" ? `${passUrl}?payment=${paymentPreference}` : passUrl;
+      const qrDataUrl = await qrToDataURL(passLink, { errorCorrectionLevel: "M", margin: 2, width: 220 });
+      return page(lang, path, lang === "ar" ? "تصريح الجولة" : "Tour pass", view.bookingReceipt(lang, booking, experience, guide, qrDataUrl, paymentPreference));
+    }
+
     if (path.startsWith("/receipt/")) {
       const ref = path.slice("/receipt/".length);
       if (ref.startsWith("VEC")) {
@@ -398,7 +562,7 @@ const server = Bun.serve({
         const e = b && experiences.find((x) => x.id === b.experience_id);
         const g = e && guides.find((x) => x.id === e.guideId);
         if (!b || !e || !g) return page(lang, "/", "Not found", view.notFound(lang), 404);
-        return page(lang, path, b.ref, view.bookingReceipt(lang, b, e, g));
+        return back(lang, b.payment_status === "paid" || b.payment_status === "not_collected" ? `/pass/${encodeURIComponent(b.pass_token)}` : `/payment/${encodeURIComponent(b.ref)}`);
       }
       const o = orderByRef(ref);
       const p = o && products.find((x) => x.id === o.product_id);

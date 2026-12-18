@@ -43,8 +43,7 @@ The last row is the real test. If the site only works while we are in the room,
 it does not work.
 
 Vector is an NGO and its policy is to take no platform fee or commission, now or from
-2027 onward. Guides and sellers keep the full amount they earn. The service is not
-operating yet, so no guide or seller income has been recorded. Paying a guide under 18
+2027 onward. Guides and sellers keep the full amount they earn. No verified guide or seller income has been recorded. Paying a guide under 18
 needs guardian consent and confirmation from the relevant authority. This is not
 confirmed yet.
 

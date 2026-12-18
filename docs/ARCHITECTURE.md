@@ -26,7 +26,7 @@ flowchart LR
 4. Guide and seller dashboard routes require the configured dashboard key.
 5. In configured live mode, valid requests are persisted to SQLite and sent to the notification webhook.
 
-The published setup is demo mode. The live path exists in code, but no verified operator, production webhook, persistent host, or permission plan is configured.
+Live mode requires explicit configuration. The static booking form displays a local pass. The configured Bun flow stores bookings and generates QR passes. Payment processing is separately disabled by default. Deployment and operators remain unverified.
 
 ## Data boundaries
 

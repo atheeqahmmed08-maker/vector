@@ -1,3 +1,5 @@
+> Historical record from the December 2026 preparation and testing period. Prices, feature descriptions and plans below reflect that snapshot. For current behavior see [the project guide](../docs/PROJECT-GUIDE.md).
+
 # The 15 December test — script (historical)
 
 > **Status note, 17 December 2026.** This script was written before 15 December. The
