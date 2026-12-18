@@ -181,10 +181,16 @@ const server = Bun.serve({
   hostname: process.env.HOST ?? "127.0.0.1",
   async fetch(req) {
     const url = new URL(req.url);
-    const lang = readLang(url);
+    const cookies = readCookies(req);
+    const savedLang = cookies.vector_cookie_choice === "preferences" && cookies.vector_language === "ar" ? "ar" : "en";
+    const lang: Lang = url.searchParams.has("lang") ? readLang(url) : savedLang;
     const path = url.pathname.replace(/\/+$/, "") || "/";
 
     // static files
+    if (path === "/cookie-consent.js") {
+      return new Response(Bun.file(join(import.meta.dir, "cookie-consent.js")), { headers: { "content-type": "text/javascript; charset=utf-8", "cache-control": "no-cache" } });
+    }
+
     if (path === "/style.css") {
       return new Response(Bun.file(join(PUBLIC, "style.css")), {
         headers: { "content-type": "text/css; charset=utf-8" },

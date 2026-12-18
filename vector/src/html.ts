@@ -141,6 +141,7 @@ ${body}
     </div>
   </div>
 </footer>
+<script src="/cookie-consent.js?v=2" defer></script>
 </body>
 </html>`;
 }
