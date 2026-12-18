@@ -1,19 +1,28 @@
 # Vector project guide
 
-## Current implementation
+## Start here
 
-Vector is a proposed nonprofit service connecting Al Dhafra visitors with local tour assistants and sellers. Vector takes no platform commission now or from 2027 onward. Guides and sellers retain the full amount they earn. The team reports free hosting and a free domain, automated monitoring and volunteer support. Expected cash costs are AED 0 while these arrangements hold. The proposed annual funding target is AED 1,000 for maintenance and community support if needed, through approved sponsorships or grants. Funding is unconfirmed and fully reinvested. Vector takes no commission.
+Vector connects Al Dhafra visitors with local knowledge and goods through a proposed nonprofit service. The website demonstrates discovery, experience browsing, seller profiles and visit passes.
 
-The site lists an illustrative hosted-experience fee of AED 100 per person. Visitors can choose online or direct-to-guide payment as a preference. Payment processing is disabled by default, and no money is collected in the illustrative flow. The fee is for a hosted experience, not regional entry.
+| Read | What you will find |
+| --- | --- |
+| [Visual walkthrough](../DEMO-SHOWCASE/README.md) | Screenshots and navigation for the static site |
+| [Server setup](../vector/README.md) | Bun installation, configuration and payment controls |
+| [Architecture](ARCHITECTURE.md) | Routes, modules and data boundaries |
+| [Economics](ECONOMICS.md) | AED 100 illustrative fee, 0% commission and funding assumptions |
+| [Aim](../AIM.md) | Intended outcomes and targets |
+| [Plan](../PLAN.md) | Sources, risks and proposed pilot |
+| [Submission draft](final-submission.md) | Hackathon narrative and evidence limits |
+| [Demo-day script](demo-day.md) | Presentation walkthrough |
 
-The static pages let visitors view experience details, enter visit information, select a payment preference and display a printable pass locally. They do not save bookings or generate a server-verified QR. The Bun application can save bookings and generate QR passes when live mode is configured with a dashboard key and notification webhook. Payment processing has a separate setting and is off by default. Seller and guide data remain sample content until verified.
+## Choose a route
 
-## Evidence and limits
+For the visual demo, run `python3 -m http.server 8000 --directory vector` from the repository root and open `http://127.0.0.1:8000/vector-concept.html`. For the server application, run `bun install` and `bun run start` inside `vector/` and open `http://127.0.0.1:3000`.
 
-Project notes record two sample bookings and one sample order made by two classmates on 15 December 2026. No payment or delivery occurred. These records establish limited usability activity. Real guide income, seller sales and visitor outcomes remain unverified. Public deployment, operator permissions, hosting costs and notification delivery require confirmation. Any work involving guides under 18 needs appropriate guardian consent and confirmation of applicable requirements.
+## Current scope
 
-## Hackathon
+The static site previews a personalized pass without saving a booking or collecting money. The server can generate QR codes for seller profiles. Booking and order persistence require live configuration. Payment processing is disabled by default. Confirm real participants and permissions before a pilot.
 
-Tatweer Hackathon Edition 2, Track 2 Community asks who in Al Dhafra benefits, what they gain and what proof shows the solution works. The official brief does not require Vector to earn a commission. The final submission deadline is 19 December 2026 at 23:59 UAE time. Check the dashboard for actual submission status.
+## Evidence
 
-[Official track brief](https://tatweerhackathon.com/hackathon) · [Schedule](https://tatweerhackathon.com/schedule) · [FAQ](https://tatweerhackathon.com/faq)
+Two classmates completed two sample bookings and one sample order on 15 December 2026. No payment or delivery occurred. Outreach has been initiated, and no partnership agreement is confirmed in the project records. Keep written consent before publishing feedback or names.
