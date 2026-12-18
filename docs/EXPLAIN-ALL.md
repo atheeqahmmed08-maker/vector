@@ -2,7 +2,7 @@
 
 ## Current implementation
 
-Vector is a proposed nonprofit service connecting Al Dhafra visitors with local tour assistants and sellers. Vector takes no platform commission now or from 2027 onward. Guides and sellers retain the full amount they earn. Operating costs and funding still need to be confirmed.
+Vector is a proposed nonprofit service connecting Al Dhafra visitors with local tour assistants and sellers. Vector takes no platform commission now or from 2027 onward. Guides and sellers retain the full amount they earn. The team reports free hosting and a free domain, automated monitoring and volunteer support. Expected cash costs are AED 0 while these arrangements hold. The proposed annual funding target is AED 1,000 for maintenance and community support if needed, through approved sponsorships or grants. Funding is unconfirmed and fully reinvested. Vector takes no commission.
 
 The site lists an illustrative hosted-experience fee of AED 100 per person. Visitors can choose online or direct-to-guide payment as a preference. Payment processing is disabled by default, and no money is collected in the illustrative flow. The fee is for a hosted experience, not regional entry.
 

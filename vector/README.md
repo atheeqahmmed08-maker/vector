@@ -12,6 +12,10 @@ The illustrative hosted experience fee is AED 100 per person. The payment choice
 
 Vector is intended to operate as a nonprofit/NGO service. It takes no platform fee or commission, including from 2027 onward; the guide or seller keeps the full amount. This model is a stated project policy, not yet validated through live transactions.
 
+## Operating budget
+
+The team reports free hosting and domain, automated monitoring and volunteer support. Expected cash costs are AED 0 while those arrangements hold. Vector aims to secure AED 1,000 annually through approved sponsorships or grants for maintenance and community support as needed. Funding is unconfirmed and would be fully reinvested. Check applicable UAE permissions before fundraising.
+
 ## Enable live bookings and online payment
 
 Set these as server environment variables. Never add secret values to this repository or expose them in browser code.

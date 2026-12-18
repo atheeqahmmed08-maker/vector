@@ -137,3 +137,7 @@ Submission drafts can contain open questions and should not be treated as proof 
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## Operating budget and funding
+
+The team reports free hosting and domain, automated monitoring and volunteer support. Expected cash costs are AED 0 while these arrangements hold. Vector proposes an annual AED 1,000 funding target through approved sponsorships or grants for maintenance and community support as needed. Funding is unconfirmed and would be fully reinvested. Vector takes no commission. Check applicable UAE permissions before fundraising. See [the economics](VECTOR-HANDBOOK/05-final-submission.md#the-economics).

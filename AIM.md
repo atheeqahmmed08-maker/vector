@@ -47,6 +47,8 @@ Vector is an NGO and its policy is to take no platform fee or commission, now or
 needs guardian consent and confirmation from the relevant authority. This is not
 confirmed yet.
 
+The team proposes an annual AED 1,000 funding target through approved sponsorships or grants for maintenance and community support as needed. Funding is unconfirmed and would be fully reinvested. Current expected cash costs are AED 0 while free services and volunteer support continue.
+
 ## What we will not do
 
 - We will not build a tour company. As an NGO, Vector takes no fee or commission at

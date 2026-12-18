@@ -137,7 +137,7 @@ What exists in the current prototype
 
 ## Current implementation
 
-Vector is a proposed nonprofit service connecting Al Dhafra visitors with local tour assistants and sellers. Vector takes no platform commission now or from 2027 onward. Guides and sellers retain the full amount they earn. Operating costs and funding still need to be confirmed.
+Vector is a proposed nonprofit service connecting Al Dhafra visitors with local tour assistants and sellers. Vector takes no platform commission now or from 2027 onward. Guides and sellers retain the full amount they earn. The team reports free hosting and a free domain, automated monitoring and volunteer support. Expected cash costs are AED 0 while these arrangements hold. The proposed annual funding target is AED 1,000 for maintenance and community support if needed, through approved sponsorships or grants. Funding is unconfirmed and fully reinvested. Vector takes no commission.
 
 The site lists an illustrative hosted-experience fee of AED 100 per person. Visitors can choose online or direct-to-guide payment as a preference. Payment processing is disabled by default, and no money is collected in the illustrative flow. The fee is for a hosted experience, not regional entry.
 
@@ -162,13 +162,16 @@ Tatweer Hackathon Edition 2, Track 2 Community asks who in Al Dhafra benefits, w
 | Seller share | 100% of the order value | NGO policy: Vector takes no commission; real seller orders have not started |
 | Vector platform fee / commission | 0% now and from 2027 onward | Vector is an NGO and will not take a cut of guide fees or seller orders |
 | Payment options shown | Online or directly to the tour assistant | Preference is illustrative; payment processing is disabled |
-| Cost to run | `[NEEDED]` | Not measured |
+| Expected cash costs | AED 0 under current assumptions | Free hosting and domain, automated monitoring and volunteer support reported by the team. Actual costs and service limits need checking |
+| Annual funding target | AED 1,000 | Proposed sponsorships or grants, subject to approval. No funding confirmed |
 | Example season income | Not claimed | No paid guide exists |
 
 The site does not collect money. The AED 100 per-person amount is illustrative, and
 visitors can select online payment or direct payment to the guide as a preference in
 the booking flow. Stripe and direct-payment code remain disabled. Vector's NGO model
 has no platform fee or commission, including from 2027 onward.
+
+The proposed AED 1,000 annual funding target would support maintenance and community support as needed. It is a funding goal and reserve, not a measured annual expense or guaranteed income. One AED 1,000 sponsor or two AED 500 sponsors could meet it. Any funding would be reinvested in the project. Check applicable UAE permissions before fundraising.
 
 ## Proof
 

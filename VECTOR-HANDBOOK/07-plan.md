@@ -5,7 +5,7 @@ what we will not do.
 
 ## Current implementation
 
-Vector is a proposed nonprofit service connecting Al Dhafra visitors with local tour assistants and sellers. Vector takes no platform commission now or from 2027 onward. Guides and sellers retain the full amount they earn. Operating costs and funding still need to be confirmed.
+Vector is a proposed nonprofit service connecting Al Dhafra visitors with local tour assistants and sellers. Vector takes no platform commission now or from 2027 onward. Guides and sellers retain the full amount they earn. The team reports free hosting and a free domain, automated monitoring and volunteer support. Expected cash costs are AED 0 while these arrangements hold. The proposed annual funding target is AED 1,000 for maintenance and community support if needed, through approved sponsorships or grants. Funding is unconfirmed and fully reinvested. Vector takes no commission.
 
 The site lists an illustrative hosted-experience fee of AED 100 per person. Visitors can choose online or direct-to-guide payment as a preference. Payment processing is disabled by default, and no money is collected in the illustrative flow. The fee is for a hosted experience, not regional entry.
 
@@ -38,7 +38,7 @@ The reports give the visitor count and the hotel guest count. They do not establ
 | Guide keeps | 100% of the walk fee. This is the design, not yet tested with a paid walk. |
 | Seller keeps | 100% of the order. This is the design, not yet tested with a paid order. |
 | Vector platform fee / commission | 0% now and from 2027 onward. Vector is an NGO and will not take a cut from guide fees or seller orders. |
-| Cost to run | Not measured. Needs a real hosting quote and a domain decision. |
+| Cost to run | Expected AED 0 cash spending with free hosting/domain, automated monitoring and volunteer support. Actual costs are unverified. Proposed annual funding target AED 1,000 through approved sponsorships or grants, fully reinvested as needed. No funding confirmed. |
 | Payment to a guide under 18 | **Unresolved.** Needs guardian consent and confirmation from the relevant authority. No paid bookings until then. |
 
 The public site lists an illustrative AED 100 hosted-experience fee per person and
