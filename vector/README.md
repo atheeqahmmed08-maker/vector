@@ -38,3 +38,5 @@ Stripe checkout and direct payment remain off with `VECTOR_ACCEPT_PAYMENTS=0`. I
 Bookings and payment confirmations remain disabled unless the existing live configuration (`VECTOR_LIVE`, dashboard key, and notification webhook) is complete. Replace sample tour assistants, descriptions, and availability with confirmed details before accepting real bookings.
 
 Run locally with `bun install` and `bun run start` from this directory. A `file://` preview cannot process bookings or payments; use the Bun server or deploy the server to a host that supports Bun and persistent storage.
+
+For the nonprofit funding model, see [Vector economics](../docs/ECONOMICS.md).

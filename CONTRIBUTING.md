@@ -35,6 +35,16 @@ bun run dev
 - Use focused commits with clear verbs.
 - Explain what changed and how it was checked in pull requests.
 
+## Automated checks
+
+From the repository root, run
+
+```sh
+node scripts/check.mjs
+```
+
+The checks require Node 24 and cover source syntax and static asset references. GitHub Actions runs them on pushes and pull requests. Run the Bun app locally for changes that affect server behavior.
+
 ## Before opening a pull request
 
 - Review the diff for secrets, database files, generated dependencies, and personal data.

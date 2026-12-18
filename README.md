@@ -88,10 +88,10 @@ Funding is unconfirmed. Payment-provider charges and any future operating costs 
 ## Verification and evidence
 
 ```sh
-node scripts/check-site.mjs
+node scripts/check.mjs
 ```
 
-This checks static page asset links and JavaScript syntax. The screenshot guide records a browser walkthrough. Two classmates previously created two sample bookings and one sample order on 15 December 2026. No payment or delivery occurred. Outreach invitations do not establish a partnership. Real guide income, seller sales and visitor outcomes remain unverified.
+This checks static page asset links and JavaScript and TypeScript syntax. GitHub Actions runs the same checks on pushes and pull requests. The screenshot guide records a browser walkthrough. Two classmates previously created two sample bookings and one sample order on 15 December 2026. No payment or delivery occurred. Outreach invitations do not establish a partnership. Real guide income, seller sales and visitor outcomes remain unverified.
 
 Before a real pilot, confirm participants, availability, permissions, safeguarding, notification delivery and hosting. Review Arabic copy with a native speaker. Keep personal records, database files and secrets out of Git.
 
