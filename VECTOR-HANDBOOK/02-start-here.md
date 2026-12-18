@@ -26,9 +26,9 @@ A website for Al Dhafra. A student makes a page for one walk in their own place.
 visitor books the walk, then orders from a local seller, like a fisherman or a date
 farm.
 
-The proposed model: the guide and seller keep the money, and Vector takes no cut in
-the pilot. A 10% fee from 2027 is **only a future plan**. None of this is confirmed or
-shown on the public site, and no seller has agreed to it.
+Vector is an NGO and takes no platform fee or commission, now or from 2027 onward.
+Guides and sellers keep the full amount they earn. The AED 100 per-person hosted
+experience fee shown on the site is illustrative; no payment is collected.
 
 One line for a judge:
 
@@ -82,7 +82,8 @@ We have **not** recorded Saad's and Aaqib's words yet. Do not write quotes for t
    stay off unless `VECTOR_LIVE=1`, the dashboard key and the webhook are all set.
 9. **Editorial redesign.** The site now has a warm travel-publication layout, a home
    town/type search, working filters on `/experiences`, an "Our approach" page, and
-   image-led cards. The public site does not display fee claims.
+   image-led cards. Experience pages show an illustrative AED 100 per-person fee and
+   state that no payment is collected.
 
 ---
 
@@ -179,8 +180,9 @@ service live, show fee claims on the site, or put keys in the repo.
   profiles are demo content.
 - **"What about under-18 payment?"** Not settled. Needs guardian consent and
   confirmation from the relevant authority.
-- **"How does Vector make money?"** 0% in the pilot. A 10% fee from 2027 is a plan
-  only, not proven and not agreed.
+- **"How does Vector make money?"** Vector is an NGO and takes no platform fee or
+  commission, now or from 2027 onward. Guides and sellers keep the full amount they
+  earn. The hosted-experience fee shown is illustrative; no payment is collected.
 - **"Where is the aircraft?"** The aircraft is why the students are already in the
   room. It is not used to carry visitors. Then stop.
 - **"How many visitors come to Liwa?"** More than 700,000 in 23 days. Only 147,900
