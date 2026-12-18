@@ -1687,11 +1687,11 @@ body > .site-header { z-index: 20; }
 
 /* Vector's silver mark */
 .brand, .footer-brand { align-items: center; }
-.vector-logo { display: inline-block; flex: none; width: 36px; height: 36px; object-fit: contain; border-radius: 9px; }
-.footer-brand .vector-logo { width: 30px; height: 30px; border-radius: 7px; }
+.vector-logo { display: inline-block; flex: none; width: 36px; height: 36px; object-fit: contain; border-radius: 0; }
+.footer-brand .vector-logo { width: 30px; height: 30px; border-radius: 0; }
 @media (hover: hover) and (pointer: fine) {
-  .vector-logo { transition: transform .2s ease, box-shadow .2s ease; }
-  .brand:hover .vector-logo, .footer-brand:hover .vector-logo { transform: translateY(-2px); box-shadow: 0 4px 10px #34291e40; }
+  .vector-logo { transition: transform .2s ease, filter .2s ease; }
+  .brand:hover .vector-logo, .footer-brand:hover .vector-logo { transform: translateY(-2px); filter: drop-shadow(0 3px 4px #34291e55); }
 }
 @media (prefers-reduced-motion: reduce) {
   .vector-logo { transition: none; }
