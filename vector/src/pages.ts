@@ -1,5 +1,6 @@
 import type { Lang } from "./i18n";
 import { t } from "./i18n";
+import { PAYMENTS_ENABLED } from "./config";
 import type { Experience, ExperienceCategory, Guide, Product, Seller } from "./content";
 import { experiences, guides, products, sellers } from "./content";
 import {
@@ -256,7 +257,7 @@ function liveBookingForm(lang: Lang, e: Experience, g: Guide, error?: string): s
     <label for="note">${esc(t(lang, "form_note"))}</label>
     <textarea id="note" name="note" rows="2" maxlength="500"></textarea>
     <button class="btn clay" type="submit">${esc(lang === "ar" ? "اختيار طريقة الدفع" : "Choose payment preference")} · ${aed(e.price)} ${esc(t(lang, "per_person"))}</button>
-    <p class="note">${esc(lang === "ar" ? "رسوم التجربة التوضيحية 100 درهم للشخص. يمكنك اختيار الدفع عبر الإنترنت أو مباشرة لمساعد الجولة؛ لن يتم تحصيل أي مبلغ على هذا الموقع." : "Illustrative experience fee: AED 100 per person. Choose online or direct payment to the tour assistant; this site will not collect payment.")}</p>
+    <p class="note">${esc(PAYMENTS_ENABLED ? (lang === "ar" ? "رسوم التجربة 100 درهم للشخص. اختر طريقة الدفع في الخطوة التالية." : "Experience fee: AED 100 per person. Choose your payment method on the next step.") : (lang === "ar" ? "الدفع معطل حاليًا خلال الفترة التجريبية. رسوم التجربة التوضيحية 100 درهم للشخص. يمكنك اختيار طريقة الدفع المفضلة عبر الإنترنت أو مباشرة لمساعد الجولة." : "Payments are currently disabled for the trial. The illustrative fee is AED 100 per person. Online or direct-to-guide payment can be selected as a preference."))}</p>
   </form>
   <script>${totalScript}</script>`;
 }
