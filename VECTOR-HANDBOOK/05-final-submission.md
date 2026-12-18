@@ -138,36 +138,42 @@ What exists in the prototype:
 - An editorial home page with working town and experience-type search, experiences
   list with working filters, experience detail pages, local goods, product detail
   pages, receipts and an "Our approach" page, in Arabic and English, phone-first.
-- Booking and order forms are **disabled** in demo mode. Detail pages say "Prototype
-  only — no booking or order is sent." No personal details are collected, nothing is
-  saved and no one is contacted.
+- Booking and order functions depend on the server's live configuration. With live
+  bookings off, the server does not create bookings or orders. The static visit form
+  can display an illustrative pass in the browser; it is not a saved booking.
 - A local database with the **test records** from 15 December. The guide and seller
   pages are locked behind `VECTOR_DASHBOARD_KEY`; without a key they fail closed.
-- Sample prices live in server-side data. The live-mode booking path sets the price
-  and rejects past dates; it stays off until configured.
+- The experience pages list an illustrative hosted-experience fee of AED 100 per
+  person. The booking code uses server-side prices and rejects past dates when enabled;
+  the listed amount is not currently collected.
 - A configurable webhook field for booking notifications. **No webhook or provider is
   configured, so notifications do not work yet.** Live bookings stay off unless the
   webhook, the dashboard key and `VECTOR_LIVE=1` are all set.
 - Listings say "Sample listing", profiles say "Sample profile", and images are
   captioned "Illustration". The images are AI-generated demo visuals for walks, goods,
   profiles and editorial banners; they are not photos of real people or places.
-- The public site does not display fee or commission claims. The payment model is not
-  confirmed.
+- Experience pages display AED 100 per person as an illustrative hosted-experience
+  fee. They state that the site does not collect payment, and let visitors choose a
+  preferred method: online or directly to the tour assistant. That choice is for
+  illustration; no money is collected while payment processing is disabled. No
+  regional entry ticket or pass is sold by Vector.
 
 ## The economics
 
 | Item | Number | Status |
 | --- | --- | --- |
-| Walk price | Sample AED 120 per person, up to 6 people | Sample only; not agreed; not shown as a real price |
-| Guide keeps | 100% of the walk fee | Proposed pilot design; not agreed or tested; not shown on the site |
-| Seller keeps | 100% of the order | Proposed pilot design; not agreed or tested; not shown on the site |
-| Vector fee in the pilot | 0% | Proposed offer; not confirmed; not shown on the site |
-| Vector fee from 2027 | 10% | **Future plan only.** Not validated revenue. No seller has agreed to it; not shown on the site |
+| Hosted-experience fee | AED 100 per person | Illustrative site amount; no payment is collected |
+| Guide share | 100% of the hosted-experience fee | NGO policy: Vector takes no commission; real guide payments have not started |
+| Seller share | 100% of the order value | NGO policy: Vector takes no commission; real seller orders have not started |
+| Vector platform fee / commission | 0% now and from 2027 onward | Vector is an NGO and will not take a cut of guide fees or seller orders |
+| Payment options shown | Online or directly to the tour assistant | Preference is illustrative; payment processing is disabled |
 | Cost to run | `[NEEDED]` | Not measured |
-| Example season income | Not claimed | No paid guide exists |
+| Example season income | Not claimed | No paid guide or completed seller order exists |
 
-No card payment exists, and the site does not take live bookings. If a live pilot
-starts later, paying in cash or by transfer on the day is the planned pilot answer.
+The site does not collect money. The AED 100 per-person amount is illustrative, and
+visitors can select online payment or direct payment to the guide as a preference in
+the booking flow. Stripe and direct-payment code remain disabled. Vector's NGO model
+has no platform fee or commission, including from 2027 onward.
 
 ## Proof
 
