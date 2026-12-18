@@ -223,7 +223,6 @@ If it only works while we are in the room, it does not work.
 | --- | --- |
 | Rithish Dharanidharan, 17 | Founder, Project Phantom. Platform and flight systems |
 | Haneen Mohammed Almadani | Co-founder. Partnerships and community |
-| Meherab Hossain Mokter | Co-founder. Communications and research |
 | Atheeq, 18 | `[NEEDED: role]` |
 
 If a guide is under 18, payment needs a parent or guardian's consent and confirmation
