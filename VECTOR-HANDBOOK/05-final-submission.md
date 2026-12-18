@@ -205,7 +205,7 @@ has no platform fee or commission, including from 2027 onward.
   - Guide and seller pages are locked behind a private dashboard key.
   - The live-mode path rejects past booking dates.
   - Public receipts no longer show the visitor's name or email.
-  - The public site shows no fee or commission claims.
+  - At the 17 December snapshot, the public site showed no fee or commission claims.
 - What could not be done by 17 December: a real guide and seller, a live notification
   path, a host with a disk, a customer from outside the team, or confirmed legal advice
   for paying a guide under 18.
