@@ -1,13 +1,15 @@
-# The 15 December test — script for two real people
+# The 15 December test — script (historical)
 
-You have six days. This is the only thing that makes the difference between pass and fail:
-two real people, their own phones, a result they care about.
+> **Status note, 17 December 2026.** This script was written before 15 December. The
+> test is done. Two classmates at Gulf Asian English School, Saad Ahmed and Aaqib
+> Feroz, used the site on their own phones over a temporary public link. They are
+> testers, not customers. No money was paid and no order was delivered. As of
+> 17 December their answers to the questions below have not been recorded yet. The
+> site now runs in demo mode, so forms no longer save records.
 
-**Result, 15 December 2026.** Two classmates at Gulf Asian English School, Saad Ahmed
-and Aaqib Feroz, used the site on their own phones over a temporary public link. Saad
-booked the mangrove walk (`VEC-MQWWN`). Aaqib booked the same walk (`VEC-HGMAX`) and
-ordered 1 kg of dates (`ORD-YW3J4`). We did not record their answers to the questions
-below yet. The full result table is in `docs/milestone-3.md`.
+**Result, 15 December 2026.** Saad booked the mangrove walk (`VEC-MQWWN`). Aaqib
+booked the same walk (`VEC-HGMAX`) and ordered 1 kg of dates (`ORD-YW3J4`). The full
+result table is in `docs/milestone-3.md`.
 
 ---
 
@@ -52,7 +54,7 @@ Send it in Arabic if you can. Send it to five people, not one.
 | Would they send this link to someone? | | |
 | In their words: one sentence | | |
 
-## The change you must make by 16 December
+## The change you must make after the test (not done yet as of 17 December)
 
 Pick the one thing both testers stumbled on, and change it. Say in the submission what you
 changed and why. One real change is stronger proof than ten features.

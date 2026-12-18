@@ -1,0 +1,182 @@
+# Final submission — honest draft for 19 December, 23:59 UAE time
+
+**Due:** 19 December 2026, 23:59 UAE time. **Pass or fail.**
+**Draft status:** 17 December 2026. This is a working draft, not a finished entry.
+It contains only facts that the project records support. Every gap is marked
+`[NEEDED]`. Do not replace a `[NEEDED]` with a guess.
+
+---
+
+## Still needed before submission
+
+Short list. Close each item with a real fact, or keep the honest wording beside it.
+
+1. **A real guide.** Name, age, school, town and permission to publish. Not supplied.
+2. **A real seller.** Name, business, town and permission to publish. Not supplied.
+3. **A working contact method** that the guide or seller agreed to receive bookings
+   on. Not supplied.
+4. **Atheeq's role** in the team. Not supplied. Do not guess.
+5. **A public link**, or a clear line that none exists. No host yet. Do not write a
+   link that does not work.
+6. **One real booking and one real order from outside the team**, or a clear line that
+   only test records exist. Not supplied.
+7. **The testers' recorded words** and permission to quote them. Not recorded yet.
+8. **Under-18 payment and legal confirmation.** Guardian consent and confirmation from
+   the relevant authority are still needed. Not supplied. No legal conclusion.
+9. **Confirmation of Check-in 2 and Milestone 3 submission.** Dates passed; no
+   confirmation is stored in this project. Check the Tatweer dashboard.
+10. **Real, authorised photos** to replace the AI-generated demo images. The site
+    now captions them "Illustration" and "Illustration · demo image, not a real
+    photograph", and sample profiles say they are not real people.
+11. **Verified costs.** Hosting and domain cost are not measured. Do not state a price.
+12. **A 60-second video** of the demo, if the dashboard accepts one. Not recorded.
+13. **Native Arabic review** of all Arabic interface copy. The current Arabic text is
+    a first draft.
+
+If an item cannot be closed by 19 December, keep the honest sentence in this entry and
+say plainly that it is missing.
+
+---
+
+## One line
+
+Vector is a demo prototype for Al Dhafra: students from the region would guide
+visitors to the mangroves, the harbour and the farms, and then sell local goods through
+the same page, so the guide and the seller keep the customer after the visitor goes
+home.
+
+## Who gains, and what they gain
+
+This table describes the intended users of the pilot. **No real guide or seller has
+been supplied, and no measured result exists yet.** Do not fill the proof column with
+numbers that were not measured.
+
+| Who | What they would get | Proof in this submission |
+| --- | --- | --- |
+| Student guide | A paid role, a skill, a customer list, a reason to stay | `[NEEDED]`: no real guide yet. Measured: 0 paid guides. |
+| Local seller (fisherman or farm) | Customers who are not from the region, and repeat orders | `[NEEDED]`: no real seller yet. Measured: 0 seller orders. |
+| Visitor | A guide who knows the place, and a reason to come back | `[NEEDED]`: no customer feedback recorded yet. |
+| Project Phantom | A community service beside its aerospace build | Demo prototype runs locally. |
+
+## The problem
+
+Hundreds of thousands of people come to Al Dhafra for the Liwa season. When they leave,
+their spending leaves with them. The people who could host them are not connected to
+them, and the students who will live there in July are not in the loop at all.
+
+The sourced numbers are in `PLAN.md`. The "most visitors drive back the same day" line
+is our own reading of those numbers, not a finding in a report.
+
+## The solution
+
+One loop, three steps (the design being tested; not live yet):
+
+1. **The student guides.** Small group, real place: mangrove line, harbour, date farm.
+   Arabic and English. The guide is from the region and speaks for it.
+2. **The student introduces the seller.** A fisherman, a farm, a weaver. The visitor
+   meets the source and gets a page, not a business card.
+3. **The order does not end with the holiday.** The visitor orders from home. The same
+   student answers, because the student is still there in June.
+
+**The aircraft is not used to carry visitors.** It is a separate Project Phantom
+build. The students who build it are the students who would guide.
+
+## What is built
+
+Prototype: `[NEEDED: working public link]`. As of 17 December there is **no public
+link**; the site runs on a local computer at `http://127.0.0.1:3000`.
+Source: `https://github.com/atheeqahmmed08-maker/vector`.
+
+What exists in the prototype:
+
+- An editorial home page with working town and experience-type search, experiences
+  list with working filters, experience detail pages, local goods, product detail
+  pages, receipts and an "Our approach" page, in Arabic and English, phone-first.
+- Booking and order forms are **disabled** in demo mode. Detail pages say "Prototype
+  only — no booking or order is sent." No personal details are collected, nothing is
+  saved and no one is contacted.
+- A local database with the **test records** from 15 December. The guide and seller
+  pages are locked behind `VECTOR_DASHBOARD_KEY`; without a key they fail closed.
+- Sample prices live in server-side data. The live-mode booking path sets the price
+  and rejects past dates; it stays off until configured.
+- A configurable webhook field for booking notifications. **No webhook or provider is
+  configured, so notifications do not work yet.** Live bookings stay off unless the
+  webhook, the dashboard key and `VECTOR_LIVE=1` are all set.
+- Listings say "Sample listing", profiles say "Sample profile", and images are
+  captioned "Illustration". The images are AI-generated demo visuals for walks, goods,
+  profiles and editorial banners; they are not photos of real people or places.
+- The public site does not display fee or commission claims. The payment model is not
+  confirmed.
+
+## The economics
+
+| Item | Number | Status |
+| --- | --- | --- |
+| Walk price | Sample AED 120 per person, up to 6 people | Sample only; not agreed; not shown as a real price |
+| Guide keeps | 100% of the walk fee | Proposed pilot design; not agreed or tested; not shown on the site |
+| Seller keeps | 100% of the order | Proposed pilot design; not agreed or tested; not shown on the site |
+| Vector fee in the pilot | 0% | Proposed offer; not confirmed; not shown on the site |
+| Vector fee from 2027 | 10% | **Future plan only.** Not validated revenue. No seller has agreed to it; not shown on the site |
+| Cost to run | `[NEEDED]` | Not measured |
+| Example season income | Not claimed | No paid guide exists |
+
+No card payment exists, and the site does not take live bookings. If a live pilot
+starts later, paying in cash or by transfer on the day is the planned pilot answer.
+
+## Proof
+
+| Evidence | Where | Status |
+| --- | --- | --- |
+| Two classmates (Saad Ahmed, Aaqib Feroz), own phones, 15 December: bookings `VEC-MQWWN`, `VEC-HGMAX`; order `ORD-YW3J4` | [`milestone-3.md`](milestone-3.md); local database | Exists. **Test records, not customers. No payment, no delivery.** |
+| Real booking from outside the team | `[NEEDED]` | Not available |
+| Real order from outside the team | `[NEEDED]` | Not available |
+| Tester feedback, in their words | `[NEEDED]` | Not recorded yet |
+| Seller quote or message | `[NEEDED]` | Not available |
+| Screenshots | `[NEEDED]` | Team must attach; not stored in the repo |
+| 60-second video of the demo | `[NEEDED]` | Not recorded |
+
+## What we learned, and what broke
+
+- On 15 December, two classmates used the site on their own phones over a temporary
+  public link. They made two bookings and one order. They are testers, not customers.
+- The receipts from that test showed "Placeholder Guide" and "Placeholder Farm". This
+  showed that demo data was visible to users.
+- Their answers to our questions have not been recorded yet. `[NEEDED]`
+- Changes made after the test, up to 17 December:
+  - The site now runs in demo mode with an editorial travel-publication layout and
+    working town and type filters.
+  - Booking and order forms are disabled. Detail pages say "Prototype only — no
+    booking or order is sent." No personal details are collected.
+  - Listings and profiles are labelled "Sample listing" and "Sample profile".
+  - Images are AI-generated demo visuals, captioned "Illustration" or "Illustration ·
+    demo image, not a real photograph".
+  - Guide and seller pages are locked behind a private dashboard key.
+  - The live-mode path rejects past booking dates.
+  - Public receipts no longer show the visitor's name or email.
+  - The public site shows no fee or commission claims.
+- What could not be done by 17 December: a real guide and seller, a live notification
+  path, a host with a disk, a customer from outside the team, or confirmed legal advice
+  for paying a guide under 18.
+
+## What happens after 19 December
+
+This is a plan, not a commitment from any partner.
+
+If the pilot goes ahead, the next step is to confirm one student guide and one seller
+in Al Mirfa with their permission, confirm the payment route for a guide under 18 with
+a guardian and the relevant authority, set up a host with a disk and a dashboard key,
+and connect a verified booking notification. Then run a small number of real walks.
+If it only works while we are in the room, it does not work.
+
+## Team
+
+| Name | Role |
+| --- | --- |
+| Rithish Dharanidharan, 17 | Founder, Project Phantom. Platform and flight systems |
+| Haneen Mohammed Almadani | Co-founder. Partnerships and community |
+| Meherab Hossain Mokter | Co-founder. Communications and research |
+| Atheeq, 18 | `[NEEDED: role]` |
+
+If a guide is under 18, payment needs a parent or guardian's consent and confirmation
+from the relevant authority. This is not confirmed yet. Vector does not take paid
+bookings until it is.

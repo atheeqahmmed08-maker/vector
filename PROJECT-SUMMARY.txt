@@ -1,0 +1,130 @@
+VECTOR PROJECT — COMPREHENSIVE SUMMARY
+=======================================
+
+HACKATHON: Tatweer Hackathon, Edition 2, Track 2: Community
+DUE DATE: 19 December 2026, 23:59 UAE time
+TEAM: Project Phantom (youth-led aerospace team in UAE)
+FOUNDER: Rithish Dharanidharan, 17
+TEAM MEMBERS: Atheeq, 18 (on the team)
+
+PROJECT AIM:
+Make a season in Al Dhafra leave something behind: a paid, repeatable role for
+students who live there, and a customer list for fishermen, farms and craftspeople
+who host visitors.
+
+PROJECT DESCRIPTION:
+Phone-first site in Arabic and English. A student guide makes one page for one walk.
+A visitor books it and meets one seller (fisherman, farm, weaver). The visitor orders
+again after going home. The same student answers because the student still lives there in June.
+
+KEY FILES (vector/ folder):
+- vector/server.ts: Main Bun server with SQLite, bookings, orders, dashboards
+- vector/src/: Data, language strings, HTML views, config, database
+- vector/vector-concept.html: Home page (heritage visual identity)
+- vector/discover.html: Field guide to Al Mirfa, Ghayathi, Liwa
+- vector/experiences.html: 3 landscapes with filters
+- vector/shop-local.html: Local goods from makers
+- vector/for-visitors.html: Visitor planning with 3 cards
+- vector/impact.html: Impact measures (who receives value, who tells story, what brings people back)
+- vector/how-vector-works.html: 3-step loop + idea cards (routes, season, consent)
+- vector/for-locals.html: Seller page with steps + form
+
+PROJECT STATUS (17 December 2026):
+- Demo mode: live bookings and orders are OFF
+- All listings say "Sample listing", profiles say "Sample profile"
+- All images are AI-generated demo visuals, captioned "Illustration"
+- Two test records exist from 15 December testers (Saad Ahmed, Aaqib Feroz)
+- Guide and seller pages locked behind VECTOR_DASHBOARD_KEY
+- No public link: site runs locally at http://127.0.0.1:3000
+- No real guide or seller has been supplied yet
+
+HACKATHON MILESTONES:
+- 10 December: Check-in 2 (date passed, no confirmation stored)
+- 15 December: Milestone 3 (working core tested by 2 outside testers)
+- 19 December 23:59: Final submission (due)
+- 23 December: Top 10 teams named
+- 26 December: Demo day in Liwa
+
+FINAL SUBMISSION REQUIREMENTS (from docs/final-submission.md):
+1. A real guide with name, age, school, town and permission to publish
+2. A real seller with name, business, town and permission to publish
+3. A working contact method the guide/seller agreed to receive bookings on
+4. Atheeq's role in the team (not guessed)
+5. A public link, or clear line that none exists
+6. One real booking and one real order from outside the team
+7. Testers' recorded words and permission to quote them
+8. Under-18 payment and legal confirmation (guardian consent + authority approval)
+9. Confirmation of Check-in 2 and Milestone 3 submission (check Tatweer dashboard)
+10. Real, authorised photos to replace AI demo images
+11. Verified costs (hosting and domain)
+12. 60-second demo video (if dashboard accepts)
+13. Native Arabic review of all Arabic interface copy
+
+IMPORTANT NOTES:
+- The aircraft (Project Phantom's VTOL) is NOT used to carry visitors - it is separate
+- Vector takes 0% fee in pilot; guide keeps 100%, seller keeps 100%
+- Arabic copy is a first draft and needs native speaker review
+- No card payment, no live bookings, no delivery
+- Two classmates tested on 15 December: made 2 bookings + 1 order (test records only)
+- Database at vector/data/vector.db, git-ignored (holds visitor names/emails from tests)
+- Never commit VECTOR_DASHBOARD_KEY or visitor data
+
+SITE PAGES (8 total):
+- vector-concept.html: Marketing/overview site
+- discover.html: Field guide with 3 landscapes (Al Mirfa coast, Ghayathi farms, Liwa oasis)
+- experiences.html: 3 experience cards with town/type filters
+- shop-local.html: 3 local goods (dates/craft/coastal produce)
+- for-visitors.html: 3 consumer cards (place, arrangements, respect)
+- impact.html: 3 impact measures
+- how-vector-works.html: 3-step loop + 3 idea cards (routes, season, consent)
+- for-locals.html: Seller steps + form
+
+KEY ENVIRONMENT VARIABLES:
+- VECTOR_LIVE=1: turns live bookings on (requires also VECTOR_DASHBOARD_KEY + VECTOR_NOTIFY_WEBHOOK)
+- VECTOR_DASHBOARD_KEY: private key for /guide/ and /seller/ pages
+- VECTOR_NOTIFY_WEBHOOK: https endpoint that receives each new booking/order as JSON
+- VECTOR_PORT: changes port (default 3000)
+
+DATA STORAGE:
+- SQLite at vector/data/vector.db
+- Tables: bookings, orders
+- Two test records exist from 15 December testers
+- Git ignores the database file
+
+QR CODE + ID CARD FEATURE (Bun app):
+- Route: /seller/:id/card (protected by dashboard key)
+- Shows: seller photo, name, kind, town, story, QR code
+- QR code links to seller profile page
+- Share button copies profile URL to clipboard
+- CSS in public/style.css, i18n strings (en/ar) in src/i18n.ts
+- Built with qrcode package v1.5.4
+
+HOW TO RUN:
+```
+cd vector
+bun server.ts          # demo mode at http://127.0.0.1:3000
+# or for live mode:
+VECTOR_LIVE=1 \
+VECTOR_DASHBOARD_KEY="your-private-key" \
+VECTOR_NOTIFY_WEBHOOK="https://your-endpoint.example.com/hook" \
+bun server.ts
+```
+
+HOW TO SEND TO FRIEND:
+- Zip the entire vector/ folder
+- Friend opens vector-concept.html in browser
+- Or friend runs: python3 -m http.server 4173 in vector/ then opens http://127.0.0.1:4173/vector-concept.html
+- For Bun app: friend needs Bun installed, then runs with env vars
+
+HACKATHON JUDGE KEY POINTS:
+- Say only what is true - judge can check repo, receipts, testers
+- Two classmates tested on 15 December: two bookings + one order, test records only, no customers, no money, no delivery
+- Aircraft is why students are in the room; it is NOT used to carry visitors
+- Traction: exact number - two classmates on their own phones on 15 December
+- Under-18 payment: not settled, needs guardian consent + authority confirmation
+- 0% pilot fee; proposed 10% from 2027 is future plan only, not validated revenue
+- Most visitors drive in and drive back (700K Liwa visitors, but only 147,900 hotel guests in Al Dhafra 2025)
+- No public link yet; site runs locally
+
+CONTACT: founder@projectphantom.com
+GITHUB: github.com/atheeqahmmed08-maker/vector

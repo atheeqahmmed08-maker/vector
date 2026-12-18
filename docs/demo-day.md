@@ -1,110 +1,159 @@
 # Demo day — 26 December, Track 2: Community, Liwa
 
 Wedding Hall, Mezaira'a. Top 10 teams only, in person, in English. Travel and
-accommodation are covered for finalists. Rithish, the founder, presents. He is 17. Atheeq is 18. The student guide in the story
-is under 18, so her payment needs a parent or guardian's consent.
+accommodation are covered for finalists.
+
+**Draft status: 17 December 2026.** This script uses only facts the project records
+support. Every place where real evidence is missing is marked `[NEEDED]`. Before the
+demo, replace a `[NEEDED]` with a confirmed fact or say plainly that it is missing. Do
+not read an invented quote, name or number.
 
 ---
 
 ## The rule that decides this
 
-Do not present the aircraft. Present the student.
+Do not present the aircraft. Present the student and the place.
 
 A judge in Al Dhafra has heard a hundred pitches about technology coming to the region.
-They have not seen a 16-year-old from Al Mirfa with a paid booking in their hand.
-Open with that, and everything after it is believed.
+Open with something true and local. If a real guide or real customer exists by
+26 December, show that evidence. If not, say honestly what has been tested so far.
 
-## Three-minute script
+**The aircraft is not used to carry visitors.** It is a separate build. Do not suggest
+otherwise.
 
-**0:00 — The thing in your hand**
+## Three-minute script (factual draft)
 
-> "This is Aisha's page. She is 16, she goes to school in Al Mirfa, and on 20 December
-> a visitor from [CITY] booked her mangrove walk for AED 360. She keeps all of it."
+**0:00 — What we have built**
 
-Show the phone. Do not describe it. Show the receipt with her name and her number on it.
+> "This is Vector. It is a prototype for one loop in Al Dhafra. A student from the
+> region guides a visitor to a place like the mangrove line or a date farm. The same
+> student introduces a local seller. The visitor can order from that seller after
+> going home."
 
-**0:30 — The gap**
+Show the demo on a phone or laptop. Walk through the home search, the experience
+filters and one detail page. If there is no public link, show the local demo and say:
+"It runs locally. We do not have a public host yet."
 
-> "Last season Al Dhafra filled up and emptied. The visitor spent money on the way in and
-> on the way out, and almost none of it stopped here. The person who could have hosted
-> them was already here, in a school, with no paid role."
+**0:25 — The gap**
+
+> "Last season Al Dhafra filled up and emptied. More than 700,000 people came to the
+> Liwa Festival in about 23 days. But only about 147,900 people stayed in a hotel in
+> Al Dhafra in all of 2025. Our reading is that most visitors drive in and drive back
+> the same day. The person who could host them is already here, in a school, with no
+> paid role."
+
+Say "our reading" for the drive-back line. The sources are in `PLAN.md`.
 
 **0:50 — The loop, in three moves**
 
-> "The student guides the walk. The student introduces the fisherman. The visitor orders
-> from home in June, and the student answers, because the student never left."
+> "The student guides the walk. The student introduces the seller. The visitor orders
+> from home, and the student answers, because the student never left."
 
-One sentence per step. No adjectives.
+One sentence per step. It is the design we are testing, not a live service yet.
 
-**1:30 — The proof**
+**1:20 — What is real today**
 
-> "Two testers, their own phones, one evening. Two walks booked and one order placed.
-> Here are the receipts. [SELLER] got an order from [CITY] and packed it himself.
-> Here is what he said." Read the quote. Do not paraphrase it.
+Use only the facts that exist. Current facts on 17 December:
 
-**2:00 — It is small on purpose**
+> "Today this is a demo prototype. We tested it with two classmates, Saad Ahmed and
+> Aaqib Feroz, on their own phones on 15 December. They made two bookings and one
+> order in the test database. They are testers, not customers. No money was paid and
+> no order was delivered."
 
-> "One domain, one database, no card fees, no agency. Under AED 100 a year to run.
-> A 16-year-old can run this without us in the room. That is the point."
+> "We do not have a real guide or seller live yet. Our listings say sample listing and
+> sample profile. We do not take live bookings, the forms are disabled, and no one is
+> contacted from the site yet."
+
+If a real guide, seller, customer or quote is confirmed before 26 December, add it
+here with their permission:
+
+- Real guide: `[NEEDED]`
+- Real seller: `[NEEDED]`
+- Real customer or order: `[NEEDED]`
+- Their words, verbatim: `[NEEDED]`
+
+If these do not exist on 26 December, say so. Do not fill them in.
+
+**2:00 — What is built, and what is missing**
+
+> "The prototype works end to end in Arabic and English. Sample prices live on the
+> server. Guide and seller pages are locked. Every listing is marked as a sample, and
+> every image is captioned as an illustration. Booking and ordering are switched off:
+> the site says 'Prototype only — no booking or order is sent.' We take no payment and
+> show no fee claims. Paying a guide under 18 still needs guardian consent and the
+> relevant authority to confirm it, so we take no paid bookings."
 
 **2:30 — The ask**
 
-> "Connect us to two things: the schools in Al Mirfa that will give us the next six guides,
-> and one hotel or camp in Liwa that will put this page in front of their guests in January."
+> "Connect us to two things: the schools in Al Mirfa that will help us find the first
+> real guides, and one seller in Al Mirfa who will try the first real order."
 
-Finish before three minutes. Leave the phone on the table with the guide page open.
+Finish before three minutes.
 
 ## The aircraft, in one line
 
 If a judge asks where the aircraft fits:
 
-> "The aircraft is why these students are already in the room. They build it, they test it,
-> they repair it. Vector is what pays them after the season."
+> "The aircraft is why these students are already in the room. They build it, they
+> test it, they repair it. The aircraft is not used to carry visitors. Vector is a
+> separate community service."
 
-Then stop. Do not go further into the aircraft. It is not this track.
+Then stop.
 
 ## The hard questions
 
 **"This is a tour company with a website."**
-> "A tour company takes a cut and leaves. We take nothing in the pilot, and the guide keeps
-> the customer after the season. The measure is a student's income in July, not bookings in January."
+> "A tour company takes a cut and leaves. Our proposed pilot model takes no cut, and
+> the guide keeps the customer after the season. We have not agreed or proven it with
+> a real guide yet."
 
 **"Can a 16-year-old legally be paid for this?"**
-> "It needs a permit and a guardian's consent, and we are checking it with [AUTHORITY].
-> Until it is confirmed, the pilot pays a stipend through the family and the school.
-> We would rather say that out loud than pretend it is settled."
+> "We do not know yet, and we are not pretending it is settled. Paying a guide under 18
+> needs a parent or guardian's consent and confirmation from the relevant authority.
+> Until then, the site does not take paid bookings."
 
 **"What stops the visitor just finding the fisherman on Instagram?"**
-> "Nothing. That is fine. The fisherman wins either way. What he cannot do is be found by a
-> visitor who does not know his name exists. The student is the introduction."
+> "Nothing. That is fine. The fisherman wins either way. What he cannot do is be found
+> by a visitor who does not know his name exists. The student is the introduction."
 
 **"Why will a tourist trust a teenager?"**
-> "They are not buying expertise. They are buying the region from someone who lives in it.
-> The alternative today is a bus and a script."
+> "They are not buying expertise. They are buying the region from someone who lives in
+> it. The alternative today is a bus and a script."
 
 **"What if the guide quits, or graduates?"**
-> "The page belongs to the seller too. Orders keep coming. A new guide inherits the customer
-> list, and the training is two days because the tool is four screens."
+> "The plan is that the page belongs to the seller too, so existing orders keep coming
+> and a new guide can take over the page. We have not tested this with a real guide
+> yet."
 
 **"Al Dhafra is 80% of Abu Dhabi and empty. How do you get visitors to Al Mirfa?"**
-> "We do not move them. Liwa already brings them. We add one morning outside the festival
-> grounds, and a reason to come back when the festival is closed."
+> "We do not move them. Liwa already brings them. The plan is to add one morning
+> outside the festival grounds, and a reason to come back when the festival is closed."
 
 **"No internet in some places."**
-> "The site is one page, phone-first, no app. It loads on a weak signal. Booking can also be
-> done by the guide at the hotel, and the receipt is sent by message."
+> "The site is phone-first with no app to install. It loads over a normal mobile
+> connection. We have not tested it on a weak signal in the desert, so I will not claim
+> how well it loads there."
 
 **"What is your traction?"**
-> Give the exact numbers. If it is two testers and one booking, say two testers and one
-> booking. Never round up. One judge who catches an inflated number stops listening.
+> "A demo prototype. Two classmates tested it on their own phones on 15 December: two
+> bookings and one order in the test database. They are testers, not customers. No
+> money was paid and no order was delivered. No real guide or seller is live yet."
+
+Give the exact numbers and stop. One judge who catches an inflated number stops
+listening.
 
 ## Bring
 
-- One phone, charged, with the guide page and one real receipt open. Data on.
-- A printed one-pager with the four numbers: guides, visitors, AED to guides, AED to sellers.
-- The seller's quote, printed, in his words.
-- A QR code to the live site taped to the one-pager. Test it on a phone that is not yours.
-- Guardian consent, if asked.
+- One phone or laptop, charged, with the demo ready. If there is a live link by then,
+  test it on a phone that is not yours.
+- A printed one-pager with only confirmed numbers. If the numbers are test records
+  only, print that.
+- Real quotes only if a real person gave them and agreed to be quoted. Do not print an
+  invented quote.
+- A QR code to the live site only if a live site exists and works. Otherwise say "demo
+  on request".
+- Guardian consent paperwork if a real guide under 18 is confirmed.
+- The "Still needed" list from `docs/final-submission.md`, updated.
 
 ## After the demo
 

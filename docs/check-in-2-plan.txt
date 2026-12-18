@@ -1,3 +1,6 @@
+Historical local file — Check-in 2 plan from 10 December 2026. The date has passed and no submission confirmation is stored in the project. Do not submit this now; the site is now a demo prototype.
+
+
 This is my plan: make the Vector prototype better and build the next version, learning from every test along the way. I am working on it right now.
 
 What I will build:

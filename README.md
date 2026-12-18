@@ -43,7 +43,7 @@ Vector is a website and a proposed local service. Project Phantom's aircraft wor
 | `vector/server.ts` | Bun HTTP server and application routes |
 | `vector/src/` | Page rendering, English and Arabic copy, sample data, database access, configuration, and dashboards |
 | `vector/public/` | Stylesheet and illustration assets |
-| `vector/*.html` | Standalone editorial concept site |
+| `vector/*.html` | Standalone editorial concept site with regional discovery, marketplace, and visitor pages |
 | `AIM.md` | Project aim, intended users, and measurable targets |
 | `PLAN.md` | Evidence, assumptions, risks, and milestones |
 | `BRIEF.md` | Current project status and open questions |
@@ -68,7 +68,7 @@ All imagery is labelled as illustration/demo artwork in the site.
 - Sample experience and product detail pages.
 - Sample local goods market and illustrated regional map.
 - Demo receipts and private guide/seller dashboards.
-- Seller identity card with QR code.
+- Seller profile registration with a unique ID and QR code.
 - Demo labels and illustration captions throughout the prototype.
 
 ## Run locally
@@ -95,6 +95,8 @@ The app stays in demo mode unless all three live settings are provided:
 | `VECTOR_DASHBOARD_KEY` | Protects guide and seller dashboards |
 | `VECTOR_NOTIFY_WEBHOOK` | HTTPS endpoint for booking/order notifications |
 | `VECTOR_PORT` | Optional local server port; defaults to `3000` |
+| `VECTOR_PUBLIC_URL` | Canonical public origin used when generating seller QR codes |
+| `VECTOR_DB` | Optional path for the SQLite database file |
 
 Demo mode disables booking and ordering and does not collect visitor form details. Live mode is not configured for this project. Do not enable it until a real recipient, notification endpoint, persistent hosting, and appropriate permissions are confirmed.
 
@@ -120,6 +122,8 @@ The project notes record a usability test on 15 December 2026: two classmates ma
 ## Hackathon materials
 
 - [Detailed product and site guide](docs/PROJECT-GUIDE.md)
+- [Start here](docs/START-HERE.md) · [Full project explanation](docs/EXPLAIN-ALL.md)
+- [Project handbook](VECTOR-HANDBOOK/README.md)
 - [Architecture and request flow](docs/ARCHITECTURE.md)
 - [Contributor guide](CONTRIBUTING.md)
 - [Project aim](AIM.md)

@@ -86,7 +86,7 @@ export function layout(lang: Lang, opts: LayoutOpts, body: string): string {
 <title>${esc(opts.title)} · Vector</title>
 <meta name="description" content="${esc(t(lang, "hero_lede"))}">
 <meta name="theme-color" content="#1c4b38">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v=2">
 </head>
 <body>
 <a class="skip-link" href="#main">${esc(t(lang, "skip_link"))}</a>
@@ -101,6 +101,7 @@ ${opts.demo ? `<div class="notice"><div class="wrap"><span>${esc(t(lang, "demo_n
       <a href="/experiences?lang=${lang}"${cur(isExp)}>${esc(t(lang, "nav_experiences"))}</a>
       <a href="/map?lang=${lang}"${cur(isMap)}>${esc(t(lang, "nav_map"))}</a>
       <a href="/market?lang=${lang}"${cur(isGoods)}>${esc(t(lang, "nav_goods"))}</a>
+      <a href="/sellers?lang=${lang}"${cur(base === "/sellers")}>${esc(t(lang, "nav_sellers"))}</a>
       <a href="/impact?lang=${lang}"${cur(isApproach)}>${esc(t(lang, "nav_approach"))}</a>
       <a class="lang" href="${esc(langHref(lang, opts.path, next))}" lang="${next}" hreflang="${next}">${esc(t(lang, "lang_switch"))}</a>
     </nav>
@@ -121,6 +122,8 @@ ${body}
           <li><a href="/experiences?lang=${lang}">${esc(t(lang, "nav_experiences"))}</a></li>
           <li><a href="/map?lang=${lang}">${esc(t(lang, "nav_map"))}</a></li>
           <li><a href="/market?lang=${lang}">${esc(t(lang, "nav_goods"))}</a></li>
+          <li><a href="/sellers?lang=${lang}">${esc(t(lang, "nav_sellers"))}</a></li>
+          <li><a href="/seller/register?lang=${lang}">${esc(t(lang, "nav_seller_join"))}</a></li>
           <li><a href="/impact?lang=${lang}">${esc(t(lang, "footer_about"))}</a></li>
         </ul>
       </div>

@@ -1,4 +1,10 @@
-# Repository analysis — Vector
+# Repository analysis — Vector (historical snapshot)
+
+> **Historical snapshot, 9 December 2026.** Several weaknesses listed here were fixed
+> later. See `BRIEF.md` and `README.md` for the current state on 17 December 2026:
+> the site runs in demo mode, dashboards need `VECTOR_DASHBOARD_KEY`, past dates are
+> rejected on the server, listings are labelled demo content, and images are
+> AI-generated demo visuals with demo labels. This file is kept as a dated record.
 
 Reviewed 9 December 2026. Scope: everything in this project folder.
 Author of the review: the same agent that wrote the code, so treat this as a self-review,

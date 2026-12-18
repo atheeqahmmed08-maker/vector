@@ -18,16 +18,18 @@ who host the visitors.
 ## What we are building
 
 Vector, a phone-first site in Arabic and English. A student guide makes one page for
-one walk. A visitor books it and meets one seller. After the visitor flies home, the
+one walk. A visitor books it and meets one seller. After the visitor goes home, the
 same page still takes an order, and the same student answers it.
 
-The build behind it is Project Phantom's electric VTOL aircraft. The students who build
-it are the students who guide. The technology has to be small, cheap and quiet enough
+The build behind the team is Project Phantom's electric VTOL aircraft. **The aircraft
+is not used to carry visitors.** It is a separate build. The students who build it are
+the students who would guide. The technology has to be small, cheap and quiet enough
 that a 16-year-old runs it without us.
 
 ## What success looks like
 
-These are targets, not results. Replace each one with a real number as it is measured.
+These are targets, not results. The measures below are zero as of 17 December 2026.
+Replace each one with a real number only when it is measured.
 
 | Measure | Target | Measured |
 | --- | --- | --- |
@@ -35,21 +37,27 @@ These are targets, not results. Replace each one with a real number as it is mea
 | Sellers with orders from outside the region | 3 by June 2027 | 0 |
 | Money kept in Al Dhafra | AED 10,000 in the 2026-27 season | AED 0 |
 | Orders placed after the visitor's trip | 20 by June 2027 | 0 |
-| Students running it without the founders | all of it, by June 2027 | no |
+| Students running it without the founders | all of it, by June 2027 | not yet |
 
 The last row is the real test. If the site only works while we are in the room,
 it does not work.
+
+The money model is a plan, not a result. Vector takes 0% in the pilot. A proposed 10%
+fee from 2027 is a future plan only: it is not validated revenue, and no seller has
+agreed to it. Paying a guide under 18 needs guardian consent and confirmation from the
+relevant authority. This is not confirmed yet.
 
 ## What we will not do
 
 - We will not build a tour company. Vector takes no fee in the pilot, and the guide
   keeps the whole walk fee.
-- We will not sell the visitor's data, or show a guide's contact details to anyone
-  who has not booked.
-- We will not add features before two real people have used the one we have. Two
-  classmates used it on 15 December (`docs/milestone-3.md`), so the next features
-  start now.
+- We will not sell visitor data, or show a guide's contact details to anyone who has
+  not booked.
+- We will not add features before the core loop is tested. Two classmates tested it on
+  15 December (`docs/milestone-3.md`): two bookings and one order, test records only,
+  no payment and no delivery. They were testers, not customers.
 - We will not say a number we have not measured.
+- We will not use the aircraft to carry visitors.
 
 ## How we will know it worked
 

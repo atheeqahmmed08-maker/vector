@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f6f1e7">
   <meta name="description" content="Explore ways to experience the coast, oasis and desert of Al Dhafra.">
   <title>Experiences — Vector</title>
-  <link rel="stylesheet" href="vector-concept.css?v=30">
+  <link rel="stylesheet" href="vector-concept.css?v=50">
 </head>
 <body class="experience-page">
   <div class="uae-ribbon" aria-hidden="true"></div>
@@ -20,14 +20,14 @@
     <nav class="nav" aria-label="Main navigation">
       <a href="discover.html">Discover</a>
       <a href="experiences.html" aria-current="page">Experiences</a>
-      <a href="shop-local.html">Local goods</a>
+      <a href="shop-local.html">Marketplace</a>
       <a href="for-locals.html">Sellers</a>
       <details class="nav-more">
         <summary aria-label="All sections and contact">...</summary>
         <div class="more-menu">
           <a href="discover.html">Discover</a>
           <a href="experiences.html" aria-current="page">Experiences</a>
-          <a href="shop-local.html">Local goods</a>
+          <a href="shop-local.html">Marketplace</a>
           <a href="for-locals.html">Sellers</a>
           <a href="for-visitors.html">For visitors</a>
           <a href="impact.html">Our impact</a>
@@ -44,7 +44,7 @@
       <div><p class="eyebrow">Coast · oasis · desert</p><h1 id="experiences-title">Three landscapes, each with its own story.</h1></div>
       <p>Explore ways to experience the coast, oasis and desert with local people who know the place.</p>
     </section>
-<div class="search-panel experience-search" role="search" aria-label="Filter experiences">
+    <form class="search-panel experience-search" id="experience-filters" role="search" aria-label="Filter experiences">
       <div class="filter-field">
         <label for="town-filter">Where</label>
         <select id="town-filter">
@@ -63,8 +63,9 @@
           <option value="desert">Desert landscapes</option>
         </select>
       </div>
-      <button class="button" id="explore-button" type="button">Explore</button>
-    </div>
+      <button class="button" id="explore-button" type="submit">Show experiences</button>
+    </form>
+    <p class="field-note experience-access-note"><strong>Regional access:</strong> The field guide is free to browse, and Vector does not sell tickets or passes for entering a region. Any hosted visit is arranged separately with its host; confirm access and any agreed costs directly.</p>
 <section class="section wrap" id="experiences" aria-labelledby="experiences-title">
       <div class="section-head">
         <div>
@@ -73,43 +74,44 @@
         </div>
         <p>Each experience starts with a landscape. Local hosts shape the details, timing and visitor arrangements.</p>
       </div>
+      <p class="filter-count" id="filter-count" aria-live="polite">Showing all 4 experiences.</p>
       <div class="cards" id="experience-cards">
-        <article class="card experience-card" data-town="al-mirfa" data-kind="coast">
+        <a class="card experience-card" href="discover.html#place-al-mirfa" aria-label="Explore Al Mirfa: Along the mangrove boardwalk" data-town="al-mirfa" data-kind="coast">
           <div class="card-image"><img src="public/img/al-mugheirah-mangroves.jpg" alt="Mangrove boardwalk at Al Mugheirah Bay in Al Mirfa"><span class="visual-label">Al Mugheirah Bay</span></div>
             <div class="card-body">
-              <div class="card-kicker"><span>Al Mirfa · Coast</span></div>
+          <div class="card-kicker"><span class="region-link">Al Mirfa · Coast <span aria-hidden="true">→</span></span></div>
               <h3>Along the mangrove boardwalk</h3>
               <p>A slow walk at Al Mugheirah Bay, with room to notice the plants, tidal water and birdlife along the shore.</p>
               <div class="card-meta"><span>Coast &amp; nature · Al Mirfa</span></div>
             </div>
-        </article>
-        <article class="card experience-card" data-town="liwa" data-kind="oasis">
+        </a>
+        <a class="card experience-card" href="discover.html#place-liwa" aria-label="Explore Liwa: Under the date palms" data-town="liwa" data-kind="oasis">
           <div class="card-image"><img src="public/img/liwa-oasis-palms.jpg" alt="Date palm groves and dunes in Liwa Oasis"><span class="visual-label">Liwa Oasis</span></div>
             <div class="card-body">
-              <div class="card-kicker"><span>Liwa · Oasis</span></div>
+              <div class="card-kicker"><span class="region-link">Liwa · Oasis <span aria-hidden="true">→</span></span></div>
               <h3>Under the date palms</h3>
               <p>A visit to learn how oasis life, date cultivation and water are connected, guided by someone who knows the place.</p>
               <div class="card-meta"><span>Oasis &amp; date palms · Liwa</span></div>
             </div>
-        </article>
-        <article class="card experience-card" data-town="liwa" data-kind="desert">
+        </a>
+        <a class="card experience-card" href="discover.html#place-liwa" aria-label="Explore Liwa: Reading the desert road" data-town="liwa" data-kind="desert">
           <div class="card-image"><img src="public/img/liwa-desert-dunes.jpg" alt="Road curving beside the dunes in Liwa, Abu Dhabi"><span class="visual-label">Liwa · Abu Dhabi</span></div>
             <div class="card-body">
-              <div class="card-kicker"><span>Liwa · Desert</span></div>
+              <div class="card-kicker"><span class="region-link">Liwa · Desert <span aria-hidden="true">→</span></span></div>
               <h3>Reading the desert road</h3>
               <p>A guided landscape introduction that connects the dune edge, oasis and long distances of the Empty Quarter.</p>
               <div class="card-meta"><span>Desert landscapes · Liwa</span></div>
             </div>
-        </article>
-        <article class="card experience-card" data-town="ghayathi" data-kind="oasis">
+        </a>
+        <a class="card experience-card" href="discover.html#place-ghayathi" aria-label="Explore Ghayathi: A day shaped by the land" data-town="ghayathi" data-kind="oasis">
           <div class="card-image"><img src="public/img/place-ghayathi.jpg" alt="A date palm farm with irrigation channels near Ghayathi"><span class="visual-label">Ghayathi</span></div>
           <div class="card-body">
-            <div class="card-kicker"><span>Ghayathi · Inland</span></div>
+            <div class="card-kicker"><span class="region-link">Ghayathi · Inland <span aria-hidden="true">→</span></span></div>
             <h3>A day shaped by the land</h3>
             <p>An introduction to inland life, shared by a local host and built around what they choose to show.</p>
             <div class="card-meta"><span>Inland life · Ghayathi</span></div>
           </div>
-        </article>
+        </a>
         <p class="empty-state" id="empty-state">No experiences match those filters. Try another place or category.</p>
       </div>
     </section>
@@ -126,7 +128,7 @@
         <p class="footer-heading">Sections</p>
         <a href="discover.html">Discover</a>
         <a href="experiences.html">Experiences</a>
-        <a href="shop-local.html">Local goods</a>
+        <a href="shop-local.html">Marketplace</a>
         <a href="for-locals.html">Sellers</a>
       </nav>
       <nav class="footer-col" aria-label="More pages and contact">
@@ -146,6 +148,6 @@
     </div>
   </footer>
 
-  <script src="vector-concept.js?v=15" defer></script>
+  <script src="vector-concept.js?v=27" defer></script>
 </body>
 </html>

@@ -1,4 +1,5 @@
 import { Database } from "bun:sqlite";
+import { randomUUID } from "node:crypto";
 import { mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 
@@ -37,7 +38,63 @@ CREATE TABLE IF NOT EXISTS orders (
   address TEXT NOT NULL,
   created_at TEXT NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS seller_profiles (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  category TEXT NOT NULL,
+  town TEXT NOT NULL,
+  offerings TEXT NOT NULL DEFAULT '',
+  description TEXT NOT NULL,
+  created_at TEXT NOT NULL
+);
 `);
+
+const profileColumns = db.query("PRAGMA table_info(seller_profiles)").all() as Array<{ name: string }>;
+if (!profileColumns.some((column) => column.name === "offerings")) {
+  db.exec("ALTER TABLE seller_profiles ADD COLUMN offerings TEXT NOT NULL DEFAULT ''");
+}
+
+export type SellerProfile = {
+  id: string;
+  name: string;
+  category: string;
+  town: string;
+  offerings: string;
+  description: string;
+  created_at: string;
+};
+
+export function createSellerProfile(input: {
+  name: string;
+  category: string;
+  town: string;
+  offerings: string;
+  description: string;
+}): SellerProfile {
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const id = `VEC-${randomUUID().replaceAll("-", "").slice(0, 10).toUpperCase()}`;
+    try {
+      return db
+        .query(
+          `INSERT INTO seller_profiles (id, name, category, town, offerings, description, created_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING *`
+        )
+        .get(id, input.name, input.category, input.town, input.offerings, input.description, new Date().toISOString()) as SellerProfile;
+    } catch (error) {
+      if (!(error instanceof Error) || !error.message.includes("UNIQUE constraint failed")) throw error;
+    }
+  }
+  throw new Error("Could not allocate a seller ID");
+}
+
+export function sellerProfileById(id: string): SellerProfile | null {
+  return (db.query("SELECT * FROM seller_profiles WHERE id = ?").get(id) as SellerProfile) ?? null;
+}
+
+export function sellerProfiles(): SellerProfile[] {
+  return db.query("SELECT * FROM seller_profiles ORDER BY created_at DESC").all() as SellerProfile[];
+}
 
 export type Booking = {
   id: number;

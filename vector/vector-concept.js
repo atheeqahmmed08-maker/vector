@@ -1,11 +1,12 @@
-const exploreButton = document.querySelector("#explore-button");
-if (exploreButton) {
+const filterForm = document.querySelector("#experience-filters");
+if (filterForm) {
   const townFilter = document.querySelector("#town-filter");
   const typeFilter = document.querySelector("#type-filter");
   const cards = [...document.querySelectorAll(".experience-card")];
   const emptyState = document.querySelector("#empty-state");
+  const resultCount = document.querySelector("#filter-count");
 
-  exploreButton.addEventListener("click", () => {
+  const applyExperienceFilters = (scroll = false) => {
     const town = townFilter.value;
     const kind = typeFilter.value;
     let visible = 0;
@@ -16,85 +17,52 @@ if (exploreButton) {
       if (matches) visible++;
     }
     emptyState.style.display = visible ? "none" : "block";
-    document.querySelector("#experiences").scrollIntoView({ behavior: "smooth", block: "start" });
+    resultCount.textContent = visible === cards.length
+      ? `Showing all ${cards.length} experiences.`
+      : `Showing ${visible} of ${cards.length} experiences.`;
+    if (scroll) document.querySelector("#experiences").scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+  const experienceParams = new URLSearchParams(window.location.search);
+  if (["al-mirfa", "ghayathi", "liwa"].includes(experienceParams.get("town"))) townFilter.value = experienceParams.get("town");
+  if (["coast", "oasis", "desert"].includes(experienceParams.get("type"))) typeFilter.value = experienceParams.get("type");
+  if (experienceParams.has("town") || experienceParams.has("type")) applyExperienceFilters();
+  filterForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    applyExperienceFilters(true);
   });
+  townFilter.addEventListener("change", () => applyExperienceFilters());
+  typeFilter.addEventListener("change", () => applyExperienceFilters());
 }
 
-const sellerForm = document.querySelector("#seller-listing-form");
-const sellerKey = "vector-concept-sellers-v1";
-const salesKey = "vector-concept-sales-v1";
-const defaultSellers = [
-  { id: "VEC-SLR-001", name: "Al Mirfa Fisher", place: "Al Mirfa", payout: "Cash on collection" },
-  { id: "VEC-SLR-002", name: "Ghayathi Farm", place: "Ghayathi", payout: "Bank transfer" },
-  { id: "VEC-SLR-003", name: "Al Mirfa Weaver", place: "Al Mirfa", payout: "Bank transfer" },
-];
-
-function readStore(key, fallback) {
-  try {
-    const raw = localStorage.getItem(key);
-    const value = raw ? JSON.parse(raw) : null;
-    return Array.isArray(value) ? value : fallback;
-  } catch {
-    return fallback;
-  }
-}
-
-function writeStore(key, value) {
-  try {
-    localStorage.setItem(key, JSON.stringify(value));
-  } catch {
-    // The preview still works for this visit when browser storage is off.
-  }
-}
-
-const sellerNameUpdates = { "Demo Fisherman": "Al Mirfa Fisher", "Demo Farm": "Ghayathi Farm", "Demo Weaver": "Al Mirfa Weaver" };
-let sellers = readStore(sellerKey, defaultSellers).map((seller) => ({ ...seller, name: sellerNameUpdates[seller.name] || seller.name }));
-let sales = readStore(salesKey, []);
-sales.forEach((sale, index) => {
-  if (!sale || typeof sale !== "object") return;
-  if (!sale.id) sale.id = `sale-local-${index}`;
-  sale.paid = sale.paid === true;
-});
+let sellers = [];
+let sales = [];
 const saleForm = document.querySelector("#sale-form");
 const saleSeller = document.querySelector("#sale-seller");
 const payoutSummary = document.querySelector("#payout-summary");
 const payoutEmpty = document.querySelector("#payout-empty");
 const clearSales = document.querySelector("#clear-sales");
 
-function nextSellerId() {
-  let max = 0;
-  for (const seller of sellers) {
-    const match = /^VEC-SLR-(\d+)$/.exec(seller.id || "");
-    if (match) max = Math.max(max, Number(match[1]));
-  }
-  return `VEC-SLR-${String(max + 1).padStart(3, "0")}`;
-}
-
-function findOrAddSeller(name, place, payout) {
-  const cleanName = name.trim();
-  const existing = sellers.find((seller) => seller.name.toLowerCase() === cleanName.toLowerCase());
-  if (existing) {
-    existing.payout = payout;
-    if (place) existing.place = place;
-    writeStore(sellerKey, sellers);
-    return existing;
-  }
-  const seller = { id: nextSellerId(), name: cleanName, place: place || "Al Dhafra", payout };
-  sellers.push(seller);
-  writeStore(sellerKey, sellers);
-  return seller;
-}
-
 function fillSellerOptions() {
   if (!saleSeller) return;
   const current = saleSeller.value;
   saleSeller.replaceChildren();
+  if (!sellers.length) {
+    const option = document.createElement("option");
+    option.value = "";
+    option.textContent = "Create a seller profile first";
+    saleSeller.append(option);
+    const submit = saleForm?.querySelector("button[type='submit']");
+    if (submit) submit.disabled = true;
+    return;
+  }
   for (const seller of sellers) {
     const option = document.createElement("option");
     option.value = seller.id;
     option.textContent = `${seller.id} · ${seller.name}`;
     saleSeller.append(option);
   }
+  const submit = saleForm?.querySelector("button[type='submit']");
+  if (submit) submit.disabled = false;
   if (current && sellers.some((seller) => seller.id === current)) saleSeller.value = current;
 }
 
@@ -192,7 +160,6 @@ function renderLedger() {
       toggle.setAttribute("aria-label", `Sale of ${row.item}: mark as ${row.paid ? "unpaid" : "paid"}`);
       toggle.addEventListener("click", () => {
         row.paid = !row.paid;
-        writeStore(salesKey, sales);
         renderLedger();
         const next = [...payoutSummary.querySelectorAll(".pay-toggle")].find((button) => button.dataset.saleId === row.id);
         if (next) next.focus();
@@ -208,40 +175,6 @@ function renderLedger() {
   }
 }
 
-if (sellerForm) {
-  const listingPreview = document.querySelector("#listing-preview");
-  sellerForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const listing = new FormData(sellerForm);
-    const seller = findOrAddSeller(
-      String(listing.get("seller") || ""),
-      String(listing.get("place") || ""),
-      String(listing.get("payout") || "To be agreed")
-    );
-    const card = document.createElement("article");
-    const kicker = document.createElement("p");
-    kicker.textContent = `${listing.get("type")} · ${listing.get("place")}`;
-    const sellerLine = document.createElement("p");
-    sellerLine.className = "preview-seller";
-    sellerLine.textContent = `Seller ID: ${seller.id} · ${seller.name}`;
-    const title = document.createElement("h4");
-    title.textContent = listing.get("title");
-    const description = document.createElement("p");
-    description.textContent = listing.get("story");
-    const price = document.createElement("p");
-    price.className = "preview-price";
-    price.textContent = `Price: AED ${Number(listing.get("price")).toLocaleString("en-AE")}`;
-    const payoutLine = document.createElement("p");
-    payoutLine.className = "preview-payout";
-    payoutLine.textContent = `Payout method: ${seller.payout}`;
-    card.append(kicker, sellerLine, title, description, price, payoutLine);
-    listingPreview.replaceChildren(card);
-    listingPreview.hidden = false;
-    fillSellerOptions();
-    if (saleSeller) saleSeller.value = seller.id;
-  });
-}
-
 if (saleForm) {
   saleForm.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -252,7 +185,6 @@ if (saleForm) {
     const price = Math.max(0, Number(data.get("price")) || 0);
     if (!sellerId || !item) return;
     sales.push({ id: `sale-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, sellerId, item, qty, price, paid: false, at: Date.now() });
-    writeStore(salesKey, sales);
     renderLedger();
     saleForm.reset();
     saleSeller.value = sellerId;
@@ -262,15 +194,182 @@ if (saleForm) {
 if (clearSales) {
   clearSales.addEventListener("click", () => {
     sales = [];
-    writeStore(salesKey, sales);
     renderLedger();
   });
 }
 
 fillSellerOptions();
 renderLedger();
+const directoryForm = document.querySelector("#local-goods-search");
+const directoryQuery = document.querySelector("#local-goods-query");
+const directoryRegion = document.querySelector("#local-goods-region");
+const directoryCategory = document.querySelector("#local-goods-category");
+const directoryResults = document.querySelector("#seller-directory-results");
+const directoryCount = document.querySelector("#seller-directory-count");
+const topSellerList = document.querySelector("#top-sellers-list");
+const topSellerCount = document.querySelector("#top-seller-count");
+let directoryProfiles = [];
+
+function renderTopSellers(profiles) {
+  if (!topSellerList || !topSellerCount) return;
+  topSellerList.replaceChildren();
+  const latest = [...profiles]
+    .sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)))
+    .slice(0, 5);
+  topSellerCount.textContent = `${latest.length} ${latest.length === 1 ? "seller" : "sellers"}`;
+  if (!latest.length) {
+    const empty = document.createElement("li");
+    empty.className = "top-sellers-empty";
+    empty.textContent = "Seller profiles will appear here.";
+    topSellerList.append(empty);
+    return;
+  }
+  for (const profile of latest) {
+    const item = document.createElement("li");
+    const link = document.createElement("a");
+    link.href = `/p/${encodeURIComponent(profile.id)}`;
+    link.textContent = profile.name;
+    const details = document.createElement("span");
+    details.textContent = `${profile.town} · ${profile.offerings}`;
+    item.append(link, details);
+    topSellerList.append(item);
+  }
+}
+
+function renderSellerDirectory() {
+  if (!directoryResults || !directoryCount) return;
+  const query = directoryQuery?.value.trim().toLocaleLowerCase() || "";
+  const region = directoryRegion?.value || "";
+  const category = directoryCategory?.value || "";
+  const categories = category === "food" ? ["food", "produce"] : category ? [category] : [];
+  const matches = directoryProfiles.filter((profile) => {
+    const searchable = [profile.name, profile.category, profile.town, profile.offerings, profile.description]
+      .join(" ").toLocaleLowerCase();
+    return (!query || searchable.includes(query)) && (!region || profile.town === region) &&
+      (!categories.length || categories.includes(profile.category));
+  });
+  directoryCount.textContent = `${matches.length} ${matches.length === 1 ? "seller" : "sellers"} found`;
+  directoryResults.replaceChildren();
+  if (!matches.length) {
+    const empty = document.createElement("p");
+    empty.className = "seller-directory-empty";
+    empty.textContent = directoryProfiles.length
+      ? "No sellers match those filters. Try another search or region."
+      : "No seller profiles are listed yet.";
+    directoryResults.append(empty);
+    return;
+  }
+
+  const regionNames = new Map([
+    ["Al Mirfa", "Al Mirfa · Coast"],
+    ["Ghayathi", "Ghayathi · Inland"],
+    ["Liwa", "Liwa · Oasis & desert"],
+    ["Elsewhere in Al Dhafra", "Other Al Dhafra locations"],
+  ]);
+  const categoryNames = new Map([
+    ["produce", "Produce"], ["food", "Food & pantry"],
+    ["craft", "Craft & design"], ["experience", "Local experience"],
+  ]);
+  for (const [town, label] of regionNames) {
+    const regionProfiles = matches.filter((profile) => profile.town === town);
+    if (!regionProfiles.length) continue;
+    const section = document.createElement("section");
+    section.className = "seller-region";
+    const heading = document.createElement("h4");
+    heading.textContent = label;
+    const grid = document.createElement("div");
+    grid.className = "seller-directory-grid";
+    for (const profile of regionProfiles) {
+      const card = document.createElement("article");
+      card.className = "seller-directory-card";
+      const category = document.createElement("p");
+      category.className = "kicker";
+      category.textContent = `${categoryNames.get(profile.category) || profile.category} · ${profile.town}`;
+      const name = document.createElement("h5");
+      const profileLink = document.createElement("a");
+      profileLink.href = `/p/${encodeURIComponent(profile.id)}`;
+      profileLink.textContent = profile.name;
+      name.append(profileLink);
+      const offerings = document.createElement("p");
+      offerings.className = "seller-offerings";
+      offerings.textContent = `Offers: ${profile.offerings}`;
+      const sellerId = document.createElement("p");
+      sellerId.textContent = `Seller ID: ${profile.id}`;
+      const description = document.createElement("p");
+      description.textContent = profile.description;
+      const details = document.createElement("a");
+      details.className = "text-link";
+      details.href = profileLink.href;
+      details.textContent = "View seller profile →";
+      card.append(category, name, offerings, sellerId, description, details);
+      grid.append(card);
+    }
+    section.append(heading, grid);
+    directoryResults.append(section);
+  }
+}
+
+directoryForm?.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const params = new URLSearchParams(window.location.search);
+  for (const [key, value] of [["query", directoryQuery?.value.trim() || ""], ["region", directoryRegion?.value || ""], ["category", directoryCategory?.value || ""]]) {
+    if (value) params.set(key, value); else params.delete(key);
+  }
+  const queryString = params.toString();
+  history.replaceState(null, "", `${window.location.pathname}${queryString ? `?${queryString}` : ""}#local-goods-search-section`);
+  renderSellerDirectory();
+});
+directoryQuery?.addEventListener("input", renderSellerDirectory);
+directoryRegion?.addEventListener("change", renderSellerDirectory);
+directoryCategory?.addEventListener("change", renderSellerDirectory);
+
+if (directoryForm) {
+  const params = new URLSearchParams(window.location.search);
+  if (directoryQuery) directoryQuery.value = params.get("query") || params.get("q") || "";
+  if (directoryRegion) directoryRegion.value = params.get("region") || params.get("town") || "";
+  if (directoryCategory && ["food", "craft", "produce"].includes(params.get("category"))) {
+    directoryCategory.value = params.get("category");
+  }
+}
+
+fetch("/api/sellers")
+  .then((response) => response.ok ? response.json() : [])
+  .then((profiles) => {
+    if (!Array.isArray(profiles)) return;
+    directoryProfiles = profiles;
+    renderTopSellers(profiles);
+    sellers = profiles.map((profile) => ({
+      id: String(profile.id),
+      name: String(profile.name),
+      place: String(profile.town),
+      payout: "To be agreed",
+    }));
+    fillSellerOptions();
+    renderSellerDirectory();
+  })
+  .catch(() => {
+    if (directoryCount) directoryCount.textContent = "Seller results are unavailable right now.";
+    if (topSellerCount) topSellerCount.textContent = "";
+    if (topSellerList) {
+      topSellerList.replaceChildren();
+      const unavailable = document.createElement("li");
+      unavailable.className = "top-sellers-empty";
+      unavailable.textContent = "Seller names are unavailable right now.";
+      topSellerList.append(unavailable);
+    }
+  });
 
 const mapHotspots = [...document.querySelectorAll(".map-hotspot")];
+const highlightMapPlace = (button, active) => {
+  const place = document.getElementById(`place-${button.dataset.region}`);
+  place?.classList.toggle("is-map-highlighted", active);
+};
+mapHotspots.forEach((button) => {
+  button.addEventListener("pointerenter", () => highlightMapPlace(button, true));
+  button.addEventListener("pointerleave", () => highlightMapPlace(button, button.classList.contains("is-open")));
+  button.addEventListener("focus", () => highlightMapPlace(button, true));
+  button.addEventListener("blur", () => highlightMapPlace(button, button.classList.contains("is-open")));
+});
 if (mapHotspots.length && window.matchMedia("(hover: none)").matches) {
   mapHotspots.forEach((button) => {
     button.addEventListener("click", () => {
@@ -278,6 +377,7 @@ if (mapHotspots.length && window.matchMedia("(hover: none)").matches) {
       mapHotspots.forEach((other) => {
         other.classList.toggle("is-open", opening && other === button);
         other.setAttribute("aria-expanded", String(opening && other === button));
+        highlightMapPlace(other, opening && other === button);
       });
     });
   });
@@ -286,6 +386,7 @@ if (mapHotspots.length && window.matchMedia("(hover: none)").matches) {
     mapHotspots.forEach((button) => {
       button.classList.remove("is-open");
       button.setAttribute("aria-expanded", "false");
+      highlightMapPlace(button, false);
     });
   });
 }

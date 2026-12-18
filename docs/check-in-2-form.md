@@ -1,4 +1,7 @@
-# Check-in 2 — the three fields, ready to paste
+# Check-in 2 — the three fields (historical local file)
+
+> **Historical, 17 December 2026.** The 10 December deadline has passed. No submission
+> confirmation is stored in the project. Do not submit this now.
 
 Form: tatweerhackathon.com/dashboard, Track 2: Community. Due 10 December, 23:59 UAE.
 Not graded. Do not add work for it.

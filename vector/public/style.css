@@ -31,13 +31,53 @@ html {
 }
 
 body {
+  isolation: isolate;
   margin: 0;
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(rgba(245, 238, 225, .32), rgba(245, 238, 225, .42)),
+    url("/img/al-dhafra-desert-background.png?v=2");
+  background-position: center, center 58%;
+  background-size: cover, cover;
+  background-attachment: fixed, fixed;
   color: var(--ink);
   font-family: var(--sans);
   font-size: 17px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+}
+body::after {
+  position: fixed;
+  z-index: 0;
+  top: 5.4rem;
+  right: clamp(1rem, 4vw, 3.5rem);
+  width: clamp(76px, 9vw, 124px);
+  aspect-ratio: 1;
+  background: url("/img/falcon-keyframes.png") 0 0 / 400% 100% no-repeat;
+  content: "";
+  pointer-events: none;
+  opacity: .36;
+  filter: saturate(.6);
+  animation: falcon-keyframes 3.2s steps(1, end) infinite;
+}
+body > main, body > .site-footer, body > .notice { position: relative; z-index: 1; }
+body > .site { z-index: 20; }
+body > .skip-link { z-index: 21; }
+@keyframes falcon-keyframes {
+  0%, 24.9% { background-position: 0 0; }
+  25%, 49.9% { background-position: 33.333% 0; }
+  50%, 74.9% { background-position: 66.666% 0; }
+  75%, 100% { background-position: 100% 0; }
+}
+@media (max-width: 760px) {
+  body::after { top: 4.9rem; right: .8rem; width: 66px; opacity: .26; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::after { animation: none; background-position: 0 0; }
+}
+
+@media (max-width: 760px) {
+  body { background-attachment: scroll, scroll; }
 }
 
 img { max-width: 100%; }
@@ -654,6 +694,28 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
   border-radius: var(--radius);
 }
 .stack-form h2 { margin: 0 0 14px; font-size: 1.35rem; }
+.stack-form .check-row { display: flex; align-items: flex-start; gap: 10px; margin: 8px 0 14px; font-weight: 500; line-height: 1.5; }
+.stack-form .check-row input { width: auto; min-height: 0; margin: 4px 0 0; padding: 0; flex: 0 0 auto; }
+.seller-directory-search { display: grid; grid-template-columns: minmax(200px, 1fr) minmax(180px, .65fr) auto; align-items: end; gap: 12px; margin: 20px 0; padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.seller-directory-search label { margin: 0; }
+.seller-directory-search input, .seller-directory-search select { margin: 6px 0 0; }
+.seller-directory-count { min-height: 1.5em; color: var(--muted); font-size: 14px; }
+.seller-region { margin: 26px 0; }
+.seller-region h2 { margin: 0 0 14px; font-size: 1.45rem; }
+.seller-directory-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.seller-directory-card { min-width: 0; padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.seller-directory-card h3 { margin: 6px 0 10px; font-size: 1.25rem; }
+.seller-directory-card p { margin: 8px 0; color: var(--muted); line-height: 1.5; overflow-wrap: anywhere; }
+.seller-directory-card p strong { color: var(--ink); }
+.seller-public-profile .seller-id-card-qr { margin-top: 20px; }
+.top-sellers-scroll { max-height: 280px; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.top-sellers-list { margin: 0; padding: 4px 18px; list-style-position: inside; }
+.top-sellers-list li { padding: 14px 6px; border-bottom: 1px solid var(--line); }
+.top-sellers-list li:last-child { border-bottom: 0; }
+.top-sellers-list li a { color: var(--green); font-weight: 700; text-decoration: none; }
+.top-sellers-list li a:hover { text-decoration: underline; }
+.top-sellers-list li span { display: block; padding: 4px 0 0 20px; color: var(--muted); font-size: 14px; line-height: 1.45; }
+.top-sellers-empty { color: var(--muted); list-style: none; }
 .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .form-error {
   margin: 0 0 14px;
@@ -1013,6 +1075,7 @@ html[lang="ar"] .map-gulf {
   .search-fields { grid-template-columns: 1fr; }
   .search-fields .btn { width: 100%; }
   .cards { grid-template-columns: 1fr; }
+  .seller-directory-search, .seller-directory-grid { grid-template-columns: 1fr; }
   .row { grid-template-columns: 1fr; gap: 0; }
   .facts-list { grid-template-columns: 1fr; }
   .stats { grid-template-columns: 1fr; }

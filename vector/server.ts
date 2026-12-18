@@ -7,8 +7,11 @@ import {
   bookingsForGuide,
   createBooking,
   createOrder,
+  createSellerProfile,
   orderByRef,
   ordersForSeller,
+  sellerProfileById,
+  sellerProfiles,
 } from "./src/db";
 import { DASH_KEY, LIVE, NOTIFY_WEBHOOK, liveOffReasons } from "./src/config";
 import * as view from "./src/views";
@@ -17,6 +20,7 @@ import { toDataURL as qrToDataURL } from "qrcode";
 const esc = view.esc;
 const PORT = Number(process.env.VECTOR_PORT ?? 3000);
 const PUBLIC = join(import.meta.dir, "public");
+const PUBLIC_URL = (process.env.VECTOR_PUBLIC_URL ?? "").trim();
 const DEMO = !LIVE;
 const DASH_COOKIE = "vector_dash";
 const dashToken = DASH_KEY ? createHash("sha256").update(`vector-dashboard:${DASH_KEY}`).digest("hex") : "";
@@ -28,7 +32,8 @@ const html = (body: string, status = 200, headers: Record<string, string> = {}) 
   });
 
 function page(lang: Lang, path: string, title: string, body: string, status = 200) {
-  return html(view.layout(lang, { title, demo: DEMO, path }, body), status);
+  const profileFlow = path === "/seller/register" || path.startsWith("/p/");
+  return html(view.layout(lang, { title, demo: DEMO && !profileFlow, path }, body), status);
 }
 
 function back(lang: Lang, to: string, status = 303) {
@@ -52,6 +57,13 @@ function validTripDate(s: string): boolean {
 
 const clean = (s: string, max: number) => s.trim().slice(0, max);
 const validEmail = (s: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
+
+function publicOrigin(req: Request): string {
+  if (PUBLIC_URL) {
+    try { return new URL(PUBLIC_URL).origin; } catch { /* fall through to the request origin */ }
+  }
+  return new URL(req.url).origin;
+}
 
 function safeEqual(a: string, b: string): boolean {
   const ha = createHash("sha256").update(a).digest();
@@ -126,6 +138,10 @@ const MIME: Record<string, string> = {
   png: "image/png",
   webp: "image/webp",
 };
+const CONCEPT_PAGES = new Set([
+  "vector-concept.html", "discover.html", "experiences.html", "for-locals.html",
+  "for-visitors.html", "how-vector-works.html", "impact.html", "shop-local.html",
+]);
 
 const server = Bun.serve({
   port: PORT,
@@ -140,6 +156,35 @@ const server = Bun.serve({
       return new Response(Bun.file(join(PUBLIC, "style.css")), {
         headers: { "content-type": "text/css; charset=utf-8" },
       });
+    }
+
+    if (path === "/api/sellers") {
+      return Response.json(sellerProfiles(), { headers: { "cache-control": "no-store" } });
+    }
+
+    if (CONCEPT_PAGES.has(path.slice(1))) {
+      return new Response(Bun.file(join(import.meta.dir, path.slice(1))), {
+        headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" },
+      });
+    }
+
+    if (path === "/vector-concept.css" || path === "/vector-concept.js") {
+      const fileName = path.slice(1);
+      return new Response(Bun.file(join(import.meta.dir, fileName)), {
+        headers: {
+          "content-type": path.endsWith(".css") ? "text/css; charset=utf-8" : "text/javascript; charset=utf-8",
+          "cache-control": "no-cache",
+        },
+      });
+    }
+
+    if (path.startsWith("/public/img/")) {
+      const name = path.slice("/public/img/".length);
+      const m = name.match(/^[a-z0-9-]+\.(svg|jpg|png|webp)$/);
+      if (!m) return new Response("Not found", { status: 404 });
+      const file = Bun.file(join(PUBLIC, "img", name));
+      if (await file.exists()) return new Response(file, { headers: { "cache-control": "public, max-age=3600" } });
+      return new Response("Not found", { status: 404 });
     }
 
     if (path.startsWith("/img/")) {
@@ -172,12 +217,32 @@ const server = Bun.serve({
     }
 
     // guide and seller pages: fail closed when no key is configured
-    if (path.startsWith("/guide/") || path.startsWith("/seller/")) {
+    if ((path.startsWith("/guide/") || path.startsWith("/seller/")) && path !== "/seller/register") {
       if (!DASH_KEY) return lockedPage(lang, path);
       if (!dashAuthed(req)) return loginPage(lang, path, path, null, 401);
     }
 
     if (req.method === "POST") {
+      if (path === "/seller/register") {
+        const form = await req.formData();
+        const str = (k: string) => String(form.get(k) ?? "").trim();
+        const plang: Lang = str("lang") === "ar" ? "ar" : lang;
+        const name = clean(str("name"), 80);
+        const category = str("category");
+        const town = str("town");
+        const offerings = clean(str("offerings"), 240);
+        const description = clean(str("description"), 500);
+        const categories = new Set(["produce", "food", "craft", "experience"]);
+        const towns = new Set(["Al Mirfa", "Ghayathi", "Liwa", "Elsewhere in Al Dhafra"]);
+        const tx = (en: string, ar: string) => plang === "ar" ? ar : en;
+        if (!name || !categories.has(category) || !towns.has(town) || !offerings || !description || str("publicConsent") !== "yes") {
+          const error = tx("Complete each field and agree to make the profile public.", "أكمل الحقول ووافق على عرض الملف للعامة.");
+          return page(plang, path, tx("Create your seller profile", "أنشئ ملفك كبائع"), view.sellerRegistration(plang, error), 400);
+        }
+        const profile = createSellerProfile({ name, category, town, offerings, description });
+        return back(plang, `/p/${profile.id}`);
+      }
+
       // Demo mode: forms are disabled. Do not read or store any personal details.
       if ((path === "/book" || path === "/order") && !LIVE) {
         return page(lang, path, t(lang, "proto_only_title"), view.notAction(lang), 403);
@@ -279,6 +344,22 @@ const server = Bun.serve({
       return page(lang, "/", t(lang, "home_title"), view.home(lang));
     }
 
+    if (path === "/seller/register") {
+      return page(lang, path, lang === "ar" ? "تسجيل بائع" : "Seller registration", view.sellerRegistration(lang));
+    }
+
+    if (path === "/sellers") {
+      return page(lang, path, lang === "ar" ? "البائعون" : "Sellers", view.sellerDirectory(lang, sellerProfiles()));
+    }
+
+    if (path.startsWith("/p/")) {
+      const profile = sellerProfileById(path.slice("/p/".length));
+      if (!profile) return page(lang, "/", "Not found", view.notFound(lang), 404);
+      const profileUrl = `${publicOrigin(req)}/p/${profile.id}`;
+      const qrDataUrl = await qrToDataURL(profileUrl, { errorCorrectionLevel: "M", margin: 2, width: 256 });
+      return page(lang, path, profile.name, view.sellerPublicProfile(lang, profile, qrDataUrl, profileUrl));
+    }
+
     if (path === "/experiences") {
       const town = (url.searchParams.get("town") ?? "").trim();
       const category = (url.searchParams.get("category") ?? "").trim();
@@ -297,7 +378,10 @@ const server = Bun.serve({
     }
 
     if (path === "/market") {
-      return page(lang, "/market", t(lang, "nav_goods"), view.market(lang));
+      const query = clean(url.searchParams.get("q") ?? "", 80);
+      const town = url.searchParams.get("town") ?? "";
+      const regions = new Set(["Al Mirfa", "Ghayathi", "Liwa", "Elsewhere in Al Dhafra"]);
+      return page(lang, "/market", t(lang, "nav_goods"), view.sellerDirectory(lang, sellerProfiles(), query, regions.has(town) ? town : "", true));
     }
 
     if (path.startsWith("/product/")) {

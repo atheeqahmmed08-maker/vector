@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f1e7">
   <meta name="description" content="Explore local produce and craft from Al Dhafra, with the maker and place made clear.">
-  <title>Local goods — Vector</title>
-  <link rel="stylesheet" href="vector-concept.css?v=30">
+  <title>Al Dhafra Marketplace — Vector</title>
+  <link rel="stylesheet" href="vector-concept.css?v=50">
 </head>
 <body>
   <div class="uae-ribbon" aria-hidden="true"></div>
@@ -20,14 +20,14 @@
     <nav class="nav" aria-label="Main navigation">
       <a href="discover.html">Discover</a>
       <a href="experiences.html">Experiences</a>
-      <a href="shop-local.html" aria-current="page">Local goods</a>
+      <a href="shop-local.html" aria-current="page">Marketplace</a>
       <a href="for-locals.html">Sellers</a>
       <details class="nav-more">
         <summary aria-label="All sections and contact">...</summary>
         <div class="more-menu">
           <a href="discover.html">Discover</a>
           <a href="experiences.html">Experiences</a>
-          <a href="shop-local.html" aria-current="page">Local goods</a>
+          <a href="shop-local.html" aria-current="page">Marketplace</a>
           <a href="for-locals.html">Sellers</a>
           <a href="for-visitors.html">For visitors</a>
           <a href="impact.html">Our impact</a>
@@ -41,35 +41,69 @@
 
   <main id="top">
 <section class="page-masthead wrap" aria-labelledby="goods-title">
-  <div><p class="eyebrow">Made, grown and shared locally · من أهل الدار</p><h1 id="goods-title">Goods with a place of origin.</h1></div>
-  <p>Discover local goods from Al Dhafra, with the maker, origin and season made clear.</p>
+  <div><p class="eyebrow">Made, grown and shared locally · من أهل الدار</p><h1 id="goods-title">Al Dhafra Marketplace</h1></div>
+  <p>Browse products from Al Dhafra sellers and search by item or region.</p>
 </section>
 <div class="market-band">
 <section class="section wrap" id="market" aria-labelledby="market-title">
         <div class="section-head">
           <div>
-            <p class="eyebrow" style="color:var(--rust)">Local goods and crafts</p>
+            <p class="eyebrow" style="color:var(--rust)">Marketplace categories</p>
             <h2 id="market-title">Goods shaped by local makers.</h2>
           </div>
           <p>Each listing names the maker, the place and the season, so visitors know what they are choosing.</p>
         </div>
         <div class="goods-grid">
-          <article class="goods-card">
+          <a class="goods-card" href="shop-local.html?category=food#local-goods-search-section" aria-label="Browse dates and pantry sellers">
             <div class="goods-visual"><img class="goods-visual-img" src="public/img/goods-dates.jpg?v=2" alt="A basket of dates with jars of honey and bowls of spices" width="900" height="669" loading="lazy"></div>
             <div class="goods-content"><div class="card-kicker">Grown · نخيل</div><h3>Dates &amp; pantry</h3><p>Seasonal dates and regional pantry goods, described by the people who grow or prepare them.</p><span class="goods-idea">From the oases of Al Dhafra</span></div>
-          </article>
-          <article class="goods-card">
+          </a>
+          <a class="goods-card" href="shop-local.html?category=craft#local-goods-search-section" aria-label="Browse craft and design sellers">
             <div class="goods-visual"><img class="goods-visual-img" src="public/img/goods-craft.jpg?v=2" alt="A traditional wooden loom weaving a red, cream and black Sadu textile" width="900" height="669" loading="lazy"></div>
             <div class="goods-content"><div class="card-kicker">Made · حِرف</div><h3>Craft &amp; design</h3><p>Handmade work and contemporary pieces, with the maker, materials and story clearly credited.</p><span class="goods-idea">Made by local artisans</span></div>
-          </article>
-          <article class="goods-card">
+          </a>
+          <a class="goods-card" href="shop-local.html?category=produce&amp;region=Al%20Mirfa#local-goods-search-section" aria-label="Browse coastal produce sellers">
             <div class="goods-visual"><img class="goods-visual-img" src="public/img/goods-coast.jpg?v=2" alt="Baskets and crates of fresh fish on ice at a coastal stall" width="900" height="669" loading="lazy"></div>
             <div class="goods-content"><div class="card-kicker">Coast · ساحل</div><h3>Coastal produce</h3><p>Fresh goods from the coast, listed with clear sourcing, season, handling and collection details.</p><span class="goods-idea">From the Arabian Gulf coast</span></div>
-          </article>
+          </a>
         </div>
+        <section class="seller-directory local-goods-search" id="local-goods-search-section" aria-labelledby="local-goods-search-title">
+          <div class="seller-directory-head">
+            <div>
+              <p class="eyebrow">Local directory · دليل محلي</p>
+              <h3 id="local-goods-search-title">Search the local marketplace</h3>
+            </div>
+            <p>Find registered Al Dhafra sellers by the goods they offer and where they are based.</p>
+          </div>
+          <form class="seller-directory-search" id="local-goods-search" role="search" aria-label="Search the local marketplace">
+            <label for="local-goods-query">What are you looking for?
+              <input id="local-goods-query" type="search" maxlength="80" placeholder="Try dates, honey, fresh fish, or crafts">
+            </label>
+            <label for="local-goods-region">Region
+              <select id="local-goods-region">
+                <option value="">All regions</option>
+                <option value="Al Mirfa">Al Mirfa · Coast</option>
+                <option value="Ghayathi">Ghayathi · Inland</option>
+                <option value="Liwa">Liwa · Oasis &amp; desert</option>
+                <option value="Elsewhere in Al Dhafra">Other Al Dhafra locations</option>
+              </select>
+            </label>
+            <label for="local-goods-category">Goods
+              <select id="local-goods-category">
+                <option value="">All goods</option>
+                <option value="food">Dates &amp; pantry</option>
+                <option value="craft">Craft &amp; design</option>
+                <option value="produce">Coastal produce</option>
+              </select>
+            </label>
+            <button class="button" type="submit">Search marketplace</button>
+          </form>
+          <p class="seller-directory-count" id="seller-directory-count" aria-live="polite">Loading seller profiles…</p>
+          <div class="seller-directory-results" id="seller-directory-results" aria-live="polite"></div>
+        </section>
       </section>
 </div>
-<section class="section wrap" aria-label="Local seller invitation"><p class="field-note"><span aria-hidden="true">✦</span><span>Are you a local maker, grower, fisher or host? <a class="text-link" href="for-locals.html">See how to create a listing →</a></span></p></section>
+<section class="section wrap" aria-label="Browse local sellers"><div class="page-links"><a class="button" href="for-locals.html#seller-directory">Browse seller profiles by region</a><a class="text-link" href="for-locals.html#seller-form">Create a seller profile →</a></div></section>
   </main>
 
   <footer class="site-footer">
@@ -83,7 +117,7 @@
         <p class="footer-heading">Sections</p>
         <a href="discover.html">Discover</a>
         <a href="experiences.html">Experiences</a>
-        <a href="shop-local.html">Local goods</a>
+        <a href="shop-local.html">Marketplace</a>
         <a href="for-locals.html">Sellers</a>
       </nav>
       <nav class="footer-col" aria-label="More pages and contact">
@@ -103,6 +137,6 @@
     </div>
   </footer>
 
-  <script src="vector-concept.js?v=15" defer></script>
+  <script src="vector-concept.js?v=27" defer></script>
 </body>
 </html>

@@ -1,4 +1,8 @@
-# Check-in 2 — 10 December, 23:59 UAE time
+# Check-in 2 — 10 December, 23:59 UAE time (historical)
+
+> **Historical record, 17 December 2026.** The date has passed. No submission
+> confirmation is stored in the project. Words such as "live" below describe the plan
+> at that time; the site is now a demo prototype with no live bookings.
 
 Not graded. Do not spend more than 40 minutes on it. The goal is to show movement.
 

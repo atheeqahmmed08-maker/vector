@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f6f1e7">
   <meta name="description" content="A visual field guide to Al Mirfa, Ghayathi and Liwa in Abu Dhabi's Al Dhafra region.">
   <title>Discover Al Dhafra — Vector</title>
-  <link rel="stylesheet" href="vector-concept.css?v=30">
+  <link rel="stylesheet" href="vector-concept.css?v=50">
 </head>
 <body class="discover-page">
   <div class="uae-ribbon" aria-hidden="true"></div>
@@ -20,14 +20,14 @@
     <nav class="nav" aria-label="Main navigation">
       <a href="discover.html" aria-current="page">Discover</a>
       <a href="experiences.html">Experiences</a>
-      <a href="shop-local.html">Local goods</a>
+      <a href="shop-local.html">Marketplace</a>
       <a href="for-locals.html">Sellers</a>
       <details class="nav-more">
         <summary aria-label="All sections and contact">...</summary>
         <div class="more-menu">
           <a href="discover.html" aria-current="page">Discover</a>
           <a href="experiences.html">Experiences</a>
-          <a href="shop-local.html">Local goods</a>
+          <a href="shop-local.html">Marketplace</a>
           <a href="for-locals.html">Sellers</a>
           <a href="for-visitors.html">For visitors</a>
           <a href="impact.html">Our impact</a>
@@ -47,15 +47,15 @@
     <section class="discover-map wrap" aria-label="Interactive map of Al Dhafra">
       <div class="map-visual">
         <img src="public/img/al-dhafra-route-map.png" alt="Illustrated map of Al Dhafra with three stops: Al Mirfa, Ghayathi, and Liwa. The route is schematic and not to scale.">
-        <button class="map-hotspot" type="button" data-region="al-mirfa" aria-expanded="false" aria-describedby="map-tip-al-mirfa" style="--left:22.4%;--top:53.8%;--width:16%;--height:6.3%" aria-label="Al Mirfa, the coast">
+        <button class="map-hotspot" type="button" data-region="al-mirfa" aria-expanded="false" aria-describedby="map-tip-al-mirfa" style="--left:22.4%;--top:63%;--width:16%;--height:6.3%" aria-label="Al Mirfa, the coast">
           <span class="map-label"><strong class="map-label-name">Al Mirfa</strong><small>The coast</small></span>
           <span class="map-tooltip" id="map-tip-al-mirfa" role="tooltip"><img class="map-tooltip-img" src="public/img/al-mugheirah-mangroves.jpg" alt="Mangroves along the shore at Al Mugheirah Bay" loading="lazy"><strong>Al Mirfa · المرفأ</strong><span>A Gulf-side town with shoreline and mangrove habitat.</span></span>
         </button>
-        <button class="map-hotspot" type="button" data-region="ghayathi" aria-expanded="false" aria-describedby="map-tip-ghayathi" style="--left:42%;--top:53.8%;--width:16%;--height:6.3%" aria-label="Ghayathi, farms and date palms">
+        <button class="map-hotspot" type="button" data-region="ghayathi" aria-expanded="false" aria-describedby="map-tip-ghayathi" style="--left:42%;--top:63%;--width:16%;--height:6.3%" aria-label="Ghayathi, farms and date palms">
           <span class="map-label"><strong class="map-label-name">Ghayathi</strong><small>Farms &amp; date palms</small></span>
           <span class="map-tooltip" id="map-tip-ghayathi" role="tooltip"><img class="map-tooltip-img" src="public/img/place-ghayathi.jpg" alt="A date palm farm near Ghayathi" loading="lazy"><strong>Ghayathi · غياثي</strong><span>An inland stop to learn about everyday life and the region's agricultural landscape.</span></span>
         </button>
-        <button class="map-hotspot" type="button" data-region="liwa" aria-expanded="false" aria-describedby="map-tip-liwa" style="--left:61.5%;--top:53.8%;--width:16%;--height:6.3%" aria-label="Liwa, oasis and dunes">
+        <button class="map-hotspot" type="button" data-region="liwa" aria-expanded="false" aria-describedby="map-tip-liwa" style="--left:61.5%;--top:63%;--width:16%;--height:6.3%" aria-label="Liwa, oasis and dunes">
           <span class="map-label"><strong class="map-label-name">Liwa</strong><small>Oasis &amp; dunes</small></span>
           <span class="map-tooltip" id="map-tip-liwa" role="tooltip"><img class="map-tooltip-img" src="public/img/liwa-sunset.png" alt="Sunset over the Liwa dunes" loading="lazy"><strong>Liwa · ليوا</strong><span>Oasis communities meet the dunes here. Check routes, access and journey times before setting out.</span></span>
         </button>
@@ -70,35 +70,38 @@
         <p>Use these notes as a starting point. Confirm opening, access and any hosted visit directly before travelling.</p>
       </div>
       <div class="place-grid">
-        <article class="place-card">
+        <article class="place-card" id="place-al-mirfa">
           <div class="place-card-image"><img src="public/img/al-mugheirah-mangroves.jpg" alt="Boardwalk crossing mangrove habitat at Al Mugheirah Bay"><span class="visual-label">Al Mugheirah Bay</span></div>
           <div class="place-card-content">
             <span class="place-number">01</span>
             <h3>The coast <span class="arabic" lang="ar">الساحل</span></h3>
             <p class="place-guide"><span class="place-guide-mark" aria-hidden="true">R</span><span class="place-guide-text"><small>Tour assistant</small><strong>Rithish</strong></span></p>
             <p>At Al Mirfa, the Gulf meets a low, open shoreline. The boardwalk at Al Mugheirah Bay offers a close view of the mangrove habitat.</p>
+            <div class="place-actions"><a href="experiences.html?town=al-mirfa#experiences">Explore coast experiences <span aria-hidden="true">→</span></a><a href="shop-local.html?region=Al%20Mirfa&amp;category=produce#local-goods-search-section">Find coastal sellers <span aria-hidden="true">→</span></a></div>
           </div>
         </article>
-        <article class="place-card">
+        <article class="place-card" id="place-ghayathi">
           <div class="place-card-image"><img src="public/img/place-ghayathi.jpg" alt="A date palm farm with irrigation channels near Ghayathi"><span class="visual-label">Ghayathi</span></div>
           <div class="place-card-content">
             <span class="place-number">02</span>
             <h3>Ghayathi <span class="arabic" lang="ar">غياثي</span></h3>
             <p class="place-guide"><span class="place-guide-mark" aria-hidden="true">A</span><span class="place-guide-text"><small>Tour assistant</small><strong>Aaqib</strong></span></p>
             <p>An inland town framed by desert and cultivated land. Local knowledge of farming and everyday life shapes each visit.</p>
+            <div class="place-actions"><a href="experiences.html?town=ghayathi#experiences">Explore Ghayathi experiences <span aria-hidden="true">→</span></a><a href="shop-local.html?region=Ghayathi&amp;category=food#local-goods-search-section">Find farm goods <span aria-hidden="true">→</span></a></div>
           </div>
         </article>
-        <article class="place-card place-card--liwa">
+        <article class="place-card place-card--liwa" id="place-liwa">
           <div class="place-card-image"><img src="public/img/liwa-sunset.png" alt="Sunset over Liwa's dunes, in an image supplied by the project team"><span class="visual-label">Liwa · project image</span></div>
           <div class="place-card-content">
             <span class="place-number">03</span>
             <h3>Liwa <span class="arabic" lang="ar">ليوا</span></h3>
             <p class="place-guide"><span class="place-guide-mark" aria-hidden="true">A</span><span class="place-guide-text"><small>Tour assistant</small><strong>Atheeq</strong></span></p>
             <p>At the edge of the Rub' al Khali, the oasis gives way to wide desert horizons. Plan for long distances and check access before you travel.</p>
+            <div class="place-actions"><a href="experiences.html?town=liwa#experiences">Explore Liwa experiences <span aria-hidden="true">→</span></a><a href="shop-local.html?region=Liwa&amp;category=food#local-goods-search-section">Find oasis goods <span aria-hidden="true">→</span></a></div>
           </div>
         </article>
       </div>
-      <p class="field-note"><span aria-hidden="true">✦</span><span><strong>Good to know:</strong> Distances can be long and conditions change. Plan your route, check current guidance, carry water, and ask before photographing people or entering private land.</span></p>
+      <p class="field-note"><span aria-hidden="true">✦</span><span><strong>Good to know:</strong> The field guide and region information are free to browse; this site does not sell regional entry passes. Distances can be long and conditions change. Plan your route, check current guidance, carry water, and ask before photographing people or entering private land.</span></p>
     </section>
   </main>
 
@@ -113,7 +116,7 @@
         <p class="footer-heading">Sections</p>
         <a href="discover.html">Discover</a>
         <a href="experiences.html">Experiences</a>
-        <a href="shop-local.html">Local goods</a>
+        <a href="shop-local.html">Marketplace</a>
         <a href="for-locals.html">Sellers</a>
       </nav>
       <nav class="footer-col" aria-label="More pages and contact">
@@ -133,6 +136,6 @@
     </div>
   </footer>
 
-  <script src="vector-concept.js?v=15" defer></script>
+  <script src="vector-concept.js?v=27" defer></script>
 </body>
 </html>

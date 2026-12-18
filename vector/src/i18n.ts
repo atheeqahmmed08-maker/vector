@@ -10,6 +10,9 @@ export const strings: Dict = {
   tagline: { en: "by Project Phantom", ar: "من مشروع فانتوم" },
   nav_book: { en: "Book", ar: "احجز" },
   nav_market: { en: "Buy", ar: "اشترِ" },
+  nav_goods: { en: "Marketplace", ar: "السوق المحلي" },
+  nav_sellers: { en: "Sellers", ar: "البائعون" },
+  nav_seller_join: { en: "Join as a seller", ar: "انضم كبائع" },
   nav_impact: { en: "Impact", ar: "الأثر" },
   lang_switch: { en: "العربية", ar: "English" },
 

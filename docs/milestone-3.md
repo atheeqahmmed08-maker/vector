@@ -5,7 +5,17 @@ for one walk. A visitor books it and meets one local seller: a fisherman, a farm
 weaver. The visitor orders again after going home. Entry for Tatweer Hackathon,
 Edition 2, Track 2: Community.
 
-The code is in [`vector/`](../vector/). This page shows what works today and how to run it.
+The code is in [`vector/`](../vector/). This page records the 15 December milestone.
+
+> **Status note, 17 December 2026.** This page is kept as the 15 December record.
+> Since then the site runs in **demo mode**: listings say "Sample listing", profiles
+> say "Sample profile", images are AI-generated and captioned "Illustration", live
+> bookings and orders are off, and booking/order forms are disabled ("Prototype only
+> — no booking or order is sent"). The guide and seller pages are locked behind
+> `VECTOR_DASHBOARD_KEY`. In the live-mode path, past dates are rejected on the
+> server. The form flow described below is kept as the 15 December record. The test
+> records below are unchanged. No real guide or seller has been supplied yet. No
+> submission confirmation for this milestone is stored in the project.
 
 ---
 
@@ -15,8 +25,8 @@ The code is in [`vector/`](../vector/). This page shows what works today and how
 | --- | --- | --- |
 | Read one walk and book it | `/experiences` → `/experience/e1` → booking form → `/receipt/VEC-XXXXX` | Works |
 | Order from one local seller | `/market` → `/product/p3` → order form → `/receipt/ORD-XXXXX` | Works |
-| The guide sees the booking and the money | `/guide/g1` | Works |
-| The seller sees the order and the money | `/seller/s1` | Works |
+| The guide sees the test bookings | `/guide/g1` | Works behind `VECTOR_DASHBOARD_KEY` (locked without it) |
+| The seller sees the test orders | `/seller/s1` | Works behind `VECTOR_DASHBOARD_KEY` (locked without it) |
 | What stayed in Al Dhafra | `/impact` | Works |
 
 Three rules the code holds:
@@ -43,11 +53,11 @@ On 15 December all main pages were opened on this computer and each returned the
 `/`, `/experiences`, `/experience/e1`, `/market`, `/product/p3`, `/guide/g1`,
 `/seller/s1`, `/impact`.
 
-## 3. The test with two real people
+## 3. The test with two classmates
 
-On the evening of 15 December 2026, two people outside the team used the site, each on
-their own phone, over a temporary public link. Both are classmates at Gulf Asian
-English School.
+On the evening of 15 December 2026, two classmates outside the team used the site,
+each on their own phone, over a temporary public link. They are testers, not
+customers. No money was paid and no order was delivered.
 
 | | Tester 1 | Tester 2 |
 | --- | --- | --- |
@@ -60,35 +70,37 @@ English School.
 | Receipt | `VEC-MQWWN` | `VEC-HGMAX` |
 | Order | — | Khalas dates, 1 kg, AED 45, receipt `ORD-YW3J4` |
 
-- Both bookings and the order are saved in the database, and they show on `/guide/g1`
-  and `/seller/s2`.
-- The link was `https://e3f6fe400e8a99.app.lhr.life`. It is a temporary tunnel to this
+- Both bookings and the order are saved in the local test database. They show on
+  `/guide/g1` and `/seller/s2`, behind the team key.
+- The link was `https://e3f6fe400e8a99.app.lhr.life`. It was a temporary tunnel to this
   computer and is now stopped.
-- We did not record their words yet. We ask them on 16 December and put their answers in
-  the final entry.
-- What the test showed: the receipts still say "Placeholder Guide" and "Placeholder
-  Farm". That is why the real names and prices go in this week.
+- As of 17 December we have not recorded their answers to our questions yet. Do not
+  write their words until they reply and agree to be quoted.
+- What the test showed: the receipts from that test showed "Placeholder Guide" and
+  "Placeholder Farm". After that, the demo labels and illustrations were added.
 
 The test script is in [`docs/test-script.md`](test-script.md). The rule is simple: two
 people who are not on the team use the site, and we write down what they did.
 
 ## 4. Honest limits
 
-- **Sample data.** The guide and seller names, prices and phone numbers in
-  `vector/src/data-people.ts` and `vector/src/data-listings.ts` are still placeholders.
-  The real Al Mirfa guide and seller go in this week.
-- **No public link yet.** The site runs on this computer only. The database lives on
+- **Demo data.** The guide and seller names, prices and stories in
+  `vector/src/data-people.ts` and `vector/src/data-listings.ts` are demo content.
+  The real Al Mirfa guide and seller have not been supplied.
+- **No public link.** The site runs on this computer only. The database lives on
   the disk, so it needs a host that keeps the disk between restarts.
-- **No login on the dashboards.** `/guide/g1` and `/seller/s1` are open to anyone who
-  knows the address. A shared key goes in before real visitor data is on a public URL.
-- **No card payment.** The visitor pays the guide on the day, cash or transfer. The
-  pilot tests whether a stranger will book at all, not whether a payment gateway works.
-- **No booking message yet.** The row is saved, and the guide is not told. The guide
-  checks their page. A message on each new booking is the next thing to build.
-- **One bug is known.** A booking date in the past is accepted. The date check is on
-  the list.
-- **Under-18 payment.** The student's payment route needs a legal check for under-18
-  work in Abu Dhabi. Say that you know it, and say who you asked. Do not hide it.
+- **Dashboards are locked (17 December).** `/guide/g1` and `/seller/s1` need
+  `VECTOR_DASHBOARD_KEY`. Without a key they stay locked and show setup steps.
+- **No card payment, and no live bookings.** The site runs in demo mode: forms issue
+  a demo receipt, nothing is saved and no one is contacted.
+- **No booking message.** A webhook setting exists (`VECTOR_NOTIFY_WEBHOOK`), but no
+  recipient or provider is configured. Live bookings stay off until one is.
+- **Past dates (fixed 17 December).** A booking date before today is now rejected on
+  the server.
+- **Under-18 payment.** Not settled. Guardian consent and confirmation from the
+  relevant authority are still needed before any paid walk. No legal approval exists.
+- **Images.** The site uses AI-generated demo images for walks, goods and demo
+  profiles. They are not photos of real people or places; the site is marked as a demo.
 
 ## 5. What comes next, by 19 December
 
