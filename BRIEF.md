@@ -40,7 +40,8 @@ The track is Community, so the customer we measure is the student, not the touri
 
 The price is set in server-side data, so a live-mode visitor cannot change it in the
 browser. In demo mode no form, booking or payment is live. The public site does not
-show fee or commission claims while the model is unconfirmed.
+show the AED 100 per-person hosted-experience fee as illustrative and state that the
+site does not collect payment; Vector takes no platform commission.
 
 ---
 
@@ -85,8 +86,9 @@ under 18. Guardian consent and confirmation from the relevant authority are stil
 needed before any paid walk.
 
 **h. Money model is not proven or shown.**
-Any 0% pilot offer or 10% fee from 2027 is an internal plan only. It is not validated
-revenue, no seller has agreed to it, and the public site does not display it.
+Vector is an NGO and takes no platform fee or commission, now or from 2027 onward.
+Guides and sellers keep the full amount they earn. The AED 100 per-person hosted
+experience fee shown on the site is illustrative; the site does not collect payment.
 
 **h2. Arabic copy needs native review.**
 The Arabic interface text is a first draft and needs review by a native Arabic speaker.
