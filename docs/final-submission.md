@@ -151,23 +151,26 @@ What exists in the prototype:
 - Listings say "Sample listing", profiles say "Sample profile", and images are
   captioned "Illustration". The images are AI-generated demo visuals for walks, goods,
   profiles and editorial banners; they are not photos of real people or places.
-- The public site does not display fee or commission claims. The payment model is not
-  confirmed.
+- Experience pages display an illustrative AED 100 per-person hosted-experience fee.
+  Visitors can select online or direct payment to the tour assistant as a preference;
+  the site does not collect money while payment processing is disabled.
 
 ## The economics
 
 | Item | Number | Status |
 | --- | --- | --- |
-| Walk price | Sample AED 120 per person, up to 6 people | Sample only; not agreed; not shown as a real price |
-| Guide keeps | 100% of the walk fee | Proposed pilot design; not agreed or tested; not shown on the site |
-| Seller keeps | 100% of the order | Proposed pilot design; not agreed or tested; not shown on the site |
-| Vector fee in the pilot | 0% | Proposed offer; not confirmed; not shown on the site |
-| Vector fee from 2027 | 10% | **Future plan only.** Not validated revenue. No seller has agreed to it; not shown on the site |
+| Hosted-experience fee | AED 100 per person | Illustrative site amount; no payment is collected |
+| Guide share | 100% of the hosted-experience fee | NGO policy: Vector takes no commission; real guide payments have not started |
+| Seller share | 100% of the order value | NGO policy: Vector takes no commission; real seller orders have not started |
+| Vector platform fee / commission | 0% now and from 2027 onward | Vector is an NGO and will not take a cut of guide fees or seller orders |
+| Payment options shown | Online or directly to the tour assistant | Preference is illustrative; payment processing is disabled |
 | Cost to run | `[NEEDED]` | Not measured |
 | Example season income | Not claimed | No paid guide exists |
 
-No card payment exists, and the site does not take live bookings. If a live pilot
-starts later, paying in cash or by transfer on the day is the planned pilot answer.
+The site does not collect money. The AED 100 per-person amount is illustrative, and
+visitors can select online payment or direct payment to the guide as a preference in
+the booking flow. Stripe and direct-payment code remain disabled. Vector's NGO model
+has no platform fee or commission, including from 2027 onward.
 
 ## Proof
 
@@ -199,7 +202,8 @@ starts later, paying in cash or by transfer on the day is the planned pilot answ
   - Guide and seller pages are locked behind a private dashboard key.
   - The live-mode path rejects past booking dates.
   - Public receipts no longer show the visitor's name or email.
-  - The public site shows no fee or commission claims.
+  - The public site shows AED 100 per person as an illustrative hosted-experience fee,
+    provides online or direct-to-guide preference choices, and collects no payment.
 - What could not be done by 17 December: a real guide and seller, a live notification
   path, a host with a disk, a customer from outside the team, or confirmed legal advice
   for paying a guide under 18.
