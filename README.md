@@ -1,8 +1,26 @@
 # Vector
 
-**Local knowledge, local work, lasting connections.**
+<p align="center"><strong>Local knowledge. Local work. Lasting connections.</strong></p>
 
-![Illustrative landscape artwork from the Vector prototype](vector/public/img/hero.jpg)
+<p align="center">
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-application-3178C6?logo=typescript&logoColor=white">
+  <img alt="Bun" src="https://img.shields.io/badge/runtime-Bun-f9f1e1?logo=bun&logoColor=000">
+  <img alt="SQLite" src="https://img.shields.io/badge/storage-SQLite-003B57?logo=sqlite&logoColor=white">
+  <img alt="License MIT" src="https://img.shields.io/badge/license-MIT-2E7D32">
+  <img alt="Prototype demo mode" src="https://img.shields.io/badge/status-demo%20prototype-D99053">
+</p>
+
+<p align="center">
+  <a href="docs/PROJECT-GUIDE.md">Project guide</a> ·
+  <a href="#run-locally">Run locally</a> ·
+  <a href="docs/ARCHITECTURE.md">Architecture</a> ·
+  <a href="CONTRIBUTING.md">Contributing</a>
+</p>
+
+<p align="center">
+  <img src="vector/public/img/hero.jpg" alt="Illustrative Al Dhafra landscape artwork" width="760">
+</p>
+<p align="center"><em>Illustrative prototype artwork — not a documentary photograph.</em></p>
 
 Vector is a bilingual, phone-first prototype for Al Dhafra, Abu Dhabi. It explores how visitors can discover the region through local guides and makers, while creating a path for relationships and repeat orders to continue after the visit.
 
@@ -33,6 +51,14 @@ Vector is a website and a proposed local service. Project Phantom's aircraft wor
 | `VECTOR-HANDBOOK/` | Local reading copies of selected project notes |
 
 The repository includes both a Bun application and a separate static concept site. The Bun app is the prototype described below; the static HTML pages are a presentation concept and do not share its server-side booking flow.
+
+## A look at the concept
+
+| Discover the region | Meet local work | Measure what matters |
+| --- | --- | --- |
+| ![Illustrated Al Dhafra route map](vector/public/img/al-dhafra-route-map.png) | ![Illustrated local crafts](vector/public/img/goods-craft.jpg) | ![Illustrative impact artwork](vector/public/img/impact-value.jpg) |
+
+All imagery is labelled as illustration/demo artwork in the site.
 
 ## Prototype features
 
@@ -94,6 +120,8 @@ The project notes record a usability test on 15 December 2026: two classmates ma
 ## Hackathon materials
 
 - [Detailed product and site guide](docs/PROJECT-GUIDE.md)
+- [Architecture and request flow](docs/ARCHITECTURE.md)
+- [Contributor guide](CONTRIBUTING.md)
 - [Project aim](AIM.md)
 - [Project brief](BRIEF.md)
 - [Evidence and plan](PLAN.md)
