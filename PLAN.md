@@ -49,12 +49,13 @@ numbers. Say "our reading of the numbers" when a judge asks for the source.
 | Vector fee in the pilot | 0%. This is the current offer. |
 | Guide keeps | 100% of the walk fee. This is the design, not yet tested with a paid walk. |
 | Seller keeps | 100% of the order. This is the design, not yet tested with a paid order. |
-| A 10% fee from 2027 | **Future plan only.** It is not validated revenue, no seller has agreed to it, and it is not in the product. |
+| Vector platform fee / commission | 0% now and from 2027 onward | Vector is an NGO and will not take a cut from guide fees or seller orders. |
 | Cost to run | Not measured. Needs a real hosting quote and a domain decision. |
 | Payment to a guide under 18 | **Unresolved.** Needs guardian consent and confirmation from the relevant authority. No paid bookings until then. |
 
-The public site does not display fee or commission claims while this model is
-unconfirmed.
+The public site lists an illustrative AED 100 hosted-experience fee per person and
+states that no payment is collected. Vector's NGO policy is to take no platform fee
+or commission from guides or sellers.
 
 ## What to build next (only after real facts are supplied)
 
@@ -77,8 +78,8 @@ Nothing else before 19 December. No payment gateway, no app, no map, no AI featu
   **not used to carry visitors**, and saying otherwise will cost you the room.
 - Do not claim a live service, a customer, a sale, a payment, a delivery or a quote
   that does not exist in the records.
-- Do not show fee or commission percentages on public pages until the model is
-  confirmed.
+- Show the AED 100 per-person hosted-experience fee as illustrative, state that the
+  site does not collect payment, and explain Vector's zero-commission NGO policy.
 - Do not invent a role, a phone number, a URL, an authority approval or a submission
   confirmation.
 - Do not describe the two testers as customers.
