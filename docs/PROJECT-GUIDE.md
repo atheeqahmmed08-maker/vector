@@ -21,7 +21,7 @@ For the visual demo, run `python3 -m http.server 8000 --directory vector` from t
 
 ## Current scope
 
-The static site previews a personalized pass without saving a booking or collecting money. The server can generate QR codes for seller profiles. Booking and order persistence require live configuration. Payment processing is disabled by default. Confirm real participants and permissions before a pilot.
+The static site previews a personalized pass without saving a booking or collecting money. The server can generate QR codes for seller profiles. Booking and order persistence require live configuration. Payment processing is currently disabled for the trial. No money is collected. Confirm real participants and permissions before a pilot.
 
 ## Evidence
 

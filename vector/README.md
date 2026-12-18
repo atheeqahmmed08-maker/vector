@@ -8,7 +8,7 @@ Vector's Bun server serves the site pages and handles experience bookings, payme
 2. The visitor chooses a preferred payment method: online or directly to the tour assistant.
 3. The pass page shows the visitor's name, experience, assistant name, preferred payment method, booking reference, and QR code. No money is collected while `VECTOR_ACCEPT_PAYMENTS` is unset or `0`.
 
-The illustrative hosted experience fee is AED 100 per person. The payment choice is for illustration: the site does not collect payment while payments are disabled. Stripe Checkout and direct-payment handlers remain in the project but are disabled by default. They can only be enabled deliberately with `VECTOR_ACCEPT_PAYMENTS=1`, alongside the required payment provider configuration.
+**Trial mode — payments are currently disabled. No money is collected online or directly through Vector.** The illustrative hosted experience fee is AED 100 per person. The payment choice is for illustration: the site does not collect payment while payments are disabled. Stripe Checkout and direct-payment handlers remain in the project but are disabled by default. They can only be enabled deliberately with `VECTOR_ACCEPT_PAYMENTS=1`, alongside the required payment provider configuration.
 
 Vector is intended to operate as a nonprofit/NGO service. It takes no platform fee or commission, including from 2027 onward; the guide or seller keeps the full amount. This model is a stated project policy, not yet validated through live transactions.
 

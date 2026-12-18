@@ -10,7 +10,7 @@ Open [the visual walkthrough](../DEMO-SHOWCASE/README.md). Start at Discover, th
 
 **0:35 — Demonstrate the flow**
 
-Choose Continue to booking. Enter sample visit details, select a payment preference and show the personalized pass. The static pass is illustrative and no money is collected. Open Marketplace to show the goods categories and seller information.
+Choose Continue to booking. Enter sample visit details, select a payment preference and show the personalized pass. The static pass is illustrative. Payments are currently disabled for the trial and no money is collected. Open Marketplace to show the goods categories and seller information.
 
 **1:20 — Explain the economics**
 
@@ -32,6 +32,6 @@ We are looking for a local guide and seller willing to review a small pilot. We 
 
 **Where does the aircraft fit?** Project Phantom's aircraft is a separate project. Vector does not transport visitors by aircraft.
 
-**What runs today?** The static walkthrough previews passes. The Bun application supports configurable bookings, seller QR profiles and dashboards. Payments are disabled by default.
+**What runs today?** The static walkthrough previews passes. The Bun application supports configurable bookings, seller QR profiles and dashboards. Payments are currently disabled for the trial. No money is collected.
 
 Check the [official edition page](https://tatweerhackathon.com/hackathon) for presentation arrangements.

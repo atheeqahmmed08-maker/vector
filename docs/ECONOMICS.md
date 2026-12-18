@@ -14,7 +14,7 @@ Vector is designed as a nonprofit service. Its policy is to take no commission f
 | Seller share | 100% of order value | Proposed allocation before any external processing costs |
 | Vector platform commission | 0% | NGO policy, including from 2027 onward |
 
-Visitors can select online or direct-to-guide payment as a preference. Payment collection is disabled by default. The static pass is a preview and does not establish a paid booking. The fee applies to a hosted experience, not entry to a region.
+Visitors can select online or direct-to-guide payment as a preference. Payment collection is currently disabled for the trial. No money is collected. The static pass is a preview and does not establish a paid booking. The fee applies to a hosted experience, not entry to a region.
 
 ## Operating assumptions
 

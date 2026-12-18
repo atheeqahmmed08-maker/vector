@@ -15,7 +15,7 @@ Vector helps visitors discover Al Dhafra through local guides and makers, with a
 
 ## Working demonstration
 
-Open the [visual walkthrough](../DEMO-SHOWCASE/README.md). Explore Discover, filter Experiences, open a walk, complete the visit form and preview the pass. Browse Marketplace and review the seller tools. The static pass is illustrative. The Bun application supports configurable persistence and QR profiles. Payments are disabled by default.
+Open the [visual walkthrough](../DEMO-SHOWCASE/README.md). Explore Discover, filter Experiences, open a walk, complete the visit form and preview the pass. Browse Marketplace and review the seller tools. The static pass is illustrative. The Bun application supports configurable persistence and QR profiles. Payments are currently disabled for the trial. No money is collected.
 
 ## Economics
 

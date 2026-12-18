@@ -59,7 +59,7 @@ Open [the local server](http://127.0.0.1:3000). The server defaults to loopback.
 | Languages | Server interface supports English and Arabic with right-to-left layout |
 | Operations | Configurable SQLite booking/order persistence and protected dashboards |
 
-The static site and Bun server are distinct flows. The static pass is an illustration and is not a verified booking or server QR. Server booking and order persistence require live configuration. Payments are disabled by default. Sample guides, listings and artwork do not establish real partnerships or transactions.
+The static site and Bun server are distinct flows. The static pass is an illustration and is not a verified booking or server QR. Server booking and order persistence require live configuration. Payments are currently disabled for the trial. No money is collected. Sample guides, listings and artwork do not establish real partnerships or transactions.
 
 ## Economics
 

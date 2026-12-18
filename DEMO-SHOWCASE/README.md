@@ -80,4 +80,6 @@ Start at Home, open Discover, filter Experiences, open a walk and generate a pre
 
 ## Demo scope
 
-The browser check covered home-to-experiences navigation, the Liwa filter, opening a detail page, the visit form and pass, and marketplace category selection. Screenshots show the static interface. The pass is generated locally and does not save a booking or collect payment. Live seller records, verified bookings and payments are not demonstrated here. For server setup, see [Vector setup](../vector/README.md).
+Payments are currently disabled for the trial. Online and direct-to-guide choices are preferences only. No money is collected.
+
+The browser check covered home-to-experiences navigation, the Liwa filter, opening a detail page, the visit form and pass, and marketplace category selection. Screenshots show the static interface. The pass is generated locally and does not save a booking or collect payment. Payments are currently disabled for the trial. Live seller records, verified bookings and payments are not demonstrated here. For server setup, see [Vector setup](../vector/README.md).
