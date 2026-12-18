@@ -24,6 +24,19 @@
     .vc-panel button, .vc-settings { cursor:pointer; font:600 14px/1.4 system-ui,sans-serif; }
     .vc-panel button { padding:.6rem .9rem; border:1px solid #a64b30; border-radius:8px; background:transparent; color:#78351f; }
     .vc-panel .vc-accept { background:#a64b30; color:white; }
+    .vc-panel { transition:box-shadow .22s ease, border-color .22s ease; }
+    .vc-panel button, .vc-settings { transition:transform .2s ease, background-color .2s ease, color .2s ease, box-shadow .2s ease; }
+    @media (hover:hover) and (pointer:fine) {
+      .vc-panel:hover { border-color:#bc8b6d; border-top-color:#a64b30; box-shadow:0 12px 36px #34291e45; }
+      .vc-panel button:hover { transform:translateY(-2px); background:#f2e3d2; box-shadow:0 4px 0 #34291e25; }
+      .vc-panel .vc-accept:hover { background:#87412c; color:white; }
+      .vc-settings:hover { color:#87412c; }
+    }
+    .vc-panel button:active { transform:translateY(1px); box-shadow:none; }
+    @media (prefers-reduced-motion:reduce) {
+      .vc-panel, .vc-panel button, .vc-settings { transition:none; }
+      .vc-panel button:hover, .vc-panel button:active { transform:none; }
+    }
     .vc-panel button:focus-visible, .vc-settings:focus-visible { outline:3px solid #a64b30; outline-offset:3px; }
     .vc-settings { background:none; border:0; color:inherit; text-decoration:underline; padding:.35rem 0; }
     @media print { .vc-panel,.vc-settings { display:none !important; } }
