@@ -22,8 +22,9 @@ Vector, a website.
 
 A website where a student from Al Dhafra makes a page for one walk, a visitor books
 it, and the visitor can order from a local seller. The proposed pilot model lets the
-guide and seller keep the money; a 10% fee from 2027 is a future plan only. None of
-this is confirmed, and the public site does not display fee claims.
+Vector is an NGO and takes no platform fee or commission, now or from 2027 onward.
+Guides and sellers keep the full amount they earn. The AED 100 per-person hosted
+experience fee displayed on the site is illustrative; no payment is collected.
 
 **The aircraft is not used to carry visitors.** It is a separate build. Do not confuse
 them in a pitch.
