@@ -1,5 +1,7 @@
 # Vector demo showcase
 
+**What is Vector?** Vector is a student-built nonprofit concept connecting Al Dhafra visitors with local guides and sellers. It helps visitors discover hosted experiences and local goods, with the aim of keeping opportunities in the community after the visit. This walkthrough shows the interactive prototype.
+
 A visual guide to all ten pages of the static Vector site. Screenshots were captured in Chrome at 1440 × 900 from the local site.
 
 ## Open the demo
