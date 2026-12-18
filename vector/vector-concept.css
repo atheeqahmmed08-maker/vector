@@ -1341,7 +1341,7 @@ body > .site-header { z-index: 20; }
   position: fixed;
   top: 0;
   left: 0;
-  z-index: 9999;
+  z-index: 10001;
   width: 0;
   height: 0;
   pointer-events: none;
