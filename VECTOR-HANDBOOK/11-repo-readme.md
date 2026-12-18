@@ -60,8 +60,8 @@ local service.
   not photographs of real people, places, catches or goods. Cards caption images
   "Illustration"; detail pages caption them "Illustration · demo image, not a real
   photograph". Listings say "Sample listing" and profiles say "Sample profile".
-- The public site does not display fee or commission claims. The payment model is not
-  confirmed.
+- The public site displays AED 100 per person as an illustrative hosted-experience
+  fee and says it collects no payment. Vector takes no platform fee or commission.
 - A booking notification path exists as a webhook setting, but no webhook or provider
   is configured yet, so notifications are not active.
 
@@ -76,9 +76,9 @@ local service.
   Check the Tatweer dashboard.
 - Paying a guide under 18 needs guardian consent and confirmation from the relevant
   authority. This is not confirmed, and the site does not take paid bookings.
-- The fee model is not confirmed. Any 0% pilot offer or future 10% fee is an internal
-  plan only; it is not validated revenue, no seller has agreed to it, and it is not
-  shown on the public site.
+- Vector is an NGO and takes no platform fee or commission, now or from 2027 onward.
+  Guides and sellers keep the full amount they earn. The displayed AED 100 per-person
+  experience fee is illustrative, and the site does not collect payment.
 - The Arabic interface copy is a first draft and needs review by a native Arabic
   speaker.
 
