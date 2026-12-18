@@ -113,6 +113,14 @@ export const strings: Dict = {
   dash_none: { en: "No bookings yet. Send your link to a visitor.", ar: "لا حجوزات بعد. أرسل رابطك إلى زائر." },
   dash_orders: { en: "Orders after the trip", ar: "طلبات بعد الرحلة" },
   dash_seller_none: { en: "No orders yet.", ar: "لا طلبات بعد." },
+  seller_card_title: { en: "Seller ID Card", ar: "بطاقة بائع" },
+  seller_card_qr_label: { en: "QR Code", ar: "كود QR" },
+  seller_card_name: { en: "Name", ar: "اسم" },
+  seller_card_kind: { en: "Kind", ar: "النوع" },
+  seller_card_town: { en: "Town", ar: "المدينة" },
+  seller_card_share: { en: "Share", ar: "مشاركة" },
+  seller_card_copied: { en: "Copied!", ar: "تم النسخ!" },
+  seller_card_no_orders: { en: "No orders yet", ar: "لا توجد طلبات بعد" },
 
   impact_title: { en: "What stayed in Al Dhafra", ar: "ما بقي في الظفرة" },
   impact_sub: {

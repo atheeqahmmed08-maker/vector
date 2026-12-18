@@ -8,5 +8,8 @@
     "dev": "bun --watch server.ts",
     "start": "bun server.ts",
     "reset": "rm -f data/vector.db data/vector.db-wal data/vector.db-shm"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
   }
 }

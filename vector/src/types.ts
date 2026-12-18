@@ -1,3 +1,5 @@
+export type ExperienceCategory = "nature" | "harbour" | "farm";
+
 export type Guide = {
   id: string;
   name: string;
@@ -9,8 +11,10 @@ export type Guide = {
   townAr: string;
   bio: string;
   bioAr: string;
-  phone: string;
   since: string;
+  image?: string;
+  imageAlt?: string;
+  imageAltAr?: string;
 };
 
 export type Experience = {
@@ -28,6 +32,10 @@ export type Experience = {
   months: string;
   monthsAr: string;
   accent: string;
+  category: ExperienceCategory;
+  image?: string;
+  imageAlt?: string;
+  imageAltAr?: string;
 };
 
 export type Seller = {
@@ -40,7 +48,9 @@ export type Seller = {
   townAr: string;
   story: string;
   storyAr: string;
-  phone: string;
+  image?: string;
+  imageAlt?: string;
+  imageAltAr?: string;
 };
 
 export type Product = {
@@ -55,4 +65,7 @@ export type Product = {
   unitAr: string;
   season: string;
   seasonAr: string;
+  image?: string;
+  imageAlt?: string;
+  imageAltAr?: string;
 };

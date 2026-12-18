@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f1e7">
+  <meta name="description" content="A seller page for makers, growers, fishers and hosts across Al Dhafra.">
+  <title>Sellers — Vector</title>
+  <link rel="stylesheet" href="vector-concept.css?v=30">
+</head>
+<body>
+  <div class="uae-ribbon" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="vector-concept.html" aria-label="Vector home">
+      <span class="brand-name">VECTOR</span>
+      <span class="brand-by">by Project Phantom</span>
+      <span class="brand-arabic arabic" lang="ar">الظفرة · أبوظبي</span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="discover.html">Discover</a>
+      <a href="experiences.html">Experiences</a>
+      <a href="shop-local.html">Local goods</a>
+      <a href="for-locals.html" aria-current="page">Sellers</a>
+      <details class="nav-more">
+        <summary aria-label="All sections and contact">...</summary>
+        <div class="more-menu">
+          <a href="discover.html">Discover</a>
+          <a href="experiences.html">Experiences</a>
+          <a href="shop-local.html">Local goods</a>
+          <a href="for-locals.html" aria-current="page">Sellers</a>
+          <a href="for-visitors.html">For visitors</a>
+          <a href="impact.html">Our impact</a>
+          <a href="how-vector-works.html">How Vector works</a>
+          <div class="menu-divider" role="separator"></div>
+          <a class="menu-contact" href="mailto:founder@projectphantom.com">Contact: founder@projectphantom.com</a>
+        </div>
+      </details>
+    </nav>
+  </header>
+
+  <main id="top">
+<section class="seller-section wrap" id="locals" aria-labelledby="seller-title">
+      <div class="seller-panel">
+        <div class="seller-panel-copy">
+          <p class="eyebrow">For Al Dhafra's makers, growers, fishers &amp; hosts · لأهل الظفرة</p>
+          <h2 id="seller-title">Your work. Your story. Your terms.</h2>
+          <p>Create a simple seller profile: introduce your work in your own words, choose what to share, and make practical details clear to visitors.</p>
+          <a class="button" href="#seller-form">Create a listing</a>
+        </div>
+        <div class="seller-points" aria-label="Seller categories">
+          <div class="seller-point"><img class="seller-point-img" src="public/img/seller-grow.jpg" alt="A farm box with dates, limes and honey" width="900" height="600" loading="lazy"><div class="seller-point-body"><span>Grow</span><strong>Dates &amp; pantry</strong><small>Seasonal harvests and pantry goods, described by their producer.</small></div></div>
+          <div class="seller-point"><img class="seller-point-img" src="public/img/seller-make.jpg" alt="A handwoven Sadu wall panel in red, cream and black" width="900" height="600" loading="lazy"><div class="seller-point-body"><span>Make</span><strong>Craft &amp; design</strong><small>Traditional skills and contemporary work, credited to the maker.</small></div></div>
+          <div class="seller-point"><img class="seller-point-img" src="public/img/seller-host.jpg" alt="Mangroves along a quiet shoreline" width="900" height="600" loading="lazy"><div class="seller-point-body"><span>Host</span><strong>Local knowledge</strong><small>Walks, workshops and visits led by people who know the place.</small></div></div>
+          <div class="seller-point"><img class="seller-point-img" src="public/img/seller-share.jpg" alt="A fresh catch box on ice at a fishing harbour" width="900" height="600" loading="lazy"><div class="seller-point-body"><span>Share</span><strong>Coastal goods</strong><small>Products with clear origin, season and collection details.</small></div></div>
+        </div>
+      </div>
+      <div class="seller-steps" id="seller-steps" aria-label="Seller listing process">
+        <article class="seller-step photo-hover step-hover"><b>01 · Introduce</b><strong>Tell your own story</strong><p>Choose a name, place and description that represent your work accurately.</p></article>
+        <article class="seller-step photo-hover step-hover"><b>02 · Agree</b><strong>Set practical details</strong><p>Confirm the price, availability, collection or delivery, and any visit requirements.</p></article>
+        <article class="seller-step photo-hover step-hover"><b>03 · Publish</b><strong>Go live by agreement</strong><p>Your listing appears only after you approve its wording and fulfilment plan.</p></article>
+      </div>
+      <div class="seller-form-wrap" id="seller-form">
+        <h3>Create a seller profile</h3>
+        <p>Add your details to build a seller profile with a local seller ID.</p>
+        <form class="seller-form" id="seller-listing-form">
+          <label for="offer-seller">Seller or business name
+            <input id="offer-seller" name="seller" maxlength="60" placeholder="Your farm or business" required>
+          </label>
+          <label for="offer-title">What are you offering?
+            <input id="offer-title" name="title" maxlength="60" required>
+          </label>
+          <label for="offer-type">Listing type
+            <select id="offer-type" name="type" required>
+              <option value="Local goods">Local goods</option>
+              <option value="Experience">Experience</option>
+              <option value="Craft">Craft</option>
+              <option value="Food & pantry">Food & pantry</option>
+            </select>
+          </label>
+          <label for="offer-place">Where is it from?
+            <select id="offer-place" name="place" required>
+              <option>Al Mirfa · المرفأ</option>
+              <option>Ghayathi · غياثي</option>
+              <option>Liwa · ليوا</option>
+              <option>Elsewhere in Al Dhafra</option>
+            </select>
+          </label>
+          <label for="offer-price">Price in AED
+            <input id="offer-price" name="price" type="number" min="0" step="1" required>
+          </label>
+          <label for="offer-payout">Preferred payout method
+            <select id="offer-payout" name="payout" required>
+              <option value="Bank transfer">Bank transfer</option>
+              <option value="Cash on collection">Cash on collection</option>
+              <option value="To be agreed">To be agreed</option>
+            </select>
+          </label>
+          <label class="wide" for="offer-story">A short description
+            <textarea id="offer-story" name="story" maxlength="180" placeholder="Describe the origin, season and what a visitor should know." required></textarea>
+          </label>
+        <button class="button" type="submit">Create my profile</button>
+        </form>
+        <div class="listing-preview" id="listing-preview" hidden aria-live="polite"></div>
+      </div>
+      <div class="payout-wrap" id="seller-payouts" aria-labelledby="payout-title">
+        <div class="payout-head">
+          <div>
+            <p class="eyebrow">Seller ID ledger · سجل البائع</p>
+            <h3 id="payout-title">Which seller sold what, and what is still unpaid</h3>
+          </div>
+          <p>Add a sale under a seller ID, then mark each sale as paid or unpaid. Each seller card shows their unpaid balance.</p>
+        </div>
+        <form class="seller-form payout-form" id="sale-form">
+          <label for="sale-seller">Seller ID
+            <select id="sale-seller" name="seller" required></select>
+          </label>
+          <label for="sale-item">What was sold?
+            <input id="sale-item" name="item" maxlength="60" required>
+          </label>
+          <label for="sale-qty">How many?
+            <input id="sale-qty" name="qty" type="number" min="1" step="1" value="1" required>
+          </label>
+          <label for="sale-price">Price each in AED
+            <input id="sale-price" name="price" type="number" min="0" step="1" required>
+          </label>
+          <button class="button" type="submit">Add sale</button>
+        </form>
+        <div class="payout-actions"><button class="text-button" type="button" id="clear-sales">Clear sales</button></div>
+        <p class="payout-empty" id="payout-empty">No sales yet. Add one above to see the seller ID, items sold, paid or unpaid status and unpaid balance.</p>
+        <div class="payout-summary" id="payout-summary" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid wrap">
+      <div class="footer-brand-col">
+        <a class="footer-brand" href="vector-concept.html"><strong>VECTOR</strong><span>by Project Phantom</span></a>
+        <p>A guide to Al Dhafra's coast, date palm oases and desert, told through the people, places and work rooted there.</p>
+        <p class="footer-location">Al Dhafra, Abu Dhabi, UAE · <span class="arabic" lang="ar">الظفرة، أبوظبي، الإمارات</span></p>
+      </div>
+      <nav class="footer-col" aria-label="Footer sections">
+        <p class="footer-heading">Sections</p>
+        <a href="discover.html">Discover</a>
+        <a href="experiences.html">Experiences</a>
+        <a href="shop-local.html">Local goods</a>
+        <a href="for-locals.html">Sellers</a>
+      </nav>
+      <nav class="footer-col" aria-label="More pages and contact">
+        <p class="footer-heading">More</p>
+        <a href="for-visitors.html">For visitors</a>
+        <a href="impact.html">Our impact</a>
+        <a href="how-vector-works.html">How Vector works</a>
+        <a href="mailto:founder@projectphantom.com">Contact us</a>
+      </nav>
+    </div>
+    <div class="footer-bottom wrap">
+      <p>© 2026 Vector · A Project Phantom project</p>
+      <p>Al Dhafra, Abu Dhabi, UAE</p>
+    </div>
+    <div class="footer-credits wrap">
+      <details class="image-credits"><summary>Image credits</summary><p>Seller category pictures and seller step pictures: Vector artwork.</p></details>
+    </div>
+  </footer>
+
+  <script src="vector-concept.js?v=15" defer></script>
+</body>
+</html>
