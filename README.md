@@ -1,99 +1,104 @@
 # Vector
 
-**Al Dhafra fills up every Liwa season and then empties. Vector makes the season leave
-something behind: a paid role for students from the region, and a customer list for the
-fishermen, farms and craftspeople who host the visitors.**
+**Local knowledge, local work, lasting connections.**
 
-Built by [Project Phantom](https://projectphantom.space), a youth-led aerospace team in
-the UAE. Founder: Rithish Dharanidharan, 17. Atheeq, 18, is on the team. Entry for Tatweer Hackathon, Edition 2,
-Track 2: Community.
+Vector is a bilingual, phone-first prototype for Al Dhafra, Abu Dhabi. It explores how visitors can discover the region through local guides and makers, while creating a path for relationships and repeat orders to continue after the visit.
 
-Read [`AIM.md`](AIM.md) for the full aim, the targets and the measures.
+Built by **Project Phantom** for **Tatweer Hackathon, Edition 2 · Track 2: Community**.
 
-## The problem
+> **Prototype status:** demo only. Guides, sellers, listings, prices, and images are examples. Booking and order forms are disabled. No live service or public deployment is configured.
 
-Hundreds of thousands of people come to Al Dhafra for the Liwa season. When they leave,
-their spending leaves with them. The people who could host them are not connected to
-them, and the students who will still live there in July have no paid role in their
-own region.
+## The idea
 
-The visitor numbers, the resident numbers and their source links are in [`PLAN.md`](PLAN.md).
+1. A student guide introduces a visitor to a local place, such as the mangrove coast, a fishing harbour, or a date farm.
+2. The guide connects the visitor with a local seller or maker.
+3. The seller relationship can continue after the visit through the same online listing.
 
-## How it works
+Vector is a website and a proposed local service. Project Phantom's aircraft work is a separate project; **the aircraft is not used to carry visitors**.
 
-One loop, three steps:
+## What is in this repository
 
-1. **A student guides.** Small group, real place: the mangrove line, the harbour at
-   5:30, a working date farm. Arabic and English. The guide is from the region.
-2. **The guide introduces a seller.** A fisherman, a farm, a weaver. The visitor meets
-   the source, not a middleman.
-3. **The order does not end with the holiday.** The visitor orders from home. The same
-   student answers, because the student is still there in June.
-
-The aircraft is why the students are already in the room. Vector is what pays them.
-
-## What is in this repo
-
-| Path | What it is |
+| Path | Contents |
 | --- | --- |
-| `vector/` | The working prototype. Bun, built-in SQLite, no dependencies |
-| `vector/src/` | `server.ts` and `src/`: types, data, database, language strings, HTML |
-| `docs/` | Submission text for each hackathon deadline, and the repo analysis |
-| `AIM.md` | The aim, the targets and how we measure them |
-| `BRIEF.md` | The honest state on 9 December: what exists, what is missing, what to do next |
-| `PLAN.md` | The dated plan to 26 December, the sourced numbers, and the risks |
+| `vector/server.ts` | Bun HTTP server and application routes |
+| `vector/src/` | Page rendering, English and Arabic copy, sample data, database access, configuration, and dashboards |
+| `vector/public/` | Stylesheet and illustration assets |
+| `vector/*.html` | Standalone editorial concept site |
+| `AIM.md` | Project aim, intended users, and measurable targets |
+| `PLAN.md` | Evidence, assumptions, risks, and milestones |
+| `BRIEF.md` | Current project status and open questions |
+| `docs/` | Hackathon drafts, demo notes, and prototype records |
+| `VECTOR-HANDBOOK/` | Local reading copies of selected project notes |
 
-### Run it
+The repository includes both a Bun application and a separate static concept site. The Bun app is the prototype described below; the static HTML pages are a presentation concept and do not share its server-side booking flow.
 
-```bash
+## Prototype features
+
+- English and Arabic interface, including right-to-left layout.
+- Editorial home page with town and experience-type search.
+- Experience listings with working town and category filters.
+- Sample experience and product detail pages.
+- Sample local goods market and illustrated regional map.
+- Demo receipts and private guide/seller dashboards.
+- Seller identity card with QR code.
+- Demo labels and illustration captions throughout the prototype.
+
+## Run locally
+
+Requirements: [Bun](https://bun.sh/).
+
+```sh
 cd vector
-bun server.ts          # http://127.0.0.1:3000
+bun install
+bun run start
 ```
 
-There is nothing to install: the app has no dependencies. The database is one file at
-`vector/data/vector.db` and is created on first start. It is ignored by git, because it
-holds real visitor names and emails.
+Open [http://127.0.0.1:3000](http://127.0.0.1:3000). The app listens on localhost by default. Set `VECTOR_PORT` to change the port.
 
-`VECTOR_PORT` changes the port. `VECTOR_SAMPLE=0` hides the "template content" banner
-after the real names are in.
+The SQLite database is created locally at `vector/data/vector.db` on first run. Keep it private; it may contain test records. Database files and environment files should never be committed.
 
-### Pages
+## Demo and live configuration
 
-| Page | What it shows |
+The app stays in demo mode unless all three live settings are provided:
+
+| Variable | Purpose |
 | --- | --- |
-| `/` | The season, the guides, the sellers, and what happens after the visitor flies home |
-| `/experiences` → `/experience/e1` | One walk, one price, one guide, a booking form |
-| `/market` → `/product/p3` | The catch, the dates, the weaving, an order form |
-| `/receipt/VEC-XXXXX` | The visitor's receipt: reference, guide's phone, where the money went |
-| `/guide/g1` | The student's own page: bookings, visitors hosted, money earned |
-| `/seller/s1` | The seller's own page: orders, delivery addresses, money earned |
-| `/impact` | What stayed in Al Dhafra |
+| `VECTOR_LIVE=1` | Requests live booking and order mode |
+| `VECTOR_DASHBOARD_KEY` | Protects guide and seller dashboards |
+| `VECTOR_NOTIFY_WEBHOOK` | HTTPS endpoint for booking/order notifications |
+| `VECTOR_PORT` | Optional local server port; defaults to `3000` |
 
-## Status
+Demo mode disables booking and ordering and does not collect visitor form details. Live mode is not configured for this project. Do not enable it until a real recipient, notification endpoint, persistent hosting, and appropriate permissions are confirmed.
 
-Pilot prototype, not a finished product. Honest limits:
+To inspect the team dashboards locally, configure a private key:
 
-- The names, prices and stories in `vector/src/data-people.ts` and
-  `vector/src/data-listings.ts` are placeholders.
-- The dashboards have no login yet. Do not put real visitor data on a public URL
-  until that is fixed.
-- There is no card payment. The visitor pays the guide on the day.
-- Two classmates outside the team used it on their own phones on 15 December 2026.
-  They made two bookings (`VEC-MQWWN`, `VEC-HGMAX`) and one order (`ORD-YW3J4`).
-  See [`docs/milestone-3.md`](docs/milestone-3.md). No real guide or seller is live
-  yet, and the site has no permanent public link.
+```sh
+VECTOR_DASHBOARD_KEY='use-a-private-local-value' bun run start
+```
 
-`docs/repo-analysis.md` lists what is strong, what is weak, and the order to fix it.
+Never put keys in source control, URLs, screenshots, or public issue comments.
 
-## Deadlines
+## Evidence and limitations
 
-| Date | What | File |
-| --- | --- | --- |
-| 10 Dec | Check-in 2: plan and first work | `docs/check-in-2.md` |
-| 15 Dec | Milestone 3: working core, tested with 2 real people | `docs/milestone-3.md` |
-| 19 Dec | Final submission: MVP and all proof | `docs/final-submission.md` |
-| 26 Dec | Track 2 demo day, Liwa | `docs/demo-day.md` |
+The project notes record a usability test on 15 December 2026: two classmates made two sample bookings and one sample order. These were **test records, not customers**; no money was paid and no order was delivered. The public repository intentionally does not identify the testers.
 
-## Licence
+- No real guide or seller has been confirmed.
+- Listings, prices, profiles, and photos are demo content. Images are illustrations, not photos of actual people, places, or goods.
+- There is no confirmed live booking, sale, delivery, or public deployment.
+- Under-18 payment and guardian/authority requirements have not been confirmed.
+- Arabic interface copy is a first draft and needs native-speaker review.
+- Project targets are plans, not measured results. See [AIM.md](AIM.md) and [PLAN.md](PLAN.md).
 
-MIT. See [`LICENSE`](LICENSE). Every submission in this hackathon is open source.
+## Hackathon materials
+
+- [Project aim](AIM.md)
+- [Project brief](BRIEF.md)
+- [Evidence and plan](PLAN.md)
+- [Demo-day draft](docs/demo-day.md)
+- [Final-submission draft](docs/final-submission.md)
+
+Submission drafts can contain open questions and should not be treated as proof of submission. Check the official hackathon dashboard for submission status.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
