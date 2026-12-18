@@ -64,6 +64,8 @@ All imagery is labelled as illustration/demo artwork in the site.
 
 ## Working demo
 
+[View the screenshot walkthrough and navigation guide](docs/DEMO-GUIDE.md).
+
 Open `vector/vector-concept.html` for the static walkthrough. Browse Experiences, open a detail page, choose Continue to booking, complete the visit form and select Show my pass. The pass is illustrative and no payment is collected. Explore Marketplace to browse local goods.
 
 For the server version, follow [Run locally](#run-locally). Live booking and payment require separate configuration.
