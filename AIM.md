@@ -42,15 +42,16 @@ Replace each one with a real number only when it is measured.
 The last row is the real test. If the site only works while we are in the room,
 it does not work.
 
-The money model is a plan, not a result. Vector takes 0% in the pilot. A proposed 10%
-fee from 2027 is a future plan only: it is not validated revenue, and no seller has
-agreed to it. Paying a guide under 18 needs guardian consent and confirmation from the
-relevant authority. This is not confirmed yet.
+Vector is an NGO and its policy is to take no platform fee or commission, now or from
+2027 onward. Guides and sellers keep the full amount they earn. The service is not
+operating yet, so no guide or seller income has been recorded. Paying a guide under 18
+needs guardian consent and confirmation from the relevant authority. This is not
+confirmed yet.
 
 ## What we will not do
 
-- We will not build a tour company. Vector takes no fee in the pilot, and the guide
-  keeps the whole walk fee.
+- We will not build a tour company. As an NGO, Vector takes no fee or commission at
+  any time; guides and sellers keep the full amount they earn.
 - We will not sell visitor data, or show a guide's contact details to anyone who has
   not booked.
 - We will not add features before the core loop is tested. Two classmates tested it on
