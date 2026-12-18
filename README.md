@@ -2,6 +2,8 @@
 
 **Local knowledge, local work, lasting connections.**
 
+![Illustrative landscape artwork from the Vector prototype](vector/public/img/hero.jpg)
+
 Vector is a bilingual, phone-first prototype for Al Dhafra, Abu Dhabi. It explores how visitors can discover the region through local guides and makers, while creating a path for relationships and repeat orders to continue after the visit.
 
 Built by **Project Phantom** for **Tatweer Hackathon, Edition 2 · Track 2: Community**.
