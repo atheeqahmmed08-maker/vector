@@ -191,12 +191,14 @@ Their comments have not been recorded yet. Ask them, and write only their real w
 4. No real customer has booked or ordered.
 5. Under-18 payment is unresolved: guardian consent and confirmation from the relevant
    authority are needed.
-6. The 10% fee from 2027 is a plan only. No seller agreed to it.
+6. Vector is an NGO and will take no platform fee or commission, now or from 2027 onward.
 7. No submission confirmation for the past forms is stored in this project.
 8. Atheeq's role is not recorded.
 9. The Arabic interface copy is a first draft and needs review by a native Arabic
    speaker.
-10. The public site does not display fee or commission claims; the model is not set.
+10. The public site displays AED 100 per person as an illustrative hosted-experience
+    fee and states that it collects no payment. Vector takes no platform fee or
+    commission.
 
 ---
 
