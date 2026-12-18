@@ -14,6 +14,6 @@ Project notes record two sample bookings and one sample order made by two classm
 
 ## Hackathon
 
-Tatweer Hackathon Edition 2, Track 2 Community asks who in Al Dhafra benefits, what they gain and what proof shows the solution works. The official brief does not require Vector to earn a commission. The final submission deadline is 19 December 2026 at 23:59 UAE time. Check the dashboard for actual submission status.
+Tatweer Hackathon Edition 2, Track 2 Community asks who in Al Dhafra benefits, what they gain and what proof shows the solution works. The official brief does not require Vector to earn a commission. The edition page lists the online build phase through 19 December 2026. Check the dashboard for the exact submission deadline and status.
 
-[Official track brief](https://tatweerhackathon.com/hackathon) · [Schedule](https://tatweerhackathon.com/schedule) · [FAQ](https://tatweerhackathon.com/faq)
+[Official track brief](https://tatweerhackathon.com/hackathon) · [Edition 2 timeline](https://tatweerhackathon.com/hackathon) · [FAQ](https://tatweerhackathon.com/faq)
