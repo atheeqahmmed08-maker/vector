@@ -85,8 +85,9 @@ under 18. Guardian consent and confirmation from the relevant authority are stil
 needed before any paid walk.
 
 **h. Money model is not proven or shown.**
-Any 0% pilot offer or 10% fee from 2027 is an internal plan only. It is not validated
-revenue, no seller has agreed to it, and the public site does not display it.
+Vector is an NGO and takes no platform fee or commission, now or from 2027 onward.
+Guides and sellers keep the full amount they earn. The AED 100 per-person hosted
+experience fee shown on the site is illustrative; the site does not collect payment.
 
 **h2. Arabic copy needs native review.**
 The Arabic interface text is a first draft and needs review by a native Arabic speaker.
