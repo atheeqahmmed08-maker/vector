@@ -1,5 +1,7 @@
 # Vector
 
+<p align="center"><img src="vector/public/img/vector-logo.png" alt="Vector silver logo" width="96" height="96"></p>
+
 <p align="center"><strong>Local knowledge. Local work. Lasting connections.</strong></p>
 
 <p align="center">

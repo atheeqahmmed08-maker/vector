@@ -1684,3 +1684,16 @@ body > .site-header { z-index: 20; }
   .photo-hover:hover .card-kicker, .photo-hover:hover .idea-type, .photo-hover:hover b, .photo-hover:hover > span { color: #f1cf9f; }
   .impact-hover:hover { border-color: #edc28d; box-shadow: 0 14px 30px rgba(0, 0, 0, .3); }
 }
+
+/* Vector's silver mark */
+.brand, .footer-brand { align-items: center; }
+.vector-logo { display: inline-block; flex: none; width: 36px; height: 36px; object-fit: contain; border-radius: 9px; }
+.footer-brand .vector-logo { width: 30px; height: 30px; border-radius: 7px; }
+@media (hover: hover) and (pointer: fine) {
+  .vector-logo { transition: transform .2s ease, box-shadow .2s ease; }
+  .brand:hover .vector-logo, .footer-brand:hover .vector-logo { transform: translateY(-2px); box-shadow: 0 4px 10px #34291e40; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vector-logo { transition: none; }
+  .brand:hover .vector-logo, .footer-brand:hover .vector-logo { transform: none; }
+}

@@ -87,7 +87,8 @@ export function layout(lang: Lang, opts: LayoutOpts, body: string): string {
 <meta name="description" content="${esc(t(lang, "hero_lede"))}">
 <meta name="theme-color" content="#f5eee1">
 <meta name="color-scheme" content="light">
-<link rel="stylesheet" href="/style.css?v=3">
+<link rel="stylesheet" href="/style.css?v=4">
+<link rel="icon" type="image/png" href="/public/img/vector-logo.png">
 </head>
 <body>
 <a class="skip-link" href="#main">${esc(t(lang, "skip_link"))}</a>
@@ -95,6 +96,7 @@ ${opts.demo ? `<div class="notice"><div class="wrap"><span>${esc(t(lang, "demo_n
 <header class="site">
   <div class="wrap header-inner">
     <a class="brand" href="/?lang=${lang}">
+      <img class="vector-logo" src="/public/img/vector-logo.png" alt="" width="36" height="36">
       <span class="brand-mark">Vector</span>
       <span class="brand-sub">${esc(t(lang, "tagline"))}</span>
     </a>
