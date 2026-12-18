@@ -85,8 +85,9 @@ export function layout(lang: Lang, opts: LayoutOpts, body: string): string {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(opts.title)} · Vector</title>
 <meta name="description" content="${esc(t(lang, "hero_lede"))}">
-<meta name="theme-color" content="#1c4b38">
-<link rel="stylesheet" href="/style.css?v=2">
+<meta name="theme-color" content="#f5eee1">
+<meta name="color-scheme" content="light">
+<link rel="stylesheet" href="/style.css?v=3">
 </head>
 <body>
 <a class="skip-link" href="#main">${esc(t(lang, "skip_link"))}</a>

@@ -523,6 +523,7 @@
 
 /* Editorial UAE heritage refresh */
 :root {
+  color-scheme: only light;
   --paper: #f5efe3;
   --paper-deep: #e8d9c2;
   --ink: #382e24;
