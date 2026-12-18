@@ -47,16 +47,62 @@ home.
 
 ## Who gains, and what they gain
 
-This table describes the intended users of the pilot. **No real guide or seller has
-been supplied, and no measured result exists yet.** Do not fill the proof column with
-numbers that were not measured.
+The intended benefits below are **goals, not measured outcomes**. The strongest
+current evidence is a small usability exercise with classmates; it does not prove that
+guides or sellers will earn income or that visitors will return.
 
-| Who | What they would get | Proof in this submission |
-| --- | --- | --- |
-| Student guide | A paid role, a skill, a customer list, a reason to stay | `[NEEDED]`: no real guide yet. Measured: 0 paid guides. |
-| Local seller (fisherman or farm) | Customers who are not from the region, and repeat orders | `[NEEDED]`: no real seller yet. Measured: 0 seller orders. |
-| Visitor | A guide who knows the place, and a reason to come back | `[NEEDED]`: no customer feedback recorded yet. |
-| Project Phantom | A community service beside its aerospace build | Demo prototype runs locally. |
+### Student guide
+
+**Intended value:** A paid, supported role sharing local knowledge, with a way to stay
+in touch with visitors.
+
+**Evidence so far:** The prototype demonstrates guide and experience pages. No real
+guide has joined or been paid (0 paid guides). Payment, guardian consent and the
+permitted role for an under-18 guide still need confirmation.
+
+**Next evidence:** Speak with one potential Al Dhafra guide and the relevant guardian
+or school contact. Record whether the role is wanted, what support is needed, and what
+payment and consent arrangements are allowed.
+
+### Local seller
+
+**Intended value:** A way to show goods to visitors and continue a customer relationship
+after the visit.
+
+**Evidence so far:** The app includes seller profile and QR-code flows, but no real
+seller has verified a profile and there are no real seller orders (0).
+
+**Next evidence:** Ask one local seller to verify a listing, seasonal availability,
+price, and how orders would be fulfilled. Record their interest before claiming sales
+or repeat orders.
+
+### Visitor
+
+**Intended value:** Place-specific information and the option to meet a knowledgeable
+local guide.
+
+**Evidence so far:** On 15 December 2026, two classmates used the prototype on their
+own phones and created two sample booking records and one sample order. They were
+classmates, not visitors or customers. No money was paid, no order was delivered, and
+no feedback answers were recorded.
+
+**Next evidence:** Ask the testers for feedback with their permission, then test the
+same tasks with an intended visitor. Record what they could find, where they got
+stuck, and whether they would use the service.
+
+### Project Phantom
+
+**Intended value:** Build a community service alongside the separate aerospace project.
+
+**Evidence so far:** The prototype and concept site run locally. The aircraft is not
+used to transport visitors. There is no permanent public deployment or active local
+service yet.
+
+**Next evidence:** Confirm who would operate the service, keep listings current, and
+handle support before describing it as an active service.
+
+**Current claim:** This submission shows a working concept and limited usability
+activity. It does not yet show real guide income, seller sales, or visitor outcomes.
 
 ## The problem
 
