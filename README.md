@@ -26,6 +26,8 @@ Vector is a bilingual, phone-first prototype for Al Dhafra, Abu Dhabi. It explor
 
 Built by **Project Phantom** for **Tatweer Hackathon, Edition 2 · Track 2: Community**.
 
+> **Working interactive demo:** Vector demonstrates experience discovery, local marketplace browsing and a personalized visit-pass preview. Live payments and verified bookings are disabled by default.
+>
 > **Prototype status:** sample guides and sellers. Static pages display an illustrative pass. The Bun booking and order routes require live configuration. Payments are off by default. No public deployment has been verified.
 
 ## The idea
@@ -50,7 +52,7 @@ Vector is a website and a proposed local service. Project Phantom's aircraft wor
 | `docs/` | Hackathon drafts, demo notes, and prototype records |
 | `VECTOR-HANDBOOK/` | Local reading copies of selected project notes |
 
-The repository includes both a Bun application and a separate static concept site. The Bun app is the prototype described below; the static HTML pages are a presentation concept and do not share its server-side booking flow.
+The repository includes both a Bun application and a separate static concept site. The Bun app provides the server-side prototype. The standalone HTML pages support an interactive visit-pass preview in the browser and do not save server bookings.
 
 ## A look at the concept
 
@@ -59,6 +61,12 @@ The repository includes both a Bun application and a separate static concept sit
 | ![Illustrated Al Dhafra route map](vector/public/img/al-dhafra-route-map.png) | ![Illustrated local crafts](vector/public/img/goods-craft.jpg) | ![Illustrative impact artwork](vector/public/img/impact-value.jpg) |
 
 All imagery is labelled as illustration/demo artwork in the site.
+
+## Working demo
+
+Open `vector/vector-concept.html` for the static walkthrough. Browse Experiences, open a detail page, choose Continue to booking, complete the visit form and select Show my pass. The pass is illustrative and no payment is collected. Explore Marketplace to browse local goods.
+
+For the server version, follow [Run locally](#run-locally). Live booking and payment require separate configuration.
 
 ## Prototype features
 

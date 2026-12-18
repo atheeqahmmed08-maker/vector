@@ -27,13 +27,14 @@ otherwise.
 
 **0:00 — What we have built**
 
-> "This is Vector. It is a prototype for one loop in Al Dhafra. A student from the
+> "This is Vector, a working interactive prototype for Al Dhafra. A student from the
 > region guides a visitor to a place like the mangrove line or a date farm. The same
 > student introduces a local seller. The visitor can order from that seller after
 > going home."
 
-Show the demo on a phone or laptop. Walk through the home search, the experience
-filters and one detail page. If there is no public link, show the local demo and say:
+Show the demo on a phone or laptop. Open Experiences, select a detail page,
+choose Continue to booking, enter visit details and select Show my pass. Then
+show Marketplace and browse a goods category. The static pass is a preview.  If there is no public link, show the local demo and say:
 "It runs locally. We do not have a public host yet."
 
 **0:25 — The gap**
@@ -57,7 +58,7 @@ One sentence per step. It is the design we are testing, not a live service yet.
 
 Use only the facts that exist. Current facts on 17 December:
 
-> "Today this is a demo prototype. We tested it with two classmates, Saad Ahmed and
+> "Today we have a working interactive demo. We tested an earlier version with two classmates, Saad Ahmed and
 > Aaqib Feroz, on their own phones on 15 December. They made two bookings and one
 > order in the test database. They are testers, not customers. No money was paid and
 > no order was delivered."
@@ -78,12 +79,10 @@ If these do not exist on 26 December, say so. Do not fill them in.
 
 **2:00 — What is built, and what is missing**
 
-> "The prototype works end to end in Arabic and English. Sample prices live on the
-> server. Guide and seller pages are locked. Every listing is marked as a sample, and
-> every image is captioned as an illustration. Booking and ordering are switched off:
-> the site says 'Prototype only — no booking or order is sent.' We take no payment and
-> show no fee claims. Paying a guide under 18 still needs guardian consent and the
-> relevant authority to confirm it, so we take no paid bookings."
+> "The demo lets visitors explore experiences, enter visit details and preview a
+> personalized pass. They can also browse local goods. The static preview saves
+> no booking and collects no payment. The server supports live bookings only
+> when configured. We still need confirmed guides and sellers for a real pilot."
 
 **2:30 — The ask**
 
@@ -137,7 +136,7 @@ Then stop.
 > how well it loads there."
 
 **"What is your traction?"**
-> "A demo prototype. Two classmates tested it on their own phones on 15 December: two
+> "A working interactive prototype. Two classmates tested an earlier version on their own phones on 15 December: two
 > bookings and one order in the test database. They are testers, not customers. No
 > money was paid and no order was delivered. No real guide or seller is live yet."
 

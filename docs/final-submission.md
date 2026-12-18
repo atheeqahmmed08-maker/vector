@@ -153,6 +153,10 @@ Tatweer Hackathon Edition 2, Track 2 Community asks who in Al Dhafra benefits, w
 
 [Official track brief](https://tatweerhackathon.com/hackathon) · [Schedule](https://tatweerhackathon.com/schedule) · [FAQ](https://tatweerhackathon.com/faq)
 
+## Working demo
+
+Vector has an interactive prototype for exploring experiences, browsing local goods and previewing a personalized visit pass. The static pass is generated in the browser and does not save a booking or collect payment. Live server bookings require configuration. See the [demo-day script](demo-day.md).
+
 ## The economics
 
 | Item | Number | Status |
