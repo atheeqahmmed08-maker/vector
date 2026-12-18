@@ -143,7 +143,7 @@ ${body}
     </div>
   </div>
 </footer>
-<script src="/cookie-consent.js?v=3" defer></script>
+<script src="/cookie-consent.js?v=4" defer></script>
 </body>
 </html>`;
 }

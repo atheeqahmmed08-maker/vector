@@ -1,15 +1,49 @@
 (() => {
   "use strict";
-  const read = (name) => document.cookie.split(";").map(v => v.trim()).find(v => v.startsWith(name + "="))?.slice(name.length + 1) || "";
+  const consentKey = "vector_cookie_choice";
+  const validChoice = value => value === "preferences" || value === "necessary";
+  const readCookie = (name) => {
+    try { return document.cookie.split(";").map(v => v.trim()).find(v => v.startsWith(name + "="))?.slice(name.length + 1) || ""; }
+    catch { return ""; }
+  };
   const write = (name, value, age) => {
     if (location.protocol === "file:") return;
-    document.cookie = `${name}=${value}; Path=/; Max-Age=${age}; SameSite=Lax${location.protocol === "https:" ? "; Secure" : ""}`;
+    try {
+      document.cookie = `${name}=${value}; Path=/; Max-Age=${age}; SameSite=Lax${location.protocol === "https:" ? "; Secure" : ""}`;
+    } catch { /* Storage may be restricted by the browser. */ }
+  };
+  const readChoice = () => {
+    // Local files can have separate storage origins. Keep a same-tab fallback.
+    const tabChoice = window.name?.startsWith("vector-consent:") ? window.name.slice("vector-consent:".length) : "";
+    if (location.protocol === "file:") {
+      if (validChoice(tabChoice)) return tabChoice;
+      const linkChoice = new URLSearchParams(location.search).get("vector_consent");
+      if (validChoice(linkChoice)) return linkChoice;
+    }
+    try {
+      const saved = localStorage.getItem(consentKey);
+      if (validChoice(saved)) return saved;
+    } catch { /* Fall back to the cookie or tab. */ }
+    const cookie = readCookie(consentKey);
+    return validChoice(cookie) ? cookie : validChoice(tabChoice) ? tabChoice : "";
+  };
+  const saveChoice = (choice, age) => {
+    let stored = false;
+    try {
+      localStorage.setItem(consentKey, choice);
+      stored = localStorage.getItem(consentKey) === choice;
+    } catch { /* Fall back to the cookie or tab. */ }
+    write(consentKey, choice, age);
+    if (location.protocol === "file:" || (!stored && readCookie(consentKey) !== choice)) {
+      window.name = "vector-consent:" + choice;
+    }
   };
   const lifetime = 180 * 24 * 60 * 60;
   const language = document.documentElement.lang === "ar" ? "ar" : "en";
   const ar = language === "ar";
   const text = (en, arabic) => ar ? arabic : en;
-  const consent = read("vector_cookie_choice");
+  let consent = readChoice();
+  if (validChoice(consent)) saveChoice(consent, lifetime);
   if (consent === "preferences") {
     const requested = new URLSearchParams(location.search).get("lang");
     if (requested === "en" || requested === "ar") write("vector_language", requested, lifetime);
@@ -56,7 +90,15 @@
   settings.className = "vc-settings";
   settings.textContent = text("Cookie settings", "إعدادات ملفات تعريف الارتباط");
   const choose = (choice) => {
-    write("vector_cookie_choice", choice, lifetime);
+    consent = choice;
+    saveChoice(choice, lifetime);
+    if (location.protocol === "file:") {
+      try {
+        const url = new URL(location.href);
+        url.searchParams.set("vector_consent", choice);
+        history.replaceState(history.state, "", url);
+      } catch { /* The same-tab fallback remains available. */ }
+    }
     if (choice === "preferences") write("vector_language", language, lifetime);
     else write("vector_language", "", 0);
     panel.hidden = true;
@@ -71,9 +113,33 @@
     actions.append(button);
   }
   settings.addEventListener("click", () => { panel.hidden = false; panel.querySelector("button").focus(); });
-  panel.addEventListener("keydown", e => { if (e.key === "Escape" && read("vector_cookie_choice")) { panel.hidden = true; settings.focus({ preventScroll:true }); } });
+  panel.addEventListener("keydown", e => { if (e.key === "Escape" && readChoice()) { panel.hidden = true; settings.focus({ preventScroll:true }); } });
   const footer = document.querySelector(".footer-bottom") || document.querySelector("footer") || document.body;
   footer.append(settings);
   panel.hidden = consent === "preferences" || consent === "necessary";
   document.body.append(panel);
+  // File URLs may isolate storage and reset window.name between documents.
+  // Carry the choice only to sibling Vector files in the same directory.
+  if (location.protocol === "file:") {
+    const carryChoice = event => {
+      const link = event.target?.closest?.("a[href]");
+      if (!link || !validChoice(consent)) return;
+      try {
+        const target = new URL(link.href, location.href);
+        const here = new URL(location.href);
+        const directory = path => path.slice(0, path.lastIndexOf("/") + 1);
+        if (target.protocol !== "file:" || directory(target.pathname) !== directory(here.pathname) || target.pathname === here.pathname) return;
+        target.searchParams.set("vector_consent", consent);
+        link.href = target.href;
+      } catch { /* Leave unsupported links unchanged. */ }
+    };
+    document.addEventListener("click", carryChoice, true);
+    document.addEventListener("auxclick", carryChoice, true);
+  }
+  window.addEventListener("storage", event => {
+    if (event.key === consentKey) {
+      consent = readChoice();
+      panel.hidden = validChoice(consent);
+    }
+  });
 })();

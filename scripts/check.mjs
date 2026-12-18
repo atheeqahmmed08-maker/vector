@@ -10,3 +10,6 @@ for (const file of files) {
 const site = spawnSync(process.execPath, ['scripts/check-site.mjs'], { stdio: 'inherit' });
 if (site.status !== 0) process.exit(site.status ?? 1);
 console.log(`Checked syntax for ${files.length} TypeScript files.`);
+
+const consent = spawnSync(process.execPath, ["--test", "tests/cookie-consent.test.mjs"], { stdio: "inherit" });
+if (consent.status !== 0) process.exit(consent.status ?? 1);
