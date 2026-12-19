@@ -33,32 +33,36 @@ Use adult participants for this short session. The hackathon instructions say no
 
 ## Session record (copy once per participant)
 
+Replace “Not recorded” only after observing the session. Leave it in place when information is unavailable.
+
 | Field | Notes |
 | --- | --- |
-| Date and approximate time | |
-| Device / browser (optional) | |
-| Relationship to team (friend, family, other; no name) | |
+| Date and approximate time | Not recorded |
+| Device / browser (optional) | Not recorded |
+| Relationship to team (friend, family, other; no name) | Not recorded |
 | Participant consented to anonymous notes? | Yes / No — if no, stop and do not record |
 | Potential user role they identified (optional) | Visitor / guide / seller / other / not stated |
 | Found a place or experience without help? | Yes / No; where did they pause? |
 | Understood AED 100 is illustrative? | Yes / No; what did they think it meant? |
 | Reached pass preview? | Yes / No; help needed? |
 | Found a marketplace category? | Yes / No; what next step did they expect? |
-| Most confusing part (paraphrase) | |
-| One change to make | |
-| Change actually made (file / page) | |
+| Most confusing part (paraphrase) | Not recorded |
+| One change to make | Not recorded |
+| Change actually made (file / page) | Not recorded |
 | Permission for public quote or screenshot? | Yes / No; publish only with explicit yes |
 
 ## Results summary (complete only after sessions)
 
+Enter actual observations after sessions. Until then, the fields remain marked as not recorded.
+
 | Measure | Actual result |
 | --- | --- |
-| Sessions completed | |
-| Roles/relationships represented | |
-| Experience task completed without help | |
-| Pass-preview task completed | |
-| Marketplace task completed | |
-| Repeated confusion | |
-| Changes made after observing users | |
+| Sessions completed | Not recorded |
+| Roles/relationships represented | Not recorded |
+| Experience task completed without help | Not recorded |
+| Pass-preview task completed | Not recorded |
+| Marketplace task completed | Not recorded |
+| Repeated confusion | Not recorded |
+| Changes made after observing users | Not recorded |
 
 Report the number of people who actually completed a session. Do not fill this template with planned or invited testers. Family and friends are valid usability participants, but their feedback alone does not establish local community validation or a partnership.

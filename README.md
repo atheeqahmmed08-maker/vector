@@ -24,6 +24,27 @@
 
 Visitors can explore regional experiences, preview a personalized visit pass and browse local goods. The intended community benefit is paid guiding and lasting customer relationships for local makers. Vector takes **0% commission**, including from 2027 onward.
 
+## Project at a glance
+
+| Field | Details |
+| --- | --- |
+| Project | Vector by Project Phantom |
+| Challenge | Tatweer Hackathon Edition 2, Track 2: Community |
+| Region | Al Dhafra, Abu Dhabi, UAE |
+| Problem | Visitors need a way to discover local experiences and makers, and local sellers need opportunities to stay connected with customers after a visit. |
+| Intended users | Visitors, local guides, and local sellers and makers |
+| Solution | Regional discovery, experience details, a personalized pass preview and a marketplace for local goods |
+| Public MVP | [Open Vector](https://projectphantom.space/vector-aldhafra/) |
+| Demonstration | [Demo showcase](DEMO-SHOWCASE/README.md) · [Video with audio](https://cdn.jsdelivr.net/gh/atheeqahmmed08-maker/vector@main/DEMO-SHOWCASE/vector-aldhafra-navigation.mp4) |
+| Technology | Static HTML, CSS and JavaScript for the public site; separate Bun, TypeScript and SQLite application |
+| Payment state | Disabled for the trial. AED 100 per person is an illustrative hosted-experience fee. |
+| Nonprofit model | 0% Vector commission. Proposed guide and seller shares are 100% before external processing costs. |
+| Operating estimate | AED 0 annual cash costs while free services and volunteer support continue. AED 1,000 funding target is proposed and unconfirmed. |
+| Evidence | Two classmates tried an earlier prototype on 15 December 2026 and created two sample bookings and one sample order. No payment or delivery occurred. |
+| Partnership | Outreach initiated. No confirmed local partnership is recorded. |
+| Project status | Interactive prototype. Real guide participation, fulfilled orders and community outcomes remain unverified. |
+| Project records | [Logbook](docs/PROJECT-LOGBOOK.md) · [Economics](docs/ECONOMICS.md) · [Architecture](docs/ARCHITECTURE.md) · [Submission draft](docs/final-submission.md) |
+
 ## Explore the demo
 
 [Watch the Vector navigation video](https://cdn.jsdelivr.net/gh/atheeqahmmed08-maker/vector@main/DEMO-SHOWCASE/vector-aldhafra-navigation.mp4) · [Open the live MVP](https://projectphantom.space/vector-aldhafra/)
