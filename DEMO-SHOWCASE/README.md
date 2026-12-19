@@ -6,7 +6,7 @@ A visual guide to all ten pages of the static Vector site. Screenshots were capt
 
 ## Open the demo
 
-**Live MVP:** <https://vector-concept-xjkmfh-preview.freebuff.site/> — open it in any browser on desktop or phone. It serves this static site. Payments are disabled for the trial, so the pass is a preview and no money is collected.
+**Live MVP:** <[https://projectphantom.space/vector-aldhafra/> — open it in any browser on desktop or phone. It serves this static site. Payments are disabled for the trial, so the pass is a preview and no money is collected.
 
 To run the same pages locally, from the repository root run
 
