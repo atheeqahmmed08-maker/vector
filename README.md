@@ -11,6 +11,7 @@
 </p>
 <p align="center">
   <a href="https://projectphantom.space/vector-aldhafra/"><strong>Open the live MVP</strong></a> ·
+  <a href="JUDGES.md"><strong>Judges’ guide</strong></a> ·
   <a href="DEMO-SHOWCASE/README.md">Visual walkthrough</a> ·
   <a href="#run-locally">Run locally</a> ·
   <a href="docs/ECONOMICS.md">Economics</a> ·
