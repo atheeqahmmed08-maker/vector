@@ -9,6 +9,13 @@
   <title>Al Dhafra Marketplace — Vector</title>
   <link rel="stylesheet" href="vector-concept.css?v=56">
   <link rel="icon" type="image/png" href="public/img/vector-logo.png?v=2">
+  <style>
+    /* Narrow phones: stack marketplace search fields so every option label fits */
+    @media (max-width: 560px) {
+      .seller-directory-search { grid-template-columns: 1fr; }
+      .seller-directory-search button { grid-column: auto; }
+    }
+  </style>
 </head>
 <body>
   <div class="uae-ribbon" aria-hidden="true"></div>

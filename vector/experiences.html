@@ -9,6 +9,18 @@
   <title>Experiences — Vector</title>
   <link rel="stylesheet" href="vector-concept.css?v=56">
   <link rel="icon" type="image/png" href="public/img/vector-logo.png?v=2">
+  <style>
+    /* Narrow phones: stack filter fields so every option label fits */
+    @media (max-width: 760px) {
+      .filter-field { min-width: 0; }
+      .filter-field select { min-width: 0; max-width: 100%; }
+    }
+    @media (max-width: 560px) {
+      .search-panel { grid-template-columns: 1fr; }
+      .search-panel .button { grid-column: auto; }
+      .filter-field select { padding-right: 1.5rem; }
+    }
+  </style>
 </head>
 <body class="experience-page">
   <div class="uae-ribbon" aria-hidden="true"></div>
