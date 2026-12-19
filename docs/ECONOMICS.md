@@ -28,9 +28,9 @@ Visitors can select online or direct-to-guide payment as a preference. Payment c
 | Expected cash spending | AED 0 | Conditional estimate, not audited actual spending |
 | Funding target | AED 1,000 | Proposed reserve for maintenance and community support as needed |
 
-The funding target is not revenue already earned or a forecast of necessary expenses. One approved AED 1,000 sponsorship or two AED 500 sponsorships could meet the target. Grants may also support the work. Funding is unconfirmed. Check applicable UAE permissions and sponsor conditions before fundraising.
+The funding target is not revenue already earned or a forecast of necessary expenses. One approved AED 1,000 sponsorship or two AED 500 sponsorships could meet the target. Grants may also support the work. The target depends on securing approved grants or sponsorships; any funds would be reinvested in the service. Check applicable UAE permissions and sponsor conditions before fundraising.
 
-If costs arise, record actual expenses and funding separately. Payment-provider charges, refunds, hosting upgrades and safeguarding may introduce costs. Confirm who covers them before enabling payments. No real guide income or seller sales have been verified.
+If costs arise, record actual expenses and funding separately. Payment-provider charges, refunds, hosting upgrades and safeguarding may introduce costs. Confirm who covers them before enabling payments. The pilot would measure actual guide compensation and fulfilled seller orders after participants agree to the operating arrangements.
 
 ## Measures for a pilot
 

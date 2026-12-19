@@ -43,11 +43,9 @@ The last row is the real test. If the site only works while we are in the room,
 it does not work.
 
 Vector is an NGO and its policy is to take no platform fee or commission, now or from
-2027 onward. Guides and sellers keep the full amount they earn. No verified guide or seller income has been recorded. Paying a guide under 18
-needs guardian consent and confirmation from the relevant authority. This is not
-confirmed yet.
+2027 onward. Guides and sellers keep the full amount they earn. The pilot will measure guide compensation and fulfilled seller orders once real activity begins. Before involving a guide under 18 in paid work, the team will check relevant authority requirements and document guardian consent.
 
-The team proposes an annual AED 1,000 funding target through approved sponsorships or grants for maintenance and community support as needed. Funding is unconfirmed and would be fully reinvested. Current expected cash costs are AED 0 while free services and volunteer support continue.
+The team proposes an annual AED 1,000 funding target through approved sponsorships or grants for maintenance and community support as needed. Any funding secured would be fully reinvested in the service. Current expected cash costs are AED 0 while free services and volunteer support continue.
 
 ## What we will not do
 

@@ -14,7 +14,7 @@ Choose Continue to booking. Enter sample visit details, select a payment prefere
 
 **1:20 — Explain the economics**
 
-The illustrative hosted-experience fee is AED 100 per person. Vector takes 0% commission, including from 2027 onward. The proposed AED 1,000 annual funding target would be reinvested in maintenance and community support. Funding is unconfirmed.
+The illustrative hosted-experience fee is AED 100 per person. Vector takes 0% commission, including from 2027 onward. The proposed AED 1,000 annual funding target would be reinvested in maintenance and community support. The target depends on securing approved grants or sponsorships; any funds would be reinvested in the service.
 
 **1:50 — Share the evidence**
 

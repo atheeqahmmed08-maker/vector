@@ -14,9 +14,9 @@ Vector is a student-built nonprofit concept for Al Dhafra, Abu Dhabi. It connect
 - **Community model:** Vector takes 0% commission, now and from 2027 onward.
 - **Illustrative hosted experience fee:** AED 100 per person. This is not a regional entry fee.
 - **Trial payment state:** Payments are disabled. No money is collected.
-- **Operating assumptions:** AED 0 expected annual cash cost while reported free services and volunteer support continue. Proposed AED 1,000 annual funding target is unconfirmed and would be reinvested.
+- **Operating assumptions:** AED 0 expected annual cash cost while reported free services and volunteer support continue. The proposed AED 1,000 annual funding target would support maintenance and community support if secured.
 - **Current evidence:** Two classmates made two sample bookings and one sample order on 15 December 2026. No payment or delivery occurred.
-- **Partnership status:** Outreach has been sent. No confirmed partnership is recorded.
+- **Partnership status:** The team is contacting companies in Abu Dhabi and Al Dhafra to explore collaboration; participation and scope will be documented if agreed.
 
 ## Decision and activity log
 

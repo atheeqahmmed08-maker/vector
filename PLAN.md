@@ -52,7 +52,7 @@ These are targets. Verified results remain unreported.
 
 | Risk | Response |
 | --- | --- |
-| Unconfirmed partners | Obtain written agreement and permission before publishing evidence |
+| Partnership scope and permissions | Obtain written agreement and permission before publishing evidence |
 | Participant safeguarding | Confirm guardian involvement and relevant requirements before paid activity |
 | Privacy | Restrict dashboards, protect pass links and keep personal records out of Git |
 | Unfunded operations | Monitor free-tier limits and record actual expenses |

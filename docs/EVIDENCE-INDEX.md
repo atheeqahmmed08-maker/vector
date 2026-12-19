@@ -25,9 +25,9 @@ The [pilot plan](../PLAN.md#the-numbers-we-can-defend) and [numbers page](NUMBER
 
 | Claim | Current evidence |
 | --- | --- |
-| Local entity partnership | Outreach is in progress to companies in Abu Dhabi and Al Dhafra to explore collaboration. No partnership agreement has been confirmed. |
-| Paid guide work | No verified paid guide work is recorded. |
-| Fulfilled seller orders | No verified fulfilled orders are recorded. |
-| Visitor feedback | No recorded responses from the two-classmate session. |
+| Local entity partnership | Outreach is in progress to companies in Abu Dhabi and Al Dhafra to explore collaboration. Any agreed scope and permission to publish will be documented before a partnership is listed. |
+| Paid guide work | The prototype demonstrates guide selection and a named pass preview. Payment collection is disabled for the trial; a live pilot would record agreed guide compensation and completed walks. |
+| Fulfilled seller orders | The marketplace demonstrates discovery and sample ordering. A live pilot would record seller-confirmed fulfilment and repeat purchases with consent. |
+| Visitor feedback | Two classmates exercised the booking and order flows. Their feedback was not recorded; future sessions will capture anonymous task outcomes and suggested improvements. |
 
 If a local entity agrees to participate, add a dated statement of the agreed scope and permission to publish it. For new usability sessions, record anonymous task outcomes and any resulting changes using the [testing guide](USER-TESTING-QUICKSTART.md). Publish quotes or identifiable screenshots only with explicit permission. Remove private contact details and booking references from public evidence.

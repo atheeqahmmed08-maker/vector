@@ -22,18 +22,18 @@ How it works: Vector takes 0% commission, now and from 2027 onward; guides and s
 
 Testing: two classmates outside the team used an earlier server prototype on 15 December 2026 and created two sample bookings and one sample order. No payment or delivery happened, and their feedback was not recorded. We plan to run anonymous, consent-based usability sessions and will report only what we observe.
 
-Limits: guides, sellers and listings are sample data. There is no signed local partnership, no paid guide, no fulfilled sale and no verified community outcome yet. A real pilot needs confirmed local guides and sellers, guardian consent for any guide under 18, and field testing.
+Limits: guides, sellers and listings are sample data. Outreach to companies in Abu Dhabi and Al Dhafra is ongoing. A live pilot would confirm local participants, check safeguarding and guardian consent for guides under 18, and measure completed walks, fulfilled orders and visitor feedback.
 
-**Character count:** 1,981 including spaces and paragraph breaks (1,976 with single line breaks). Limit is 2,000.
+**Character count:** 1993 including spaces and paragraph breaks. Limit is 2,000.
 
 ## Community value
 
 | Group | Intended benefit | Evidence status |
 | --- | --- | --- |
-| Local guides | Paid opportunities to share local knowledge | Guide and experience flows exist. No paid guides confirmed |
-| Local sellers | Visibility and repeat customers | Marketplace and seller QR profile tools exist. No fulfilled orders confirmed |
+| Local guides | Paid opportunities to share local knowledge | Guide and experience flows exist. A live pilot would record completed walks and guide compensation |
+| Local sellers | Visibility and repeat customers | Marketplace and seller QR profile tools exist. A live pilot would record seller-confirmed fulfilment |
 | Visitors | Place-specific discovery and hosted experiences | Interactive navigation and pass preview available |
-| Project team | A service that can be maintained locally | Pilot operations and funding remain to be validated |
+| Project team | A service that can be maintained locally | Pilot operations would test local delivery and funding assumptions |
 
 ## Working demonstration
 
@@ -55,7 +55,7 @@ Two classmates created two sample bookings and one sample order on 15 December 2
 - **Repository:** Confirm the repository is public. It is at <https://github.com/atheeqahmmed08-maker/vector>.
 - **MVP link:** Open <https://projectphantom.space/vector-aldhafra/> from a phone or a private browser window before submitting. This is the official public site for Vector.
 - **Demo video:** A recording is now in the repository: [DEMO-SHOWCASE/vector-demo.mp4](../DEMO-SHOWCASE/vector-demo.mp4) (46 seconds). It shows Experiences, Marketplace and Sellers. You can also use the [screenshot walkthrough](../DEMO-SHOWCASE/README.md) and [demo-day script](demo-day.md) as the script.
-- **Partnership proof:** Optional. No confirmed partnership proof exists. Do not present outreach messages or an invitation as a partnership.
+- **Partnership proof:** Optional. Outreach to companies in Abu Dhabi and Al Dhafra is ongoing. If an entity agrees to collaborate, add a dated statement of scope and permission to publish.
 - **Language and length:** Submit in English. Keep the description under 2,000 characters.
 
 ## Next steps

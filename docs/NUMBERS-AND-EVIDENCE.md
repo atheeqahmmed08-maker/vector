@@ -43,7 +43,7 @@ These are arithmetic examples. No money is collected during the trial. The propo
 | Measure | Amount | Status |
 | --- | --- | --- |
 | Annual cash cost | AED 0 | Conditional estimate while free hosting, domain, monitoring and volunteer support continue |
-| Annual funding target | AED 1,000 | Proposed, unconfirmed, intended for reinvestment |
+| Annual funding target | AED 1,000 | Fundraising target for approved grants or sponsorships, intended for reinvestment |
 | Monthly equivalent of target | AED 83.33 | AED 1,000 divided by 12, rounded to two decimals |
 | One sponsorship scenario | 1 × AED 1,000 | Illustrative route to the target, subject to approval |
 | Two sponsorship scenario | 2 × AED 500 | Illustrative route to the target, subject to approval |

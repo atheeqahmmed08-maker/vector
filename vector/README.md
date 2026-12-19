@@ -10,11 +10,11 @@ Vector's Bun server serves the site pages and handles experience bookings, payme
 
 **Trial mode — payments are currently disabled. No money is collected online or directly through Vector.** The illustrative hosted experience fee is AED 100 per person. The payment choice is for illustration: the site does not collect payment while payments are disabled. Stripe Checkout and direct-payment handlers remain in the project but are disabled by default. They can only be enabled deliberately with `VECTOR_ACCEPT_PAYMENTS=1`, alongside the required payment provider configuration.
 
-Vector is intended to operate as a nonprofit/NGO service. It takes no platform fee or commission, including from 2027 onward; the guide or seller keeps the full amount. This model is a stated project policy, not yet validated through live transactions.
+Vector is intended to operate as a nonprofit/NGO service. It takes no platform fee or commission, including from 2027 onward; the guide or seller keeps the full amount. This model is a stated project policy, to be assessed through a consented live pilot.
 
 ## Operating budget
 
-The team reports free hosting and domain, automated monitoring and volunteer support. Expected cash costs are AED 0 while those arrangements hold. Vector aims to secure AED 1,000 annually through approved sponsorships or grants for maintenance and community support as needed. Funding is unconfirmed and would be fully reinvested. Check applicable UAE permissions before fundraising.
+The team reports free hosting and domain, automated monitoring and volunteer support. Expected cash costs are AED 0 while those arrangements hold. Vector aims to secure AED 1,000 annually through approved sponsorships or grants for maintenance and community support as needed. Any funding secured would be fully reinvested in the service. Check applicable UAE permissions before fundraising.
 
 ## Enable live bookings and online payment
 

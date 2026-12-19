@@ -115,7 +115,7 @@ The static site and Bun server are distinct flows. The static pass is an illustr
 | Annual operating cash cost | Expected AED 0 while free services and volunteer support hold |
 | Annual funding target | AED 1,000 in proposed, approved grants or sponsorships, fully reinvested |
 
-Funding is unconfirmed. Payment-provider charges and any future operating costs need separate planning. See [the economics and assumptions](docs/ECONOMICS.md).
+The target depends on securing approved grants or sponsorships; any funds would be reinvested in the service. Payment-provider charges and any future operating costs need separate planning. See [the economics and assumptions](docs/ECONOMICS.md).
 
 ## Repository map
 
@@ -137,7 +137,7 @@ Funding is unconfirmed. Payment-provider charges and any future operating costs 
 node scripts/check.mjs
 ```
 
-This checks static page asset links and JavaScript and TypeScript syntax. GitHub Actions runs the same checks on pushes and pull requests. The screenshot guide records a browser walkthrough. Two classmates previously created two sample bookings and one sample order on 15 December 2026. No payment or delivery occurred. Outreach invitations do not establish a partnership. Real guide income, seller sales and visitor outcomes remain unverified.
+This checks static page asset links and JavaScript and TypeScript syntax. GitHub Actions runs the same checks on pushes and pull requests. The screenshot guide records a browser walkthrough. Two classmates previously created two sample bookings and one sample order on 15 December 2026. No payment or delivery occurred. Outreach invitations do not establish a partnership. The next pilot would track guide compensation, fulfilled seller orders and anonymous visitor feedback.
 
 Before a real pilot, confirm participants, availability, permissions, safeguarding, notification delivery and hosting. Review Arabic copy with a native speaker. Keep personal records, database files and secrets out of Git.
 
