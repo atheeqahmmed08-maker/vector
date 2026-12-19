@@ -6,6 +6,8 @@ Connect Al Dhafra visitors with local guides and sellers, then make it possible 
 
 ## Current evidence
 
+See the [evidence index](docs/EVIDENCE-INDEX.md) for links to the prototype, test record and project history.
+
 The interactive prototype supports regional discovery, experience browsing, a local pass preview and marketplace exploration. Two classmates created two sample bookings and one sample order on 15 December 2026. No payment or delivery occurred. Outreach has been initiated. No partnership, real booking or sale is confirmed in the project records.
 
 ## The numbers we can defend

@@ -131,6 +131,8 @@ Funding is unconfirmed. Payment-provider charges and any future operating costs 
 
 ## Verification and evidence
 
+[Evidence index](docs/EVIDENCE-INDEX.md) · [Numbers and evidence](docs/NUMBERS-AND-EVIDENCE.md)
+
 ```sh
 node scripts/check.mjs
 ```

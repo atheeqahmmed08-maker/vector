@@ -45,6 +45,8 @@ The illustrative hosted-experience fee is AED 100 per person. Guides and sellers
 
 ## Evidence and limitations
 
+See the [evidence index](EVIDENCE-INDEX.md) for the live MVP, walkthrough, project history and test record.
+
 Two classmates created two sample bookings and one sample order on 15 December 2026. No money changed hands and nothing was delivered. Outreach has begun. No signed partnership, paid guide, real seller sale or independently verified visitor outcome is recorded here. Publish partner feedback only with permission.
 
 ## Before clicking Submit
