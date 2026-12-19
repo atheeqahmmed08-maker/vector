@@ -98,6 +98,7 @@
       <p>Payments are disabled for the trial. No money was collected. Confirm availability and meeting details with the tour assistant.</p>
       <p>Pass reference: <span class="pass-ref" id="pass-reference"></span></p>
       <button class="button print-pass" type="button" onclick="window.print()">Print pass</button>
+      <p><a class="text-link" id="pass-marketplace" href="shop-local.html">Explore local goods →</a></p>
     </section>
   </main>
   <script>
@@ -116,6 +117,10 @@
       document.getElementById("tour-region").textContent = experience.region;
       document.getElementById("tour-title").textContent = experience.title;
       document.getElementById("tour-description").textContent = experience.description;
+      const town = experience.region.split(" · ")[0];
+      const marketplace = document.getElementById("pass-marketplace");
+      marketplace.href = `shop-local.html?region=${encodeURIComponent(town)}#local-goods-search-section`;
+      marketplace.textContent = `Explore local goods in ${town} →`;
       const assistant = document.getElementById("tour-assistant");
       const option = document.createElement("option"); option.value = experience.guide; option.textContent = experience.guide; assistant.append(option);
       const date = document.getElementById("visit-date");

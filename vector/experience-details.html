@@ -78,6 +78,7 @@
           <dl class="facts-list">
             <div><dt>Tour assistant</dt><dd id="experience-guide"></dd></div>
             <div><dt>Regional access</dt><dd>Vector does not sell regional entry tickets or passes.</dd></div>
+            <div><dt>Explore local goods</dt><dd><a class="text-link" id="region-marketplace" href="shop-local.html">Browse sellers in this region →</a></dd></div>
           </dl>
         </section>
         <aside>
@@ -114,6 +115,10 @@
       const image = document.getElementById("experience-image");
       image.src = item.image;
       image.alt = item.alt;
+      const town = item.region.split(" · ")[0];
+      const marketplace = document.getElementById("region-marketplace");
+      marketplace.href = `shop-local.html?region=${encodeURIComponent(town)}#local-goods-search-section`;
+      marketplace.textContent = `Browse sellers in ${town} →`;
       const link = document.getElementById("booking-link");
       link.href = `tour-payment.html?experience=${id}`;
       if (location.protocol !== "file:") {

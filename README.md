@@ -45,6 +45,12 @@ Visitors can explore regional experiences, preview a personalized visit pass and
 | Project status | Interactive prototype. Real guide participation, fulfilled orders and community outcomes remain unverified. |
 | Project records | [Logbook](docs/PROJECT-LOGBOOK.md) · [Economics](docs/ECONOMICS.md) · [Architecture](docs/ARCHITECTURE.md) · [Submission draft](docs/final-submission.md) |
 
+## Why Vector
+
+Vector connects Al Dhafra place discovery with hosted walks and a regional seller directory. A visitor can return to the same region’s goods after the visit. The proposed nonprofit model keeps Vector’s commission at 0%. The pilot would test whether this continuity helps local guides, sellers and visitors.
+
+[Judge walkthrough and 60-second demo path](docs/JUDGE-WALKTHROUGH.md) · [Evidence and limits](docs/EVIDENCE-INDEX.md)
+
 ## Explore the demo
 
 [Watch the Vector navigation video](https://cdn.jsdelivr.net/gh/atheeqahmmed08-maker/vector@main/DEMO-SHOWCASE/vector-aldhafra-navigation.mp4) · [Open the live MVP](https://projectphantom.space/vector-aldhafra/)
