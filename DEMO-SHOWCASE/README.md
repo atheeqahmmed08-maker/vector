@@ -6,7 +6,9 @@ A visual guide to all ten pages of the static Vector site. Screenshots were capt
 
 ## Open the demo
 
-[Watch the Vector navigation video](vector-aldhafra-navigation.mp4) (720p).
+[![Animated Vector navigation preview](vector-navigation-preview.gif)](https://cdn.jsdelivr.net/gh/atheeqahmmed08-maker/vector@main/DEMO-SHOWCASE/vector-aldhafra-navigation.mp4)
+
+[Play the full 720p navigation video with audio](https://cdn.jsdelivr.net/gh/atheeqahmmed08-maker/vector@main/DEMO-SHOWCASE/vector-aldhafra-navigation.mp4) · 46 seconds. The animated preview is silent.
 
 **Live MVP:** <https://projectphantom.space/vector-aldhafra/> — open it in any browser on desktop or phone. It serves this static site. Payments are disabled for the trial, so the pass is a preview and no money is collected.
 
