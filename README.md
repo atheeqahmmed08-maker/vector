@@ -10,6 +10,7 @@
   <img alt="Status" src="https://img.shields.io/badge/status-interactive%20prototype-D99053">
 </p>
 <p align="center">
+  <a href="https://projectphantom.space/vector-aldhafra/"><strong>Open the live MVP</strong></a> ·
   <a href="DEMO-SHOWCASE/README.md">Visual walkthrough</a> ·
   <a href="#run-locally">Run locally</a> ·
   <a href="docs/ECONOMICS.md">Economics</a> ·
@@ -25,9 +26,17 @@ Visitors can explore regional experiences, preview a personalized visit pass and
 
 ## Explore the demo
 
-**Live MVP:** <https://vector-concept-xjkmfh-preview.freebuff.site/> opens in any browser on desktop or phone. This public link hosts the static site: Home, Discover, Experiences, experience details, the visit pass preview, Marketplace, Sellers, For visitors, Our impact and How Vector works. Payments are disabled for the trial, so the pass is a preview and no money is collected.
+[Watch the Vector navigation video](DEMO-SHOWCASE/vector-aldhafra-navigation.mp4) · [Open the live MVP](https://projectphantom.space/vector-aldhafra/)
+
+**Live MVP:** <https://projectphantom.space/vector-aldhafra/> opens in any browser on desktop or phone. This public link hosts the static site: Home, Discover, Experiences, experience details, the visit pass preview, Marketplace, Sellers, For visitors, Our impact and How Vector works. Payments are disabled for the trial, so the pass is a preview and no money is collected.
 
 [Open the screenshot walkthrough](DEMO-SHOWCASE/README.md) for all ten screens and a suggested judge navigation path.
+
+### Video walkthrough
+
+[![Open the Vector demo walkthrough](DEMO-SHOWCASE/screenshots/01-home.jpg)](DEMO-SHOWCASE/vector-aldhafra-navigation.mp4)
+
+[Watch the 720p Vector navigation video](DEMO-SHOWCASE/vector-aldhafra-navigation.mp4) · 46 seconds. The walkthrough shows Experiences, Marketplace and Sellers.
 
 ## Changes since Milestone 3
 

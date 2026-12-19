@@ -2,6 +2,8 @@
 
 **Purpose:** Learn whether a person can understand and navigate the current Vector prototype. This is usability feedback, not a real booking, paid pass, market-demand study or partnership.
 
+Open the [live MVP](https://projectphantom.space/vector-aldhafra/) on a phone or computer to run the session.
+
 ## Invite message
 
 > Could you spend 5–8 minutes trying my Al Dhafra community project prototype? I’m checking whether the pages make sense, not asking you to buy anything or endorse it. The pass is only a preview: the site will not save a booking or take payment. I’ll take anonymous notes; I won’t record your name, phone, email or ID. You can stop at any time. Is that okay?

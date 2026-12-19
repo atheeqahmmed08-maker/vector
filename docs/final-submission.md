@@ -4,7 +4,7 @@
 
 ### MVP link
 
-<https://vector-concept-xjkmfh-preview.freebuff.site/>
+<https://projectphantom.space/vector-aldhafra/>
 
 This public link opens the static Vector site (ten pages) on desktop or phone. The Bun application (saved bookings, dashboards, QR passes) runs locally; see [Vector setup](../vector/README.md). Payment processing is disabled for the trial, so no money is collected.
 
@@ -37,7 +37,7 @@ Limits: guides, sellers and listings are sample data. There is no signed local p
 
 ## Working demonstration
 
-Open the [live MVP](https://vector-concept-xjkmfh-preview.freebuff.site/) or the [visual walkthrough](../DEMO-SHOWCASE/README.md). Explore Discover, filter Experiences, open a walk, complete the visit form and preview the pass. Browse Marketplace and review the seller tools. The static pass is illustrative. The Bun application supports configurable persistence and QR profiles. Payments are currently disabled for the trial. No money is collected.
+Open the [live MVP](https://projectphantom.space/vector-aldhafra/) or the [visual walkthrough](../DEMO-SHOWCASE/README.md). Explore Discover, filter Experiences, open a walk, complete the visit form and preview the pass. Browse Marketplace and review the seller tools. The static pass is illustrative. The Bun application supports configurable persistence and QR profiles. Payments are currently disabled for the trial. No money is collected.
 
 ## Economics
 
@@ -51,8 +51,8 @@ Two classmates created two sample bookings and one sample order on 15 December 2
 
 - **Eligibility:** The repository cannot confirm that the team passed Milestone 3 for Track 2. Check the dashboard. The rules say a track that did not pass Milestone 3 is not reviewed.
 - **Repository:** Confirm the repository is public. It is at <https://github.com/atheeqahmmed08-maker/vector>.
-- **MVP link:** Open <https://vector-concept-xjkmfh-preview.freebuff.site/> from a phone or a private browser window before submitting. It is the preview environment of the hosting site. The production environment is not deployed.
-- **Demo video:** Strongly recommended. No recording is in the repository yet. Use the [screenshot walkthrough](../DEMO-SHOWCASE/README.md) and [demo-day script](demo-day.md) as the script.
+- **MVP link:** Open <https://projectphantom.space/vector-aldhafra/> from a phone or a private browser window before submitting. This is the official public site for Vector.
+- **Demo video:** A recording is now in the repository: [DEMO-SHOWCASE/vector-aldhafra-navigation.mp4](../DEMO-SHOWCASE/vector-aldhafra-navigation.mp4) (46 seconds). It shows Experiences, Marketplace and Sellers. You can also use the [screenshot walkthrough](../DEMO-SHOWCASE/README.md) and [demo-day script](demo-day.md) as the script.
 - **Partnership proof:** Optional. No confirmed partnership proof exists. Do not present outreach messages or an invitation as a partnership.
 - **Language and length:** Submit in English. Keep the description under 2,000 characters.
 
