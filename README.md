@@ -59,6 +59,8 @@ Visitors can explore regional experiences, preview a personalized visit pass and
 
 [Play the full 720p video with audio](https://cdn.jsdelivr.net/gh/atheeqahmmed08-maker/vector@main/DEMO-SHOWCASE/vector-aldhafra-navigation.mp4) · 46 seconds. The animated preview is silent. The walkthrough shows Experiences, Marketplace and Sellers.
 
+[Numbers and evidence](docs/NUMBERS-AND-EVIDENCE.md) · [Regional sources](PLAN.md#the-numbers-we-can-defend) · [Financial examples](docs/ECONOMICS.md)
+
 ## Changes since Milestone 3
 
 - Published the static site on a public link and added a ten-page screenshot walkthrough.

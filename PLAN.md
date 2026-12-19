@@ -28,6 +28,8 @@ The reports give the visitor count and the hotel guest count. They do not establ
 
 The illustrative hosted experience fee is AED 100 per person. Vector takes 0% commission, including from 2027 onward. The proposed AED 1,000 annual funding target would be reinvested in the project. See [Economics](docs/ECONOMICS.md) for assumptions, costs and funding conditions.
 
+See [Numbers and evidence](docs/NUMBERS-AND-EVIDENCE.md) for the recorded baseline, fee calculations and target scenarios.
+
 ## Pilot milestones
 
 1. Obtain written consent from a guide and seller, confirm availability and agree on the scope of a small pilot.

@@ -1,5 +1,7 @@
 # Vector economics
 
+See [Numbers and evidence](NUMBERS-AND-EVIDENCE.md) for group-size calculations, the monthly funding equivalent and pilot targets.
+
 ## Purpose
 
 Vector is designed as a nonprofit service. Its policy is to take no commission from guide fees or seller orders, now or from 2027 onward. Any funding would be reinvested in the service.
