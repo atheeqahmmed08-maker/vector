@@ -7,6 +7,7 @@ Vector connects Al Dhafra visitors with local knowledge and goods through a prop
 | Read | What you will find |
 | --- | --- |
 | [Visual walkthrough](../DEMO-SHOWCASE/README.md) | Screenshots and navigation for the static site |
+| [Project logbook](PROJECT-LOGBOOK.md) | Dated progress, decisions, evidence and follow-up actions |
 | [Server setup](../vector/README.md) | Bun installation, configuration and payment controls |
 | [Architecture](ARCHITECTURE.md) | Routes, modules and data boundaries |
 | [Economics](ECONOMICS.md) | AED 100 illustrative fee, 0% commission and funding assumptions |

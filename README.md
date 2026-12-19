@@ -97,7 +97,7 @@ Before a real pilot, confirm participants, availability, permissions, safeguardi
 
 ## Project materials
 
-[Project guide](docs/PROJECT-GUIDE.md) · [Submission draft](docs/final-submission.md) · [Demo-day script](docs/demo-day.md) · [Contributing](CONTRIBUTING.md) · [Image credits](vector/IMAGE-CREDITS.md)
+[Project logbook](docs/PROJECT-LOGBOOK.md) · [Project guide](docs/PROJECT-GUIDE.md) · [Submission draft](docs/final-submission.md) · [Demo-day script](docs/demo-day.md) · [Contributing](CONTRIBUTING.md) · [Image credits](vector/IMAGE-CREDITS.md)
 
 The aircraft work by Project Phantom is separate. Vector does not use aircraft to transport visitors.
 
