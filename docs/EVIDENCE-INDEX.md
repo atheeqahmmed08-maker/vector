@@ -25,7 +25,7 @@ The [pilot plan](../PLAN.md#the-numbers-we-can-defend) and [numbers page](NUMBER
 
 | Claim | Current evidence |
 | --- | --- |
-| Local entity partnership | No confirmed agreement is recorded. Outreach alone does not establish a partnership. |
+| Local entity partnership | Outreach is in progress to companies in Abu Dhabi and Al Dhafra to explore collaboration. No partnership agreement has been confirmed. |
 | Paid guide work | No verified paid guide work is recorded. |
 | Fulfilled seller orders | No verified fulfilled orders are recorded. |
 | Visitor feedback | No recorded responses from the two-classmate session. |

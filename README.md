@@ -41,7 +41,7 @@ Visitors can explore regional experiences, preview a personalized visit pass and
 | Nonprofit model | 0% Vector commission. Proposed guide and seller shares are 100% before external processing costs. |
 | Operating estimate | AED 0 annual cash costs while free services and volunteer support continue. AED 1,000 funding target is proposed and unconfirmed. |
 | Evidence | Two classmates tried an earlier prototype on 15 December 2026 and created two sample bookings and one sample order. No payment or delivery occurred. |
-| Partnership | Outreach initiated. No confirmed local partnership is recorded. |
+| Partnership | Contacting companies in Abu Dhabi and Al Dhafra to explore collaboration. No agreement confirmed yet. |
 | Project status | Interactive prototype. Real guide participation, fulfilled orders and community outcomes remain unverified. |
 | Project records | [Logbook](docs/PROJECT-LOGBOOK.md) · [Economics](docs/ECONOMICS.md) · [Architecture](docs/ARCHITECTURE.md) · [Submission draft](docs/final-submission.md) |
 
