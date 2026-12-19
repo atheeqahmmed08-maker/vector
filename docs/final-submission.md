@@ -16,15 +16,15 @@ Vector is a student-built, nonprofit concept from Project Phantom for Tatweer Ha
 
 Who it is for: visitors who want to understand Al Dhafra beyond a quick stop; local guides (tour assistants) in Al Mirfa, Ghayathi and Liwa who want paid work sharing local knowledge; and local sellers and makers who want customers after the visit.
 
-What we built: a ten-page static website (English) with a regional map, experience filters and detail pages, a visit form that previews a named pass for an illustrative AED 100 per-person hosted-experience fee, a marketplace, seller tools, and pages for visitors, impact and how the service works. A Bun server with SQLite adds saved bookings and orders, protected guide and seller dashboards, QR passes and seller ID cards.
+What we built: a ten-page static website (English) with a regional map, experience filters and detail pages, a visit form that previews a named pass for an illustrative AED 100 per-person hosted-experience fee, a marketplace, seller tools, and pages for visitors, impact and how the service works. A Bun server with SQLite adds saved bookings and orders, protected guide and seller dashboards, QR passes and seller ID cards, when the documented live settings are configured.
 
-How it works: Vector takes 0% commission, now and from 2027 onward; guides and sellers keep the full amount. Expected annual cash costs are AED 0 while free hosting and volunteer support hold, with a proposed and unconfirmed AED 1,000 annual funding target. Payments are disabled for the trial; the pass is a preview and no money is collected.
+How it works: Vector takes 0% commission, now and from 2027 onward; guides and sellers keep the full amount before any payment processing fees. Expected annual cash costs are AED 0 while free hosting and volunteer support hold, with a proposed and unconfirmed AED 1,000 annual funding target. Payments are disabled for the trial; the pass is a preview and no money is collected.
 
-Testing: two classmates outside the team used an earlier server prototype on 15 December 2026 and created two sample bookings and one sample order. No payment or delivery happened, and their feedback was not recorded. We are running anonymous, consent-based usability sessions and will report only what we observe.
+Testing: two classmates outside the team used an earlier server prototype on 15 December 2026 and created two sample bookings and one sample order. No payment or delivery happened, and their feedback was not recorded. We plan to run anonymous, consent-based usability sessions and will report only what we observe.
 
 Limits: guides, sellers and listings are sample data. There is no signed local partnership, no paid guide, no fulfilled sale and no verified community outcome yet. A real pilot needs confirmed local guides and sellers, guardian consent for any guide under 18, and field testing.
 
-**Character count:** 1,896 including spaces and paragraph breaks (1,891 with single line breaks). Limit is 2,000.
+**Character count:** 1,981 including spaces and paragraph breaks (1,976 with single line breaks). Limit is 2,000.
 
 ## Community value
 

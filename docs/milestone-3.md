@@ -63,8 +63,7 @@ customers. No money was paid and no order was delivered.
 
 | | Tester 1 | Tester 2 |
 | --- | --- | --- |
-| Name | Saad Ahmed | Aaqib Feroz |
-| Role | Classmate, Gulf Asian English School | Classmate, Gulf Asian English School |
+| Role | Classmate, not on the team | Classmate, not on the team |
 | Walk booked | Mangrove line at low tide | Mangrove line at low tide |
 | Trip date | 18 December 2026 | 18 December 2026 |
 | People | 1 | 1 |
