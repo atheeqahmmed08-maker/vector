@@ -26,7 +26,7 @@ Visitors can explore regional experiences, preview a personalized visit pass and
 
 ## Explore the demo
 
-[Watch the Vector navigation video](DEMO-SHOWCASE/vector-aldhafra-navigation.mp4) · [Open the live MVP](https://projectphantom.space/vector-aldhafra/)
+[Watch the Vector navigation video](https://cdn.jsdelivr.net/gh/atheeqahmmed08-maker/vector@main/DEMO-SHOWCASE/vector-aldhafra-navigation.mp4) · [Open the live MVP](https://projectphantom.space/vector-aldhafra/)
 
 **Live MVP:** <https://projectphantom.space/vector-aldhafra/> opens in any browser on desktop or phone. This public link hosts the static site: Home, Discover, Experiences, experience details, the visit pass preview, Marketplace, Sellers, For visitors, Our impact and How Vector works. Payments are disabled for the trial, so the pass is a preview and no money is collected.
 
