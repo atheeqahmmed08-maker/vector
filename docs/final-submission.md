@@ -2,7 +2,29 @@
 
 ## Track 2: Community
 
-Vector helps visitors discover Al Dhafra through local guides and makers, with a path to continue buying from local sellers after the visit. The project is a student-built nonprofit concept from Project Phantom.
+### MVP link
+
+<https://vector-concept-xjkmfh-preview.freebuff.site/>
+
+This public link opens the static Vector site (ten pages) on desktop or phone. The Bun application (saved bookings, dashboards, QR passes) runs locally; see [Vector setup](../vector/README.md). Payment processing is disabled for the trial, so no money is collected.
+
+### Project description (English, under 2,000 characters)
+
+Paste the text below into the dashboard. It is in English and under the 2,000-character limit.
+
+Vector is a student-built, nonprofit concept from Project Phantom for Tatweer Hackathon Edition 2, Track 2: Community. It helps visitors to Al Dhafra find hosted experiences and local goods, and it helps local guides and makers earn from the visitors who pass through the region.
+
+Who it is for: visitors who want to understand Al Dhafra beyond a quick stop; local guides (tour assistants) in Al Mirfa, Ghayathi and Liwa who want paid work sharing local knowledge; and local sellers and makers who want customers after the visit.
+
+What we built: a ten-page static website (English) with a regional map, experience filters and detail pages, a visit form that previews a named pass for an illustrative AED 100 per-person hosted-experience fee, a marketplace, seller tools, and pages for visitors, impact and how the service works. A Bun server with SQLite adds saved bookings and orders, protected guide and seller dashboards, QR passes and seller ID cards.
+
+How it works: Vector takes 0% commission, now and from 2027 onward; guides and sellers keep the full amount. Expected annual cash costs are AED 0 while free hosting and volunteer support hold, with a proposed and unconfirmed AED 1,000 annual funding target. Payments are disabled for the trial; the pass is a preview and no money is collected.
+
+Testing: two classmates outside the team used an earlier server prototype on 15 December 2026 and created two sample bookings and one sample order. No payment or delivery happened, and their feedback was not recorded. We are running anonymous, consent-based usability sessions and will report only what we observe.
+
+Limits: guides, sellers and listings are sample data. There is no signed local partnership, no paid guide, no fulfilled sale and no verified community outcome yet. A real pilot needs confirmed local guides and sellers, guardian consent for any guide under 18, and field testing.
+
+**Character count:** 1,896 including spaces and paragraph breaks (1,891 with single line breaks). Limit is 2,000.
 
 ## Community value
 
@@ -15,7 +37,7 @@ Vector helps visitors discover Al Dhafra through local guides and makers, with a
 
 ## Working demonstration
 
-Open the [visual walkthrough](../DEMO-SHOWCASE/README.md). Explore Discover, filter Experiences, open a walk, complete the visit form and preview the pass. Browse Marketplace and review the seller tools. The static pass is illustrative. The Bun application supports configurable persistence and QR profiles. Payments are currently disabled for the trial. No money is collected.
+Open the [live MVP](https://vector-concept-xjkmfh-preview.freebuff.site/) or the [visual walkthrough](../DEMO-SHOWCASE/README.md). Explore Discover, filter Experiences, open a walk, complete the visit form and preview the pass. Browse Marketplace and review the seller tools. The static pass is illustrative. The Bun application supports configurable persistence and QR profiles. Payments are currently disabled for the trial. No money is collected.
 
 ## Economics
 
@@ -25,13 +47,15 @@ The illustrative hosted-experience fee is AED 100 per person. Guides and sellers
 
 Two classmates created two sample bookings and one sample order on 15 December 2026. No money changed hands and nothing was delivered. Outreach has begun. No signed partnership, paid guide, real seller sale or independently verified visitor outcome is recorded here. Publish partner feedback only with permission.
 
+## Before clicking Submit
+
+- **Eligibility:** The repository cannot confirm that the team passed Milestone 3 for Track 2. Check the dashboard. The rules say a track that did not pass Milestone 3 is not reviewed.
+- **Repository:** Confirm the repository is public. It is at <https://github.com/atheeqahmmed08-maker/vector>.
+- **MVP link:** Open <https://vector-concept-xjkmfh-preview.freebuff.site/> from a phone or a private browser window before submitting. It is the preview environment of the hosting site. The production environment is not deployed.
+- **Demo video:** Strongly recommended. No recording is in the repository yet. Use the [screenshot walkthrough](../DEMO-SHOWCASE/README.md) and [demo-day script](demo-day.md) as the script.
+- **Partnership proof:** Optional. No confirmed partnership proof exists. Do not present outreach messages or an invitation as a partnership.
+- **Language and length:** Submit in English. Keep the description under 2,000 characters.
+
 ## Next steps
 
 Confirm one local guide and one seller for a small pilot. Verify safeguarding, permissions, availability and operating responsibilities. Test with intended users, record consented feedback and measure fulfilled activity. Keep the separate aircraft project outside the visitor service.
-
-## Submission checklist
-
-- Verify the deadline and submission status in the [official hackathon portal](https://tatweerhackathon.com/hackathon).
-- Add any confirmed partner evidence with permission.
-- Confirm the public deployment URL if one is available.
-- Review the [pilot plan](../PLAN.md) and [demo script](demo-day.md) before presenting.

@@ -25,7 +25,19 @@ Visitors can explore regional experiences, preview a personalized visit pass and
 
 ## Explore the demo
 
+**Live MVP:** <https://vector-concept-xjkmfh-preview.freebuff.site/> opens in any browser on desktop or phone. This public link hosts the static site: Home, Discover, Experiences, experience details, the visit pass preview, Marketplace, Sellers, For visitors, Our impact and How Vector works. Payments are disabled for the trial, so the pass is a preview and no money is collected.
+
 [Open the screenshot walkthrough](DEMO-SHOWCASE/README.md) for all ten screens and a suggested judge navigation path.
+
+## Changes since Milestone 3
+
+- Published the static site on a public link and added a ten-page screenshot walkthrough.
+- Added experience detail pages and a printable visit pass preview for the illustrative AED 100 hosted-experience fee.
+- Added online or direct-to-guide payment preference in the Bun app booking flow. Payment processing stays disabled for the trial, so no money is collected.
+- Clarified the nonprofit model: 0% commission now and from 2027 onward, expected AED 0 cash costs and a proposed AED 1,000 annual funding target.
+- Added economics and logbook notes, a consent-based usability test guide and automated asset and syntax checks.
+
+These are product and documentation changes. They are not proof of customers, paid activity, a local partnership or community impact.
 
 ### Run locally
 

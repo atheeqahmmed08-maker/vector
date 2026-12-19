@@ -15,3 +15,13 @@ data/
 node_modules/
 vector/node_modules/
 vector/data/
+
+# Local build output and hosting copy
+vector/sites/assets/
+vector/vector-concept-site.zip
+
+# Unrelated local files
+vector.zip
+corazon/
+audio-filter.html
+audio-filter-red.html
