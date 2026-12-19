@@ -52,7 +52,7 @@ Two classmates created two sample bookings and one sample order on 15 December 2
 - **Eligibility:** The repository cannot confirm that the team passed Milestone 3 for Track 2. Check the dashboard. The rules say a track that did not pass Milestone 3 is not reviewed.
 - **Repository:** Confirm the repository is public. It is at <https://github.com/atheeqahmmed08-maker/vector>.
 - **MVP link:** Open <https://projectphantom.space/vector-aldhafra/> from a phone or a private browser window before submitting. This is the official public site for Vector.
-- **Demo video:** A recording is now in the repository: [DEMO-SHOWCASE/vector-aldhafra-navigation.mp4](../DEMO-SHOWCASE/vector-aldhafra-navigation.mp4) (46 seconds). It shows Experiences, Marketplace and Sellers. You can also use the [screenshot walkthrough](../DEMO-SHOWCASE/README.md) and [demo-day script](demo-day.md) as the script.
+- **Demo video:** A recording is now in the repository: [DEMO-SHOWCASE/vector-demo.mp4](../DEMO-SHOWCASE/vector-demo.mp4) (46 seconds). It shows Experiences, Marketplace and Sellers. You can also use the [screenshot walkthrough](../DEMO-SHOWCASE/README.md) and [demo-day script](demo-day.md) as the script.
 - **Partnership proof:** Optional. No confirmed partnership proof exists. Do not present outreach messages or an invitation as a partnership.
 - **Language and length:** Submit in English. Keep the description under 2,000 characters.
 
