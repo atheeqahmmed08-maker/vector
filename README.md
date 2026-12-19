@@ -34,9 +34,9 @@ Visitors can explore regional experiences, preview a personalized visit pass and
 
 ### Video walkthrough
 
-[![Open the Vector demo walkthrough](DEMO-SHOWCASE/screenshots/01-home.jpg)](DEMO-SHOWCASE/vector-aldhafra-navigation.mp4)
+[![Animated preview of the Vector walkthrough](DEMO-SHOWCASE/vector-navigation-preview.gif)](https://cdn.jsdelivr.net/gh/atheeqahmmed08-maker/vector@main/DEMO-SHOWCASE/vector-aldhafra-navigation.mp4)
 
-[Watch the 720p Vector navigation video](DEMO-SHOWCASE/vector-aldhafra-navigation.mp4) · 46 seconds. The walkthrough shows Experiences, Marketplace and Sellers.
+[Play the full 720p video with audio](https://cdn.jsdelivr.net/gh/atheeqahmmed08-maker/vector@main/DEMO-SHOWCASE/vector-aldhafra-navigation.mp4) · 46 seconds. The animated preview is silent. The walkthrough shows Experiences, Marketplace and Sellers.
 
 ## Changes since Milestone 3
 
