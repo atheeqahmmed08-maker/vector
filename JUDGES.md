@@ -25,12 +25,12 @@ Vector connects Al Dhafra’s places, hosted experiences and local sellers. The 
 
 The public MVP is a static interactive demonstration. Payments are disabled for the trial and no money is collected. The pass is a preview. The separate [Bun application](vector/README.md) supports configured booking persistence, QR passes and dashboards.
 
-## Problem, users and approach
+## Vector’s purpose and approach
 
-- **Problem** — Visitors may discover a place without knowing how to reconnect with local hosts or makers afterward. Local sellers need a way to remain discoverable beyond the visit.
-- **Users** — Al Dhafra visitors, local guides and small sellers or makers.
-- **Approach** — Bring regional discovery, hosted experience details and a regional seller directory together. The proposed nonprofit model takes 0% commission, including from 2027 onward.
-- **What needs testing** — Whether this connected journey helps local participants and visitors more than their existing ways of coordinating.
+- **Purpose** — Celebrate Al Dhafra’s local knowledge and help visitors discover its experiences and makers.
+- **Users** — Al Dhafra visitors, local guides, sellers and craftspeople.
+- **Experience** — Explore regional places, review hosted walks and browse goods from the same region through a connected journey.
+- **Community model** — Vector’s proposed nonprofit model takes 0% commission, including from 2027 onward. Guides and sellers retain the applicable fee or order value before external processing costs.
 
 ## Evidence and judging materials
 
